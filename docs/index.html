@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171a18" media="(prefers-color-scheme: dark)">
   <title>Receptenboek</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="app.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="shopping.js?v=8"></script>
+  <script defer src="app.js?v=8"></script>
 </head>
 <body>
   <header class="topbar"><div class="top-inner">
     <a class="brand" href="#" aria-label="Alle recepten">Receptenboek</a>
-    <div class="top-actions"><button id="theme" class="quiet" aria-label="Kleurthema wisselen"></button><button id="add" aria-label="Recept toevoegen"><span class="wide">Recept toevoegen</span><span class="narrow">Toevoegen</span></button></div>
+    <div class="top-actions"><a id="shopping-link" href="#/boodschappen" aria-label="Boodschappenlijst"><span class="wide">Boodschappen</span><span id="shopping-count"></span></a><button id="theme" class="quiet" aria-label="Kleurthema wisselen"></button><button id="add" aria-label="Recept toevoegen"><span class="wide">Recept toevoegen</span><span class="narrow">+</span></button></div>
   </div></header>
   <main>
     <section id="library">
@@ -22,10 +23,11 @@
         <select id="method" aria-label="Bereiding"><option value="">Oven en pan</option><option>Oven</option><option>Pan</option></select>
         <button id="favorites" aria-pressed="false"><span>Favorieten</span></button>
       </div>
-      <div class="result-header"><h1>Recepten <span id="count" aria-live="polite"></span></h1></div>
+      <h1 class="sr">Recepten: <span id="count" aria-live="polite"></span></h1>
       <div id="results" class="cards"><p>Recepten laden…</p></div>
     </section>
     <section id="detail" hidden></section>
+    <section id="shopping" hidden></section>
   </main>
   <dialog id="add-dialog">
     <form method="dialog" class="dialog-body">

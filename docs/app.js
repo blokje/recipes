@@ -13,7 +13,100 @@ let recipes = [], favorites = new Set(read("recipes-favorites", [])), onlyFavori
 let view = "card", routeVersion = 0, visibleLimit = 24;
 const recipeCache = new Map();
 let libraryScroll = 0;
-const recipeMeta = (recipe, short) => [recipe.servings, (short ? recipe.info.replace(/^\(.*?\)\s*/, "") : recipe.info).split("Bron:")[0].trim().replace(/\.$/, "")].filter(Boolean).join(" · ");
+const recipeMeta = recipe => [recipe.servings, recipe.info.split("Bron:")[0].trim().replace(/\.$/, "")].filter(Boolean).join(" · ");
+
+// Hoeveelheden omrekenen. Alleen de getoonde tekst verandert, het recept zelf blijft intact.
+const portions = new Map(); // gekozen aantal (of vermenigvuldiging) per recept, zolang de pagina open is
+const NUMBER = "(?:\\d+(?:[.,]\\d+)?(?:\\s?[½¼¾⅓⅔⅛])?|[½¼¾⅓⅔⅛])";
+const AMOUNT = `(?<![\\p{L}\\d.,])(${NUMBER})(?:(\\s?(?:-|–|à|tot)\\s?)(${NUMBER}))?`;
+const UNIT = "(?:kg|g|ml|dl|l|el|tl|teen|tenen|teentjes?)(?![\\p{L}\\d])";
+const FRACTIONS = {"⅛":1/8, "¼":1/4, "⅓":1/3, "½":1/2, "⅔":2/3, "¾":3/4};
+// Enkelvoud en meervoud, voor ingrediënten die per stuk worden geteld.
+const PLURALS = [["ui","uien"],["bosui","bosuien"],["teen","tenen"],["teentje","teentjes"],["takje","takjes"],["ei","eieren"],
+  ["wortel","wortels"],["aardappel","aardappelen"],["tomaat","tomaten"],["paprika","paprika's"],["courgette","courgettes"],
+  ["komkommer","komkommers"],["prei","preien"],["avocado","avocado's"],["limoen","limoenen"],["citroen","citroenen"],
+  ["bloemkool","bloemkolen"],["rodekool","rodekolen"],["krop","kroppen"],["visstick","vissticks"],["kruidnagel","kruidnagels"],
+  ["varkensbraadworst","varkensbraadworsten"],["runderbouillonblokje","runderbouillonblokjes"],["vanillestokje","vanillestokjes"],
+  ["gedroogd laurierblaadje","gedroogde laurierblaadjes"],["specerijenmix","specerijenmixen"]];
+const parseAmount = text => {
+  const fraction = text.match(/[½¼¾⅓⅔⅛]/)?.[0];
+  return (parseFloat(text.replace(",", ".")) || 0) + (fraction ? FRACTIONS[fraction] : 0);
+};
+function formatAmount(value, unit) {
+  if (/^(g|ml)$/.test(unit)) return String(value >= 50 ? Math.round(value / 5) * 5 : Math.max(1, Math.round(value)));
+  if (/^(kg|dl|l)$/.test(unit)) return String(Math.max(.05, Math.round(value * 20) / 20)).replace(".", ",");
+  if (value >= 10) return String(Math.round(value));
+  // Lepels en delen van een stuk krijgen fijne breuken, meerdere stuks alleen halven.
+  const whole = Math.floor(value), rest = value - whole;
+  const steps = value > 1 && !/^[et]l$/.test(unit) ? [[0,""],[.5,"½"],[1,""]]
+    : [[0,""],...Object.entries(FRACTIONS).filter(([sign]) => !whole || sign !== "⅛").map(([sign, n]) => [n, sign]),[1,""]];
+  const [part, sign] = steps.filter(([n]) => whole || n).reduce((a, b) => Math.abs(b[0] - rest) <= Math.abs(a[0] - rest) ? b : a);
+  const total = part === 1 ? whole + 1 : whole;
+  return (total || "") + sign;
+}
+function scaleAmount(first, separator, second, unit, factor) {
+  let low = parseAmount(first) * factor, high = second ? parseAmount(second) * factor : low;
+  if (unit === "kg" && high < 1) { low *= 1000; high *= 1000; unit = "g"; }
+  const a = formatAmount(low, unit), b = formatAmount(high, unit);
+  return {text: second && a !== b ? a + separator + b : b, value: parseAmount(b), unit};
+}
+const INGREDIENT = new RegExp(AMOUNT + "(?!\\s?[\\d½¼¾⅓⅔⅛%]|\\s+van (?:de|het)\\s)(\\s?)(" + UNIT + ")?", "u");
+// In een ingrediëntregel telt het eerste getal; bij "½ van de 175 g" is dat 175.
+function scaleIngredient(text, factor) {
+  const match = text.match(INGREDIENT);
+  if (!match || /snufje/.test(text)) return text;
+  const [all, first, separator, second, space, unit = ""] = match;
+  const amount = scaleAmount(first, separator, second, unit, factor);
+  const counted = !unit || /^te/.test(unit);
+  let rest = (counted ? unit : "") + text.slice(match.index + all.length);
+  if (counted) {
+    const target = amount.value < 2 ? 0 : 1;
+    // Langste woorden eerst; tekst na een komma of haakje hoort niet bij het aantal.
+    const words = PLURALS.flat().sort((a, b) => b.length - a.length).join("|");
+    rest = rest.replace(new RegExp("^([^,(]*?)(?<![\\p{L}-])(" + words + ")(?![\\p{L}'])", "u"),
+      (_, before, word) => before + PLURALS.find(pair => pair.includes(word))[target]);
+  }
+  return text.slice(0, match.index) + amount.text + space + (counted ? "" : amount.unit) + rest;
+}
+// In lopende tekst alleen getallen met een keukenmaat, dus geen tijden, graden of centimeters.
+const scaleText = (text, factor) => text.replace(new RegExp(AMOUNT + "(\\s?)(" + UNIT + ")", "gu"),
+  (_, first, separator, second, space, unit) => {
+    const amount = scaleAmount(first, separator, second, unit, factor);
+    const pair = PLURALS.find(words => words.includes(unit));
+    return amount.text + space + (pair ? pair[amount.value < 2 ? 0 : 1] : amount.unit);
+  });
+// Bij een bereik zoals "3 tot 4 personen" blijft het originele recept de middelste stand.
+function servingInfo(recipe) {
+  const match = recipe.servings?.match(/^(\d+)(?:\s*(?:tot|à|-|–)\s*(\d+))?\s+(.+)$/);
+  return match ? {low:Number(match[1]), high:Number(match[2] ?? match[1]), unit:match[3], step:1}
+    : {low:1, high:1, unit:"", step:.5};
+}
+function currentPortion(recipe, chosenPortions = portions) {
+  const {low, high, unit} = servingInfo(recipe), chosen = chosenPortions.get(recipe.id);
+  const factor = chosen == null ? 1 : chosen / (chosen < low ? low : high);
+  const label = unit ? chosen == null ? recipe.servings
+      : chosen + " " + (chosen === 1 ? {personen:"persoon", stukken:"stuk"}[unit] ?? unit : unit)
+    : formatAmount(chosen ?? 1, "") + "× recept";
+  return {factor, label};
+}
+function changePortion(recipe, direction, chosenPortions = portions) {
+  const {low, high, step} = servingInfo(recipe), chosen = chosenPortions.get(recipe.id);
+  const next = (chosen ?? (direction < 0 ? low : high)) + direction * step;
+  if (next < step || next > 99) return;
+  chosenPortions.set(recipe.id, next >= low && next <= high ? null : next);
+}
+function scaleRecipe(recipe) {
+  const {factor, label} = currentPortion(recipe);
+  if (factor === 1) return recipe;
+  const text = value => scaleText(value, factor);
+  return {...recipe, servings:label, notes:recipe.notes && text(recipe.notes),
+    ingredients:recipe.ingredients.map(item => scaleIngredient(item, factor)),
+    steps:recipe.steps.map(step => ({...step, text:text(step.text)})),
+    card:recipe.card && {...recipe.card, setup:recipe.card.setup.map(text),
+      rows:recipe.card.rows.map(row => Array.isArray(row) ? [row[0], scaleIngredient(row[1], factor)] : row),
+      columns:recipe.card.columns.map(column => column.map(([first, last, action]) => [first, last, text(action)]))}};
+}
+
 function toggleFavorite(id) {
   favorites.has(id) ? favorites.delete(id) : favorites.add(id);
   save("recipes-favorites", [...favorites]);
@@ -44,15 +137,15 @@ function renderLibrary() {
   $("count").textContent = matches.length;
   $("results").replaceChildren();
   if (!matches.length) $("results").append(el("p","empty","Geen recepten gevonden. Probeer een andere zoekterm."));
-  let category;
   for (const recipe of matches.slice(0, visibleLimit)) {
-    if (recipe.category !== category) $("results").append(el("h2", "group", category = recipe.category));
-    const card = el("article","recipe"), main = el("div","recipe-main");
+    const degrees = Number(recipe.info.match(/(\d+) °C/)?.[1]);
+    const heat = !degrees ? "" : degrees < 200 ? " mild" : degrees < 220 ? " warm" : " hot";
+    const card = el("article", "recipe" + heat);
     const h = el("h3"), link = el("a",null,recipe.title);
     link.href = "#" + recipe.id;
     h.append(link);
-    main.append(h,el("p","meta",recipeMeta(recipe,true)));
-    card.append(main,heart(recipe));
+    const label = degrees ? degrees + "°" : recipe.tags.includes("Pan") ? "Pan" : "";
+    card.append(el("p","heat",label),h,el("p","meta",[recipe.category,recipe.servings].filter(Boolean).join(" · ")),shoppingToggle(recipe),heart(recipe));
     $("results").append(card);
   }
   if (matches.length > visibleLimit) {
@@ -161,27 +254,66 @@ function cooking(recipe) {
 function renderDetail(recipe) {
   const d = $("detail"); d.replaceChildren();
   const back = el("a","back","Alle recepten"); back.href = "#";
-  const h = el("div","detail-head"); h.append(el("h1",null,recipe.title),el("p","detail-meta",recipeMeta(recipe)));
+  const h = el("div","detail-head"); h.append(el("h1",null,recipe.title),el("p","detail-meta"));
+  const content = el("div");
   const controls = el("div","detail-actions"), tabs = el("div","view-tabs");
   for (const [id,label] of [["card","Receptkaart"],["cook","Kookmodus"]]) {
     const b = el("button",null,label); b.setAttribute("aria-pressed",String(view===id)); b.onclick = () => {view=id; renderDetail(recipe);}; tabs.append(b);
   }
+  const stepper = el("div","stepper"), amount = el("output");
+  stepper.setAttribute("role","group"); stepper.setAttribute("aria-label","Hoeveelheden aanpassen");
+  const [less, more] = [[-1,"−","Minder"],[1,"+","Meer"]].map(([direction,sign,label]) => {
+    const b = el("button",null,sign); b.type = "button"; b.setAttribute("aria-label",label);
+    b.onclick = () => { changePortion(recipe,direction); fill(); };
+    return b;
+  });
+  stepper.append(less,amount,more);
   const print = el("button",null,"Print"); print.onclick = () => window.print();
-  controls.append(tabs,heart(recipe),print);
+  controls.append(tabs,stepper,heart(recipe),shoppingToggle(recipe),print);
   if (recipe.source.url && /^https:\/\//.test(recipe.source.url)) {
     const link = el("a",null,"Origineel recept"); link.href=recipe.source.url; link.target="_blank";link.rel="noopener noreferrer"; controls.append(link);
   }
   d.dataset.view = view;
-  d.append(back,h,controls,view==="card"?grid(recipe):cooking(recipe));
-  if(recipe.notes) d.append(el("p","notes",recipe.notes));
-  d.append(el("p","notes","Bron: "+recipe.source.name));
+  // Alleen de inhoud wordt ververst, zodat de focus op de plus- of minknop blijft.
+  const fill = () => {
+    const open = content.querySelector("details")?.open, left = content.querySelector(".recipe-grid")?.scrollLeft;
+    const scaled = scaleRecipe(recipe), {label} = currentPortion(recipe);
+    amount.textContent = label;
+    h.querySelector(".detail-meta").textContent = recipeMeta(scaled);
+    content.replaceChildren(view==="card"?grid(scaled):cooking(scaled));
+    if (scaled !== recipe) content.append(el("p","notes","Hoeveelheden zijn omgerekend en afgerond. Tijden, temperatuur en de maat van pan of schaal zijn niet aangepast."));
+    if (scaled.notes) content.append(el("p","notes",scaled.notes));
+    if (open) content.querySelector("details").open = true;
+    if (left) content.querySelector(".recipe-grid").scrollLeft = left;
+  };
+  fill();
+  d.append(back,h,controls,content,el("p","notes","Bron: "+recipe.source.name));
+}
+async function loadRecipe(id) {
+  let recipe = recipeCache.get(id);
+  if (!recipe) {
+    const response = await fetch("recipes/" + encodeURIComponent(id) + ".json", {cache:"no-cache"});
+    if (!response.ok) throw Error(response.status);
+    recipe = await response.json();
+    if (recipe.id !== id) throw Error("Onjuist recept");
+    recipeCache.set(id, recipe);
+  }
+  return recipe;
 }
 async function route() {
   const version = ++routeVersion;
   const entry = recipes.find(r => "#" + r.id === location.hash);
-  if (entry && !$("library").hidden) libraryScroll = scrollY;
-  $("library").hidden = !!entry;
+  const isShopping = location.hash === SHOPPING_HASH;
+  if ((entry || isShopping) && !$("library").hidden) libraryScroll = scrollY;
+  $("library").hidden = !!entry || isShopping;
   $("detail").hidden = !entry;
+  $("shopping").hidden = !isShopping;
+  if (isShopping) {
+    document.title = "Boodschappenlijst | Receptenboek";
+    renderShopping();
+    window.scrollTo(0, 0);
+    return;
+  }
   if (!entry) {
     document.title = "Receptenboek";
     renderLibrary();
@@ -193,14 +325,7 @@ async function route() {
   const back = el("a", "back", "Alle recepten"); back.href = "#";
   detail.replaceChildren(back, el("p", null, "Recept laden…"));
   try {
-    let recipe = recipeCache.get(entry.id);
-    if (!recipe) {
-      const response = await fetch("recipes/" + encodeURIComponent(entry.id) + ".json", {cache:"no-cache"});
-      if (!response.ok) throw Error(response.status);
-      recipe = await response.json();
-      if (recipe.id !== entry.id) throw Error("Onjuist recept");
-      recipeCache.set(entry.id, recipe);
-    }
+    const recipe = await loadRecipe(entry.id);
     // A slow response must not overwrite a later navigation.
     if (version !== routeVersion) return;
     renderDetail(recipe);
@@ -234,9 +359,7 @@ $("copy-import").onclick=async()=>{
 window.addEventListener("hashchange",route);
 fetch("recipes/index.json", {cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
   recipes=data.map(r=>({...r, searchText:normalize([r.title,r.category,r.info,r.source.name,...r.tags,r.search].join(" "))})).sort((a,b)=>a.title.localeCompare(b.title,"nl"));
-  // Grootste categorie eerst, daarbinnen alfabetisch.
-  const size=c=>recipes.filter(r=>r.category===c).length;
-  recipes.sort((a,b)=>size(b.category)-size(a.category)||a.category.localeCompare(b.category,"nl"));
   [...new Set(recipes.map(r=>r.category))].sort().forEach(c=>{const option=el("option",null,c);option.value=c;$("category").append(option);});
+  loadShopping();
   route();
 }).catch(()=>{$("results").replaceChildren(el("p","empty","De recepten kunnen niet worden geladen. Probeer de pagina opnieuw."));});
