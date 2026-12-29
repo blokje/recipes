@@ -1,0 +1,75 @@
+{
+  "id": "tortellini-ovenschotel",
+  "title": "Tortellini ovenschotel",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Oven: 200 °C. Bereiden: 20 min. Oventijd: ca. 20 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1197412/tortellini-ovenschotel"
+  },
+  "ingredients": [
+    "440 g tortellini ai formaggi",
+    "2 preien",
+    "500 g kastanjechampignons",
+    "1 el milde olijfolie",
+    "520 g pastasaus basilicum",
+    "150 g geraspte mozzarella",
+    "Peper en eventueel zout"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Oven en schaal",
+      "text": "Verwarm de oven voor op 200 °C en vet een ovenschaal van 30 x 20 cm in.",
+      "ingredients": []
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Tortellini koken",
+      "text": "Kook de tortellini 2 min. korter dan de verpakking aangeeft en laat uitlekken.",
+      "ingredients": [0]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Snijd de preien tijdens het koken overlangs doormidden, was ze onder de koude kraan en snijd er dunne halve ringen van. Snijd de champignons in dunne plakjes.",
+      "ingredients": [1, 2]
+    },
+    {
+      "type": "mengen",
+      "label": "Bakken · 15 min",
+      "text": "Bak prei en champignons 15 min. op hoog vuur in de hete olie in een grote koekenpan. Schep vaak om en voeg daarna peper en eventueel zout toe.",
+      "ingredients": [1, 2, 3, 6]
+    },
+    {
+      "type": "mengen",
+      "label": "Schaal vullen",
+      "text": "Schep de tortellini, groenten en pastasaus in de ovenschaal door elkaar. Verdeel de mozzarella erover.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 20 min",
+      "text": "Bak de schotel in ca. 20 min. gaar met een goudbruine bovenkant.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 200 °C",
+      "Vet een ovenschaal van 30 x 20 cm in"
+    ],
+    "rows": [1, 2, 3, 6, 0, 4, 5],
+    "columns": [
+      [[0, 0, "dunne halve ringen"], [1, 1, "dunne plakjes"], [4, 4, "kook 2 min korter dan verpakking"]],
+      [[0, 2, "bak\nhoog vuur\n15 min"]],
+      [[0, 3, "breng op smaak"]],
+      [[0, 5, "meng in ovenschaal"]],
+      [[0, 6, "bestrooi"]],
+      [[0, 6, "bak\n200 °C\n20 min"]]
+    ]
+  },
+  "notes": "De bron noemt bovenaan 15 min. oventijd, maar in de bereiding ca. 20 min. Hier is de bereiding aangehouden.",
+  "tags": ["Oven", "Pan", "Vegetarisch"]
+}
