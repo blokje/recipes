@@ -79,29 +79,34 @@ function grid(recipe) {
   }
   table.append(head);
   const body = el("tbody"), rowCount = recipe.ingredients.length;
-  const occupied = steps.map(() => 0);
+  const occupied = Array.from({length:rowCount},()=>steps.map(()=>false));
   const applies = (step,i) => step.ingredients.length === 0 || step.ingredients.includes(i);
+  const mark = (i,j,height,width) => {
+    for(let row=i;row<i+height;row++) for(let col=j;col<j+width;col++) occupied[row][col]=true;
+  };
   for (let i=0; i<rowCount; i++) {
     const tr = el("tr");
     const ingredient = el("th","ingredient",recipe.ingredients[i]); ingredient.scope="row"; tr.append(ingredient);
     for(let j=0; j<steps.length; j++){
-      if (occupied[j] > 0) { occupied[j]--; continue; }
+      if (occupied[i][j]) continue;
       const step=steps[j];
       if (!applies(step,i)) {
-        // Merge horizontally adjacent gaps without crossing occupied rowspans.
-        let span=1;
-        while(j+span<steps.length && occupied[j+span]===0 && !applies(steps[j+span],i)) span++;
-        const cell=el("td","inactive");cell.colSpan=span;tr.append(cell);j+=span-1;continue;
+        // Merge empty rectangles in both directions. Never cover another action.
+        let width=1,height=1;
+        while(j+width<steps.length && !occupied[i][j+width] && !applies(steps[j+width],i)) width++;
+        while(i+height<rowCount && steps.slice(j,j+width).every((s,k)=>!occupied[i+height][j+k]&&!applies(s,i+height))) height++;
+        const cell=el("td","inactive");cell.colSpan=width;cell.rowSpan=height;
+        mark(i,j,height,width);tr.append(cell);continue;
       }
       let length=1;
-      while(i+length<rowCount && applies(step,i+length)) length++;
+      while(i+length<rowCount && !occupied[i+length][j] && applies(step,i+length)) length++;
       const cell=el("td","active "+step.type);
       if(step.type==="oven"){
         const [temperature,...duration]=step.label.split(" · ");
         cell.append(el("strong","oven-temperature",temperature));
         if(duration.length)cell.append(el("span","oven-duration",duration.join(" · ")));
       }else cell.textContent=step.label;
-      cell.rowSpan=length;cell.title=step.text;occupied[j]=length-1;tr.append(cell);
+      cell.rowSpan=length;cell.title=step.text;mark(i,j,length,1);tr.append(cell);
     }
     body.append(tr);
   }
