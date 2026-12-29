@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#234d39">
+  <title>Receptenboek</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <a class="brand" href="#" aria-label="Alle recepten"><span class="brand-icon" aria-hidden="true">✦</span> Receptenboek</a>
+    <div class="top-actions"><button id="theme" class="quiet" aria-label="Kleurthema wisselen">◐</button><button id="add" class="primary">＋ Recept toevoegen</button></div>
+  </div></header>
+  <main>
+    <section id="library">
+      <div class="intro"><p class="eyebrow">Mijn kookboek</p><h1>Wat eten we vandaag?</h1><p>Vind recepten op naam, ingrediënt of bereidingswijze.</p></div>
+      <div class="controls">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Zoek bijvoorbeeld bloemkool, kip of oven…" aria-label="Zoek recepten"></label>
+        <div class="filters"><label>Soort <select id="category"><option value="">Alle gerechten</option></select></label><label>Bereiding <select id="method"><option value="">Alles</option><option>Oven</option><option>Pan</option></select></label><button id="favorites" aria-pressed="false" class="filter-chip">♡ Favorieten</button></div>
+      </div>
+      <div class="result-header"><h2>Alle recepten</h2><span id="count" aria-live="polite"></span></div>
+      <div id="results" class="cards" aria-live="polite"><p>Recepten laden…</p></div>
+    </section>
+    <section id="detail" hidden></section>
+  </main>
+  <dialog id="add-dialog">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-title"><h2>Recept toevoegen</h2><button class="quiet" aria-label="Sluiten" formnovalidate>×</button></div>
+      <p>Plak een receptlink. Stuur deze naar ChatGPT met de GitHub-koppeling; die leest de bron en voegt een receptenkaart toe aan dit kookboek.</p>
+      <label for="recipe-url">Link naar het recept</label>
+      <input id="recipe-url" type="url" placeholder="https://…" required>
+      <div class="dialog-actions"><button type="button" class="primary" id="copy-import">Kopieer importopdracht</button><a id="open-chat" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a></div>
+      <p id="import-status" role="status"></p>
+    </form>
+  </dialog>
+  <footer><a href="https://github.com/blokje/recipes" target="_blank" rel="noopener">GitHub</a> · Mijn persoonlijke receptenverzameling</footer>
+</body>
+</html>

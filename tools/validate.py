@@ -1,0 +1,38 @@
+"""Validate the static recipe catalog using only the standard library."""
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+path = Path(__file__).resolve().parents[1] / "docs" / "recipes.json"
+recipes = json.loads(path.read_text(encoding="utf-8"))
+assert isinstance(recipes, list), "Expected an array of recipes"
+ids, urls = set(), set()
+for recipe in recipes:
+    rid = recipe["id"]
+    assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", rid), f"Invalid ID: {rid}"
+    assert rid not in ids, f"Duplicate ID: {rid}"
+    ids.add(rid)
+    for field in ("title", "category", "info"):
+        assert isinstance(recipe[field], str) and recipe[field].strip(), (rid, field)
+    assert recipe["servings"] is None or isinstance(recipe["servings"], str), rid
+    assert isinstance(recipe["notes"], str), rid
+    for field in ("ingredients", "tags"):
+        assert isinstance(recipe[field], list) and all(isinstance(s, str) and s.strip() for s in recipe[field]), (rid, field)
+    assert recipe["ingredients"], rid
+    source = recipe["source"]
+    assert isinstance(source["name"], str) and source["name"].strip(), rid
+    if "url" in source:
+        url = urlsplit(source["url"])
+        assert url.scheme == "https" and url.netloc and not url.username and not url.password, (rid, "source URL")
+        canonical = (url.netloc.lower(), url.path.rstrip("/"))
+        assert canonical not in urls, (rid, "duplicate source URL")
+        urls.add(canonical)
+    assert recipe["steps"], rid
+    for step in recipe["steps"]:
+        assert step["type"] in ("voorbereiden", "mengen", "oven", "afmaken"), (rid, step)
+        assert all(isinstance(step[k], str) and step[k].strip() for k in ("label", "text")), (rid, step)
+        indices = step["ingredients"]
+        assert isinstance(indices, list) and len(indices) == len(set(indices)), (rid, step)
+        assert all(type(i) is int and 0 <= i < len(recipe["ingredients"]) for i in indices), (rid, step)
+print(f"OK: {len(recipes)} recipes")

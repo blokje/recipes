@@ -1,0 +1,1407 @@
+[
+  {
+    "id": "ovenkapsalon-met-kip",
+    "title": "Ovenkapsalon met kip",
+    "category": "Hoofdgerecht",
+    "servings": "3 tot 4 personen",
+    "info": "Oven: 220 °C. Voorbereiding 15 min., oven 25 min.",
+    "source": {
+      "name": "Eigen verzameling"
+    },
+    "ingredients": [
+      "2 rode uien",
+      "2 wortels",
+      "1 aardappel",
+      "1 zoete aardappel",
+      "3 el olie",
+      "1 specerijenmix voor kapsalon",
+      "Kip of vegetarisch alternatief (hoeveelheid onbekend)",
+      "Geraspte kaas (hoeveelheid onbekend)",
+      "1 komkommer",
+      "Yoghurt (hoeveelheid onbekend)",
+      "1 kruiden- en specerijenmix voor saus",
+      "1 krop romaine sla",
+      "2 tomaten",
+      "Bosui (eventueel)"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Voorverwarmen",
+        "text": "Verwarm de oven voor, bekleed een bakplaat met bakpapier en was de groenten.",
+        "ingredients": []
+      },
+      {
+        "type": "voorbereiden",
+        "label": "Snijden",
+        "text": "Snijd de uien in 8 parten. Schil wortels, aardappel en zoete aardappel en snijd in lange reepjes van 0,5 cm.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Groenten kruiden",
+        "text": "Meng 2 el olie met de helft van de specerijenmix en schep de groenten erdoor. Verdeel over de bakplaat en laat ruimte vrij voor de kip.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Kip kruiden",
+        "text": "Meng 1 el olie met de rest van de mix, schep de kip erdoor en leg die naast de groenten.",
+        "ingredients": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "220 °C · 20–25 min",
+        "text": "Bak 20 tot 25 min. op 220 °C.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Saus",
+        "text": "Saus: snijd of rasp de komkommer heel fijn, meng met yoghurt en kruidenmix en zet koud weg.",
+        "ingredients": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "type": "voorbereiden",
+        "label": "Salade",
+        "text": "Salade: snijd de sla in dunne reepjes en de tomaten in stukjes van 1 cm.",
+        "ingredients": [
+          11,
+          12
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "220 °C · 5 min",
+        "text": "Schep kip en groenten door elkaar, bestrooi met kaas en bak nog 5 min. tot de kaas gesmolten is.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Serveren",
+        "text": "Serveer met salade en saus, eventueel met ringetjes bosui.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "nacho-ovenschotel",
+    "title": "Nacho-ovenschotel",
+    "category": "Hoofdgerecht",
+    "servings": "4 personen",
+    "info": "Oven: 220 °C",
+    "source": {
+      "name": "Eigen verzameling"
+    },
+    "ingredients": [
+      "2 middelgrote uien",
+      "3 tenen knoflook",
+      "1 el zonnebloemolie",
+      "300 g rundergehakt (of vegetarisch gehakt)",
+      "1 tl gerookte paprikapoeder",
+      "½ el gemalen komijnzaad",
+      "1 el tomatenpuree",
+      "4 el chipotlesaus uit pot",
+      "50 ml water",
+      "200 g tortillachips naturel",
+      "175 g geraspte kaas tex-mex",
+      "1 limoen",
+      "4 tomaten",
+      "4 bosuien",
+      "2 eetrijpe avocado's",
+      "125 ml zure room",
+      "2 el jalapeñoplakjes uit pot",
+      "Peper en zout naar smaak"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Snijden",
+        "text": "Verwarm de oven voor. Snipper de uien en snijd de knoflook fijn.",
+        "ingredients": [
+          0,
+          1
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Fruit & bak",
+        "text": "Verhit de olie in een hapjespan en fruit ui en knoflook 3 min. op middelhoog vuur. Bak het gehakt er in 5 min. rul bij.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Saus inkoken",
+        "text": "Bak paprikapoeder, komijn en tomatenpuree 1 min. mee. Voeg chipotlesaus en water toe en laat ca. 5 min. inkoken tot een dikke saus.",
+        "ingredients": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Laagjes",
+        "text": "Bekleed een ovenschaal (30 x 20 cm) met bakpapier. Verdeel de helft van de chips, het gehakt en de kaas erover. Herhaal met de rest.",
+        "ingredients": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "220 °C · 10 min",
+        "text": "Bak ca. 10 min. op 220 °C tot de kaas gesmolten is.",
+        "ingredients": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Salsa",
+        "text": "Salsa: verwijder de zaadjes uit de tomaten en snijd in blokjes van ½ cm. Snijd de bosui in dunne ringen. Meng met de helft van het limoensap, peper en eventueel zout.",
+        "ingredients": [
+          11,
+          12,
+          13,
+          17
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Guacamole",
+        "text": "Guacamole: prak de avocado grof en meng met de rest van het limoensap, peper en eventueel zout.",
+        "ingredients": [
+          11,
+          14,
+          17
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Serveren",
+        "text": "Verdeel salsa, zure room, guacamole en jalapeño over de nacho's.",
+        "ingredients": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "ovenschotel-met-gehakt-krieltjes-en-veel-groenten",
+    "title": "Ovenschotel met gehakt, krieltjes en veel groenten",
+    "category": "Hoofdgerecht",
+    "servings": "4 tot 6 personen",
+    "info": "Oven: 200 °C hetelucht",
+    "source": {
+      "name": "Eigen verzameling"
+    },
+    "ingredients": [
+      "1 kg (bio) krieltjes",
+      "Olijfolie naar smaak",
+      "Zout, peper en knoflookpoeder naar smaak",
+      "500 g gehakt",
+      "200 g sperziebonen",
+      "2 rode uien",
+      "1 prei",
+      "150 g champignons",
+      "1 grote wortel",
+      "1 rode paprika",
+      "3 tenen knoflook",
+      "1 tl zout",
+      "2 tl van elk: komijn, paprikapoeder, uienpoeder, koriander en oregano",
+      "6 el tomato frito",
+      "3 el ketjap manis",
+      "Geraspte kaas (optioneel)"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Krieltjes",
+        "text": "Verwarm de oven voor. Snijd de krieltjes in blokjes en dep droog.",
+        "ingredients": [
+          0
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "200 °C · 25 min",
+        "text": "Meng de krieltjes met olijfolie, zout, peper en knoflookpoeder. Bak 25 min. op 200 °C.",
+        "ingredients": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "type": "voorbereiden",
+        "label": "Groenten snijden",
+        "text": "Snijd alle groenten zo klein mogelijk.",
+        "ingredients": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Gehakt bakken",
+        "text": "Bak het gehakt rul en voeg kruiden en groenten toe, plus tomato frito en ketjap manis.",
+        "ingredients": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Pruttelen",
+        "text": "Laat met deksel zacht pruttelen tot de aardappelen klaar zijn of de groente zacht genoeg is.",
+        "ingredients": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Samenvoegen",
+        "text": "Voeg het gehaktmengsel toe aan de aardappelen.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "Optioneel · 15 min",
+        "text": "Optioneel: strooi er kaas over en zet nog 15 min. in de oven, of tot de kaas gesmolten is.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    ],
+    "notes": "Let op: het recept noemt geen temperatuur voor de laatste 15 min. en ook niet wanneer tomato frito en ketjap erbij gaan. Serveertip: rijst voor de volwassenen, yoghurt-tahinsausje voor de kleine.",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "linzenschotel-met-spinazie-champignons-en-worst",
+    "title": "Linzenschotel met spinazie, champignons en worst",
+    "category": "Hoofdgerecht",
+    "servings": "4 personen",
+    "info": "Geen oven, één hapjespan, ca. 15 min.",
+    "source": {
+      "name": "Eigen verzameling"
+    },
+    "ingredients": [
+      "4 varkensbraadworsten",
+      "1 el milde olijfolie",
+      "½ el venkelzaad",
+      "400 g kastanjechampignons",
+      "800 g linzen in blik",
+      "2 el Franse mosterd, plus extra voor erbij",
+      "400 g verse spinazie",
+      "Peper en zout naar smaak"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Voorbereiden",
+        "text": "Verwijder het vel van de worsten. Veeg de champignons schoon en snijd in kwarten. Spoel de linzen af en laat uitlekken.",
+        "ingredients": [
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Worst bakken",
+        "text": "Verhit de olie en bak het worstvlees met het venkelzaad in 10 min. op middelhoog vuur goudbruin en gaar. Duw het met een houten lepel in kleinere stukjes.",
+        "ingredients": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Champignons",
+        "text": "Voeg de laatste 5 min. de champignons toe.",
+        "ingredients": [
+          3
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Linzen & mosterd",
+        "text": "Voeg de linzen en mosterd toe.",
+        "ingredients": [
+          4,
+          5
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Spinazie",
+        "text": "Voeg de spinazie in delen toe en laat slinken. Breng op smaak met peper en zout.",
+        "ingredients": [
+          6,
+          7
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Pan"
+    ]
+  },
+  {
+    "id": "chocoladetaart-met-m-m-s",
+    "title": "Chocoladetaart met M&M's",
+    "category": "Gebak",
+    "servings": "12 stukken",
+    "info": "Oven: 175 °C, boven- en onderwarmte",
+    "source": {
+      "name": "Eigen verzameling"
+    },
+    "ingredients": [
+      "200 g zachte roomboter, plus extra voor de vorm",
+      "200 g suiker",
+      "4 eieren",
+      "200 g zelfrijzend bakmeel",
+      "40 g cacaopoeder",
+      "1 snufje zout",
+      "50 ml melk",
+      "150 g M&M's (mini of pinda kan ook)",
+      "100 g pure chocolade (optioneel glazuur)",
+      "50 ml room (optioneel glazuur)"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Voorbereiden",
+        "text": "Laat de boter zacht worden. Verwarm de oven voor. Vet een springvorm van 22 cm in en bekleed de bodem met bakpapier.",
+        "ingredients": [
+          0
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Kloppen",
+        "text": "Klop boter en suiker ca. 3 min. luchtig.",
+        "ingredients": [
+          0,
+          1
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Eieren",
+        "text": "Voeg de eieren één voor één toe en klop steeds goed door.",
+        "ingredients": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Droge mix",
+        "text": "Zeef bakmeel, cacao en zout erboven en spatel voorzichtig erdoor.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Melk",
+        "text": "Roer de melk erdoor tot een glad beslag.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "M&M’s",
+        "text": "Spatel de helft van de M&M's erdoor. Schep het beslag in de vorm, strijk glad en druk de rest in het oppervlak.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "175 °C · 40–45 min",
+        "text": "Bak 40 tot 45 min. in het midden van de oven, tot een satéprikker er schoon uitkomt.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Afkoelen",
+        "text": "Laat 10 min. afkoelen in de vorm en daarna op een rooster.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Glazuur (optioneel)",
+        "text": "Eventueel: smelt de chocolade met de room en giet over de afgekoelde taart.",
+        "ingredients": [
+          8,
+          9
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "malbec-en-vanille-stoofpeertjes",
+    "title": "Malbec en vanille stoofpeertjes",
+    "category": "Bijgerecht",
+    "servings": null,
+    "info": "Geen oven, 3 tot 4 uur stoven",
+    "source": {
+      "name": "Eigen verzameling"
+    },
+    "ingredients": [
+      "1 kg stoofperen (bijv. Gieser Wildeman of Saint Rémy)",
+      "350 ml Malbec",
+      "Ca. 100 ml water",
+      "100 g donkere basterdsuiker",
+      "1 vanillestokje",
+      "Schil van ½ biologische citroen, alleen het geel (eventueel een reepje sinaasappelschil)",
+      "2 kruidnagels",
+      "1 heel klein snufje zout"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Peren",
+        "text": "Schil de peren, snijd in vieren (heel grote in achten) en verwijder klokhuis, kroontje en steeltje.",
+        "ingredients": [
+          0
+        ]
+      },
+      {
+        "type": "voorbereiden",
+        "label": "Vanille & citroen",
+        "text": "Snijd het vanillestokje open, schraap het merg eruit en bewaar dat apart. Schil de citroen dun en prik de kruidnagels in de schil.",
+        "ingredients": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Stoofpan",
+        "text": "Leg de partjes in een niet te grote stoofpan. Giet Malbec en water erbij tot ze net onder staan. Voeg het lege vanillestokje, suiker, zout en citroenschil toe.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Verwarmen",
+        "text": "Breng langzaam aan de kook en zet op de laagste stand, liefst met vlamverdeler. Het vocht mag nauwelijks borrelen (ca. 80 tot 85 °C).",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Stoven · 3–4 uur",
+        "text": "Stoof 3 tot 4 uur met deksel. Niet roeren, wals de pan voorzichtig rond.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Vanillemerg",
+        "text": "Voeg 10 tot 15 min. voor het einde het vanillemerg toe en wals zachtjes.",
+        "ingredients": [
+          4
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Serveren",
+        "text": "Haal vanillestokje en citroenschil met kruidnagels eruit. Serveer met de jus.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Pan"
+    ]
+  },
+  {
+    "id": "bloemkoolschotel-met-gehakt-krieltjes-en-kaassaus",
+    "title": "Bloemkoolschotel met gehakt, krieltjes en kaassaus",
+    "category": "Hoofdgerecht",
+    "servings": null,
+    "info": "Oven: 200 °C. Ovenschaal ca. 32 x 20 cm. Bron: Leuke Recepten",
+    "source": {
+      "name": "Leuke Recepten"
+    },
+    "ingredients": [
+      "800 g bloemkool",
+      "600 g kleine krieltjes",
+      "1 ui",
+      "1 kleine courgette",
+      "400 g gehakt",
+      "400 ml tomatensaus",
+      "1 tl gedroogde oregano",
+      "1 tl paprikapoeder",
+      "Peper en zout naar smaak (de kaas is al zout)",
+      "40 g boter",
+      "40 g bloem",
+      "500 ml halfvolle melk",
+      "175 g geraspte kaas",
+      "Klein beetje olie"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Oven & schaal",
+        "text": "Verwarm de oven voor en vet de ovenschaal licht in.",
+        "ingredients": []
+      },
+      {
+        "type": "mengen",
+        "label": "Bloemkool koken",
+        "text": "Kook de bloemkoolroosjes 4 min., giet af en laat goed uitdampen.",
+        "ingredients": [
+          0
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Krieltjes garen",
+        "text": "Gaar de krieltjes in de magnetron volgens de zak, of kook ze 4 min. Ze hoeven niet helemaal gaar.",
+        "ingredients": [
+          1
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Gehakt bakken",
+        "text": "Snipper de ui en snijd de courgette in blokjes. Bak ze 4 min. in de olie. Voeg het gehakt toe en bak 6 min.",
+        "ingredients": [
+          2,
+          3,
+          4,
+          13
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Tomatensaus",
+        "text": "Voeg oregano, paprikapoeder, peper, zout en tomatensaus toe en laat 5 min. pruttelen tot een stevige saus.",
+        "ingredients": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Kaassaus",
+        "text": "Kaassaus: smelt de boter, roer de bloem erdoor en bak 2 min. zacht zonder te kleuren. Voeg de melk in gedeelten toe en roer glad. Laat 2 à 3 min. zacht koken en smelt de helft van de kaas erdoor.",
+        "ingredients": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Opbouwen",
+        "text": "Bouw op: krieltjes, ca. ⅓ van de kaassaus, gehaktsaus, bloemkool, rest van de kaassaus, rest van de kaas.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "200 °C · 30 min",
+        "text": "Bak ca. 30 min. in het midden van de oven, tot de saus borrelt en de kaas goudbruin is. Laat 5 min. rusten.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "traybake-met-rodekool-winterpeen-en-ricotta",
+    "title": "Traybake met rodekool, winterpeen en ricotta",
+    "category": "Hoofdgerecht",
+    "servings": null,
+    "info": "Oven: 200 °C. Bron: Allerhande",
+    "source": {
+      "name": "Allerhande"
+    },
+    "ingredients": [
+      "450 g winterpenen",
+      "1 kg krieltjes",
+      "½ rodekool",
+      "3 tenen knoflook",
+      "4 el milde olijfolie",
+      "1 el baharat",
+      "250 g ricotta",
+      "½ citroen",
+      "150 g verse boerenkool",
+      "Peper en zout naar smaak"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Snijden",
+        "text": "Verwarm de oven voor. Schil de peen en snijd in staafjes van 5 cm. Halveer de krieltjes. Snijd de rodekool in parten van 1,5 cm dik en de knoflook fijn.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Kruidenolie",
+        "text": "Meng de knoflook met ¾ van de olie en de baharat.",
+        "ingredients": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Peen & krieltjes",
+        "text": "Schep peen en krieltjes om met 1 el van dit mengsel en leg op een bakplaat met bakpapier.",
+        "ingredients": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Tray vullen",
+        "text": "Leg de rodekool ertussen en besprenkel met de rest van het oliemengsel. Verdeel de ricotta erover en breng op smaak met peper en zout.",
+        "ingredients": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "200 °C · 35–40 min",
+        "text": "Bak 35 tot 40 min. in het midden van de oven.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Boerenkool",
+        "text": "Pers de citroen uit. Masseer de boerenkool met het citroensap en de overgebleven olie en verdeel over de traybake.",
+        "ingredients": [
+          4,
+          7,
+          8
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "hachee-met-aardappeltjes",
+    "title": "Hachee met aardappeltjes",
+    "category": "Hoofdgerecht",
+    "servings": null,
+    "info": "Geen oven. Begin 's ochtends of vroeg in de middag, ca. 3 uur stoven. Bron: Allerhande",
+    "source": {
+      "name": "Allerhande"
+    },
+    "ingredients": [
+      "5 middelgrote uien",
+      "700 g runderriblappen",
+      "50 g ongezouten roomboter",
+      "3 el tarwebloem",
+      "500 ml water",
+      "1 runderbouillonblokje",
+      "2 el wittewijnazijn",
+      "1 tl kristalsuiker",
+      "2 gedroogde laurierblaadjes",
+      "4 hele kruidnagels",
+      "Gekookte aardappeltjes naar behoefte",
+      "Peper en zout"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Snijden",
+        "text": "Halveer de uien en snijd in ringen. Snijd het vlees in stukken van ca. 3 cm en bestrooi met peper en zout.",
+        "ingredients": [
+          0,
+          1,
+          11
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Vlees bruinen",
+        "text": "Bak het vlees in twee porties, elk in de helft van de boter, 3 min. rondom bruin.",
+        "ingredients": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Uien fruiten",
+        "text": "Doe al het vlees terug, zet het vuur laag en fruit de ui 5 min. mee.",
+        "ingredients": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Bloem",
+        "text": "Bestrooi met de bloem en laat 3 min. garen.",
+        "ingredients": [
+          3
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Stoofvocht",
+        "text": "Voeg water, bouillonblokje, azijn, suiker, laurier en kruidnagels toe en breng aan de kook.",
+        "ingredients": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Stoven · 2½ uur",
+        "text": "Stoof 2½ uur met deksel op heel laag vuur en roer regelmatig.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Inkoken · 30 min",
+        "text": "Haal de deksel eraf en laat het laatste halfuur inkoken. Breng op smaak met peper en zout.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Serveren",
+        "text": "Serveer met de aardappeltjes.",
+        "ingredients": [
+          10
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Pan"
+    ]
+  },
+  {
+    "id": "ravioli-ovenschotel-met-paddenstoelen-en-bloemkool",
+    "title": "Ravioli-ovenschotel met paddenstoelen en bloemkool",
+    "category": "Hoofdgerecht",
+    "servings": "4 personen",
+    "info": "(weekkaart, donderdag, en ook de losse kaart \"Pastaschotel\") Oven: eerst 220 °C, daarna 180 °C. Bron: Allerhande",
+    "source": {
+      "name": "Allerhande"
+    },
+    "ingredients": [
+      "½ bloemkool",
+      "400 g paddenstoelen voor pasta en risotto (met tijm en oregano)",
+      "4 el milde olijfolie",
+      "Kruiden, peper en eventueel zout naar smaak",
+      "500 g verse ravioli ai funghi",
+      "450 g koelverse formaggi pastasaus",
+      "50 ml water",
+      "2 el panko",
+      "Aluminiumfolie (eventueel)"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Snijden",
+        "text": "Verwarm de oven voor op 220 °C. Snijd de bloemkool in roosjes van ca. 1½ cm en de paddenstoelen in plakjes. Ris de blaadjes van tijm en oregano.",
+        "ingredients": [
+          0,
+          1
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Groenten kruiden",
+        "text": "Meng bloemkool en paddenstoelen in de ovenschaal met olie, kruiden, peper en eventueel zout.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "220 °C · 20 min",
+        "text": "Bak ca. 20 min. in het midden van de oven goudbruin. Schep halverwege om.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "type": "voorbereiden",
+        "label": "Oven naar 180 °C",
+        "text": "Haal de schaal eruit en zet de oven op 180 °C.",
+        "ingredients": []
+      },
+      {
+        "type": "mengen",
+        "label": "Ravioli toevoegen",
+        "text": "Meng ravioli, pastasaus en water erdoor en bestrooi met panko.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "180 °C · 20 min",
+        "text": "Bak ca. 20 min. onder in de oven tot de pasta gaar is. Dek eventueel af met folie.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "aardappeltjes-uit-de-oven-vissticks-en-spinazie-a-la-creme",
+    "title": "Aardappeltjes uit de oven, vissticks en spinazie à la crème",
+    "category": "Hoofdgerecht",
+    "servings": null,
+    "info": "Oven: 200 °C. Geen bron, hoeveelheden zijn indicatief",
+    "source": {
+      "name": "Eigen verzameling"
+    },
+    "ingredients": [
+      "1 kg aardappeltjes",
+      "2 el milde olijfolie",
+      "8 vissticks",
+      "1 kg verse spinazie",
+      "1 ui",
+      "1 teen knoflook",
+      "20 g boter",
+      "200 ml room",
+      "Nootmuskaat, zout en peper"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Aardappeltjes",
+        "text": "Verwarm de oven voor. Halveer de aardappeltjes en meng met olie, zout en peper.",
+        "ingredients": [
+          0,
+          1,
+          8
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "200 °C · eerste fase",
+        "text": "Bak de aardappeltjes op 200 °C. De totale oventijd is 35 tot 40 min.",
+        "ingredients": [
+          0,
+          1,
+          8
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "200 °C · laatste 15 min",
+        "text": "Leg de vissticks de laatste 15 min. bij de aardappeltjes.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          8
+        ]
+      },
+      {
+        "type": "voorbereiden",
+        "label": "Spinazie & ui",
+        "text": "Was de spinazie en laat goed uitlekken. Snipper de ui en snijd de knoflook fijn.",
+        "ingredients": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Fruit & slink",
+        "text": "Smelt de boter en fruit ui en knoflook 3 min. Voeg de spinazie toe en laat slinken.",
+        "ingredients": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Roomsaus",
+        "text": "Roer de room erdoor en laat 3 min. sudderen. Breng op smaak met nootmuskaat, zout en peper.",
+        "ingredients": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Serveren",
+        "text": "Serveer alles samen.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "notes": "",
+    "tags": [
+      "Oven"
+    ]
+  },
+  {
+    "id": "drumsticks-bloemkool-kruidenboter",
+    "title": "Drumsticks uit de oven met bloemkool en kruidenboter",
+    "category": "Hoofdgerecht",
+    "servings": "2 personen",
+    "info": "Oven: 200 °C. Bereiden: 15 min. Oventijd: 40 min.",
+    "source": {
+      "name": "Allerhande",
+      "url": "https://www.ah.nl/allerhande/recept/R-R1199317/drumsticks-uit-de-oven-met-bloemkool-en-kruidenboter"
+    },
+    "ingredients": [
+      "600 g kipdrumsticks",
+      "2 el milde olijfolie",
+      "½ tl cayennepeper",
+      "Peper en eventueel zout",
+      "1 kg bloemkool",
+      "½ el kerriepoeder",
+      "1 tl gemalen knoflook",
+      "40 g veldsla",
+      "50 g kruidenboter"
+    ],
+    "steps": [
+      {
+        "type": "voorbereiden",
+        "label": "Kip insnijden",
+        "text": "Verwarm de oven voor op 200 °C. Maak twee diagonale inkepingen in iedere drumstick.",
+        "ingredients": [
+          0
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Kip kruiden",
+        "text": "Gebruik 1 el olie met cayenne, peper en eventueel zout voor de kip. Leg de kip op bakpapier op de bakplaat.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "200 °C · 15 min",
+        "text": "Rooster de kip eerst 15 minuten.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "type": "voorbereiden",
+        "label": "Bloemkool",
+        "text": "Maak roosjes van de bloemkool terwijl de kip in de oven staat.",
+        "ingredients": [
+          4
+        ]
+      },
+      {
+        "type": "mengen",
+        "label": "Bloemkool kruiden",
+        "text": "Meng de roosjes met de resterende olie, kerrie en knoflook; voeg peper en desgewenst zout toe.",
+        "ingredients": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "type": "oven",
+        "label": "200 °C · 25 min",
+        "text": "Keer de drumsticks, leg de bloemkool erbij en rooster nog ongeveer 25 minuten, totdat de kip gaar is.",
+        "ingredients": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "type": "afmaken",
+        "label": "Serveren",
+        "text": "Maak de borden op met veldsla, geroosterde bloemkool en kip; voeg de kruidenboter toe.",
+        "ingredients": [
+          0,
+          4,
+          7,
+          8
+        ]
+      }
+    ],
+    "notes": "Benodigd: bakpapier.",
+    "tags": [
+      "Oven",
+      "Kip",
+      "Glutenvrij"
+    ]
+  }
+]
