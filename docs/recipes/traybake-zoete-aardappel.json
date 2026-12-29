@@ -1,0 +1,194 @@
+{
+  "id": "traybake-zoete-aardappel",
+  "title": "Traybake zoete aardappel",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Oven: 200 °C. Totale tijd: 45 min. Oventijd: 25 min.",
+  "source": {
+    "name": "Jumbo",
+    "url": "https://www.jumbo.com/nl-be/recepten/traybake-zoete-aardappel-505512"
+  },
+  "ingredients": [
+    "1 kg zoete aardappelen",
+    "700 g broccoli",
+    "2 tenen knoflook",
+    "3 el olijfolie",
+    "320 g gehaktballetjes",
+    "Peper naar smaak",
+    "150 g yoghurt Griekse stijl (10% vet)",
+    "3 takjes peterselie"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorverwarmen",
+      "text": "Zet de oven op 200 °C en leg bakpapier op een bakplaat.",
+      "ingredients": []
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Maak van de geschilde zoete aardappelen partjes van 2 cm. Verdeel de broccoli in roosjes en snijd de steel in plakjes. Spreid alles uit op de bakplaat.",
+      "ingredients": [
+        0,
+        1
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Knoflookolie",
+      "text": "Pers 1 teen knoflook en roer die door de olijfolie.",
+      "ingredients": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Bakplaat vullen",
+      "text": "Druppel de knoflookolie over de groenten, verdeel de gehaktballetjes ertussen en maal er peper over.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 25 min",
+      "text": "Bak alles in 25 minuten gaar.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Peterselieyoghurt",
+      "text": "Pers tijdens het bakken de andere teen knoflook, hak de peterselie fijn en roer beide door de yoghurt.",
+      "ingredients": [
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Schep de peterselieyoghurt over de warme traybake.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "notes": "Benodigd: bakpapier en knoflookpers. Variatie: neem bloemkool in plaats van broccoli en roer 1 tl kerrie door de knoflookolie. Vegan: kies plantaardige balletjes en ongezoete sojayoghurt.",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 200 °C",
+      "Bekleed een bakplaat met bakpapier"
+    ],
+    "rows": [
+      [
+        2,
+        "1 teen knoflook"
+      ],
+      3,
+      0,
+      1,
+      4,
+      5,
+      [
+        2,
+        "1 teen knoflook"
+      ],
+      7,
+      6
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "pers"
+        ],
+        [
+          2,
+          2,
+          "schil\npartjes 2 cm"
+        ],
+        [
+          3,
+          3,
+          "roosjes\nsteel in plakjes"
+        ],
+        [
+          6,
+          6,
+          "pers"
+        ],
+        [
+          7,
+          7,
+          "hak fijn"
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          "meng"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "besprenkel"
+        ]
+      ],
+      [
+        [
+          0,
+          5,
+          "balletjes ertussen\npeper erover"
+        ]
+      ],
+      [
+        [
+          0,
+          5,
+          "bak\n200 °C\n25 min"
+        ],
+        [
+          6,
+          8,
+          "meng"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "yoghurt erover"
+        ]
+      ]
+    ]
+  }
+}
