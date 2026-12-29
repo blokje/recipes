@@ -12,19 +12,20 @@ const normalize = text => String(text ?? "").normalize("NFD").replace(/\p{Diacri
 let recipes = [], favorites = new Set(read("recipes-favorites", [])), onlyFavorites = false;
 let view = "card", routeVersion = 0, visibleLimit = 24;
 const recipeCache = new Map();
+let libraryScroll = 0;
+const recipeMeta = (recipe, short) => [recipe.servings, (short ? recipe.info.replace(/^\(.*?\)\s*/, "") : recipe.info).split("Bron:")[0].trim().replace(/\.$/, "")].filter(Boolean).join(" · ");
 function toggleFavorite(id) {
   favorites.has(id) ? favorites.delete(id) : favorites.add(id);
   save("recipes-favorites", [...favorites]);
 }
 function heart(recipe) {
   const selected = favorites.has(recipe.id);
-  const button = el("button", "heart", selected ? "♥" : "♡");
+  const button = el("button", "heart");
   button.type = "button";
   button.setAttribute("aria-label", selected ? "Verwijder uit favorieten" : "Bewaar als favoriet");
   button.setAttribute("aria-pressed", String(selected));
   button.onclick = () => {
     toggleFavorite(recipe.id);
-    button.textContent = favorites.has(recipe.id) ? "♥" : "♡";
     button.setAttribute("aria-pressed", String(favorites.has(recipe.id)));
     button.setAttribute("aria-label", favorites.has(recipe.id) ? "Verwijder uit favorieten" : "Bewaar als favoriet");
     if (onlyFavorites && !$("library").hidden) renderLibrary();
@@ -40,19 +41,18 @@ function renderLibrary() {
       (!$("method").value || r.tags.includes($("method").value)) &&
       (!onlyFavorites || favorites.has(r.id));
   });
-  $("count").textContent = matches.length + (matches.length === 1 ? " recept" : " recepten");
+  $("count").textContent = matches.length;
   $("results").replaceChildren();
   if (!matches.length) $("results").append(el("p","empty","Geen recepten gevonden. Probeer een andere zoekterm."));
+  let category;
   for (const recipe of matches.slice(0, visibleLimit)) {
-    const card = el("article","recipe"), top = el("div","recipe-top");
-    top.append(el("span","source",recipe.source.name),heart(recipe));
+    if (recipe.category !== category) $("results").append(el("h2", "group", category = recipe.category));
+    const card = el("article","recipe"), main = el("div","recipe-main");
     const h = el("h3"), link = el("a",null,recipe.title);
     link.href = "#" + recipe.id;
     h.append(link);
-    const meta = [recipe.servings, recipe.info.split("Bron:")[0].trim()].filter(Boolean).join(" · ");
-    const tags = el("div","tags");
-    [recipe.category,...recipe.tags].forEach(t => tags.append(el("span","tag",t)));
-    card.append(top,h,el("p","meta",meta),tags);
+    main.append(h,el("p","meta",recipeMeta(recipe,true)));
+    card.append(main,heart(recipe));
     $("results").append(card);
   }
   if (matches.length > visibleLimit) {
@@ -70,23 +70,19 @@ function grid(recipe) {
   table.setAttribute("aria-label", recipe.title);
   const rows = card.rows.map(row => Array.isArray(row) ? row[1] : recipe.ingredients[row]);
   const columns = card.columns;
-  const ingredientWidth = 315;
   // Wider only where the actual action label needs it, keeping short columns narrow.
   const widths = columns.map(column => Math.max(70, Math.min(115,
     Math.max(...column.map(action => Math.max(...action[2].split(/\s+/).map(word => word.length)))) * 8 + 14)));
-  const width = ingredientWidth + widths.reduce((sum, w) => sum + w, 0);
-  table.style.width = width + "px";
-  table.style.minWidth = width + "px";
-  wrap.style.maxWidth = (width + 4) + "px";
+  // CSS bepaalt de ingrediëntenkolom (--first), zodat draaien van de telefoon direct werkt.
+  wrap.style.setProperty("--actions", widths.reduce((sum, w) => sum + w, 0) + "px");
   const colgroup = el("colgroup");
-  [ingredientWidth, ...widths].forEach(w => {
-    const col = el("col"); col.style.width = (w / width * 100) + "%"; colgroup.append(col);
-  });
+  colgroup.append(el("col", "first"));
+  widths.forEach(w => { const col = el("col"); col.style.width = w + "px"; colgroup.append(col); });
   table.append(colgroup);
   if (card.setup.length) {
     const head = el("thead");
     for (const instruction of card.setup) {
-      const row = el("tr"), cell = el("td", "matrix-intro", instruction);
+      const row = el("tr"), cell = el("td", "matrix-intro"); cell.append(el("span", null, instruction));
       cell.colSpan = columns.length + 1; row.append(cell); head.append(row);
     }
     table.append(head);
@@ -130,11 +126,19 @@ function grid(recipe) {
   layout.append(wrap, details);
   return layout;
 }
-function stepList(recipe) {
+function stepList(recipe, showIngredients = false) {
   const list = el("ol","step-list");
+  // Toon een ingrediënt bij het eerste gebruik. Verdeelde porties staan in de staptekst.
+  const rows = (recipe.card?.rows ?? []).map(row => Array.isArray(row) ? row[0] : row);
+  const shown = new Set(rows.filter((n,i) => rows.indexOf(n) !== i));
   recipe.steps.forEach((s,i) => {
     const li = el("li",s.type);
-    li.append(el("b",null,(i+1)+". "+s.label),el("p",null,s.text));list.append(li);
+    const body = el("div");
+    body.append(el("b",null,s.label),el("p",null,s.text));
+    const uses = s.ingredients.filter(n => !shown.has(n));
+    uses.forEach(n => shown.add(n));
+    if (showIngredients && uses.length) body.append(el("p","uses",uses.map(n => recipe.ingredients[n]).join(" · ")));
+    li.append(el("span","number",i+1),body);list.append(li);
   });
   return list;
 }
@@ -151,13 +155,13 @@ function cooking(recipe) {
   });
   const reset = el("button",null,"Vinkjes wissen");
   reset.onclick = () => {checked.clear(); save(key,[]);list.querySelectorAll("input").forEach(i=>i.checked=false);};
-  ingredients.append(list,reset); steps.append(el("h2",null,"Bereiding"),stepList(recipe)); layout.append(ingredients,steps);
+  ingredients.append(list,reset); steps.append(el("h2",null,"Bereiding"),stepList(recipe,true)); layout.append(ingredients,steps);
   return layout;
 }
 function renderDetail(recipe) {
   const d = $("detail"); d.replaceChildren();
-  const back = el("a","back","‹ Alle recepten"); back.href = "#";
-  const h = el("div","detail-head"); h.append(el("span","tag",recipe.category),el("h1",null,recipe.title),el("p","detail-meta",[recipe.servings,recipe.info].filter(Boolean).join(" · ")));
+  const back = el("a","back","Alle recepten"); back.href = "#";
+  const h = el("div","detail-head"); h.append(el("h1",null,recipe.title),el("p","detail-meta",recipeMeta(recipe)));
   const controls = el("div","detail-actions"), tabs = el("div","view-tabs");
   for (const [id,label] of [["card","Receptkaart"],["cook","Kookmodus"]]) {
     const b = el("button",null,label); b.setAttribute("aria-pressed",String(view===id)); b.onclick = () => {view=id; renderDetail(recipe);}; tabs.append(b);
@@ -165,7 +169,7 @@ function renderDetail(recipe) {
   const print = el("button",null,"Print"); print.onclick = () => window.print();
   controls.append(tabs,heart(recipe),print);
   if (recipe.source.url && /^https:\/\//.test(recipe.source.url)) {
-    const link = el("a",null,"Origineel recept ↗"); link.href=recipe.source.url; link.target="_blank";link.rel="noopener noreferrer"; controls.append(link);
+    const link = el("a",null,"Origineel recept"); link.href=recipe.source.url; link.target="_blank";link.rel="noopener noreferrer"; controls.append(link);
   }
   d.dataset.view = view;
   d.append(back,h,controls,view==="card"?grid(recipe):cooking(recipe));
@@ -175,17 +179,18 @@ function renderDetail(recipe) {
 async function route() {
   const version = ++routeVersion;
   const entry = recipes.find(r => "#" + r.id === location.hash);
+  if (entry && !$("library").hidden) libraryScroll = scrollY;
   $("library").hidden = !!entry;
   $("detail").hidden = !entry;
   if (!entry) {
     document.title = "Receptenboek";
     renderLibrary();
-    window.scrollTo(0, 0);
+    window.scrollTo(0, libraryScroll);
     return;
   }
   document.title = entry.title + " | Receptenboek";
   const detail = $("detail");
-  const back = el("a", "back", "‹ Alle recepten"); back.href = "#";
+  const back = el("a", "back", "Alle recepten"); back.href = "#";
   detail.replaceChildren(back, el("p", null, "Recept laden…"));
   try {
     let recipe = recipeCache.get(entry.id);
@@ -211,9 +216,13 @@ $("method").addEventListener("change",resetResults);
 $("favorites").onclick=()=>{onlyFavorites=!onlyFavorites; visibleLimit=24;$("favorites").setAttribute("aria-pressed",String(onlyFavorites));renderLibrary();};
 $("theme").onclick=()=>{
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme=dark?"light":"dark";save("recipes-theme",document.documentElement.dataset.theme);
+  applyTheme(dark?"light":"dark");save("recipes-theme",document.documentElement.dataset.theme);
 };
-const theme=read("recipes-theme",null);if(theme)document.documentElement.dataset.theme=theme;
+function applyTheme(theme) {
+  document.documentElement.dataset.theme=theme;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=theme==="dark"?"#171a18":"#ffffff");
+}
+const theme=read("recipes-theme",null);if(theme)applyTheme(theme);
 $("add").onclick=()=>{$("add-dialog").showModal();$("recipe-url").focus();};
 $("copy-import").onclick=async()=>{
   const input=$("recipe-url");
@@ -225,6 +234,9 @@ $("copy-import").onclick=async()=>{
 window.addEventListener("hashchange",route);
 fetch("recipes/index.json", {cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
   recipes=data.map(r=>({...r, searchText:normalize([r.title,r.category,r.info,r.source.name,...r.tags,r.search].join(" "))})).sort((a,b)=>a.title.localeCompare(b.title,"nl"));
+  // Grootste categorie eerst, daarbinnen alfabetisch.
+  const size=c=>recipes.filter(r=>r.category===c).length;
+  recipes.sort((a,b)=>size(b.category)-size(a.category)||a.category.localeCompare(b.category,"nl"));
   [...new Set(recipes.map(r=>r.category))].sort().forEach(c=>{const option=el("option",null,c);option.value=c;$("category").append(option);});
   route();
 }).catch(()=>{$("results").replaceChildren(el("p","empty","De recepten kunnen niet worden geladen. Probeer de pagina opnieuw."));});
