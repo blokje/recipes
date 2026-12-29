@@ -15,7 +15,7 @@
 - `docs/style.css`: responsive layout and recipe-card colors, dark mode and print.
 - `docs/art.js`: hand-drawn SVG illustration and tile color per recipe, chosen by keywords in the title (earliest match wins, frying pan as fallback). Static code only, never recipe text.
 - `docs/app.js`: filtering, routing, rendering and localStorage.
-- `docs/shopping.js`: shopping list (`#/boodschappen`): selection, servings per dish, merged checklist. Loaded before `app.js` and uses its helpers at call time. Ingredients merge only when name and unit match exactly; counted items are rounded up to whole pieces.
+- `docs/shopping.js`: shopping list (`#/boodschappen`): selection, servings per dish, merged checklist. Loaded before `app.js` and uses its helpers at call time. Ingredients merge only when name and unit match exactly; counted items are rounded up to whole pieces. Items are grouped by store aisle through keywords in `AISLE_WORDS` (first matching rule wins, otherwise Overig); extend that list when an imported ingredient lands in the wrong aisle.
 - `tools/validate.py`: dependency-free catalog validation.
 - `README.md`: use and local preview.
 

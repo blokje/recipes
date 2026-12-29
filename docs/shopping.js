@@ -43,6 +43,22 @@ function shoppingToggle(recipe) {
   return button;
 }
 
+// Winkelafdelingen in looproute. AISLE_WORDS: de eerste regel die past telt, dus samenstellingen
+// als paprikapoeder en tomatenpuree staan boven paprika en tomaat. Zonder treffer: Overig.
+const AISLES = ["Groente en fruit", "Vlees en vis", "Zuivel en koeling", "Voorraadkast", "Kruiden en bakken", "Diepvries", "Overig"];
+const AISLE_WORDS = [
+  ["Diepvries", /visstick|diepvries|\bijs\b/],
+  ["Zuivel en koeling", /kruidenboter|roomboter|koelvers|ravioli|tortellini|gnocchi/],
+  ["Voorraadkast", /bouillon|azijn|puree|tomatensaus|tomato frito|passata|ketjap|sojasaus|chipotle|mosterd|mayonaise|ketchup|uit pot|in blik|chips|olijfolie|(?<!f)olie\b|wijn\b|malbec|m&m|panko|pindakaas|honing/],
+  ["Kruiden en bakken", /poeder|gemalen|specerij|gedroogd|bloem\b|bakmeel|suiker|cacao|chocola|vanille|kruidnagel|laurier|komijn|kerrie|oregano|nootmuskaat|venkelzaad|baharat|kaneel|peper\b|\bzout|kruiden\b|bakpoeder|gist\b/],
+  ["Groente en fruit", /aardappel|krieltje|\bui(en)?\b|bosui|sjalot|knoflook|tomaat|tomaten|paprika|courgette|aubergine|komkommer|prei\b|wortel|\bpeen|winterpe|kool\b|broccoli|spinazie|andijvie|champignon|paddenstoel|sperzieboon|sperziebonen|\bsla\b|veldsla|rucola|avocado|limoen|citroen|sinaasappel|appel|peer|peren|peterselie|basilicum|koriander|bieslook|munt\b|tijm|rozemarijn|gember|selderij|venkel/],
+  ["Vlees en vis", /gehakt|kip|drumstick|worst|spek|ham\b|rund|varken|biefstuk|riblap|zalm|kabeljauw|tonijn|garnal|\bvis/],
+  ["Zuivel en koeling", /kaas|yoghurt|melk|room\b|boter\b|eieren|\bei\b|ricotta|mozzarella|feta|creme fraiche|kwark/],
+  ["Voorraadkast", /pasta|spaghetti|macaroni|lasagne|rijst|couscous|linzen|bonen|kikkererwt|noedel|wrap|tortilla|brood|noten/]
+];
+// Toelichting tussen haakjes telt niet mee, zoals "(met tijm en oregano)".
+const aisleOf = name => AISLE_WORDS.find(([, words]) => words.test(normalize(name).replace(/\(.*?\)/g, "")))?.[0] ?? "Overig";
+
 /** Telt gelijke ingrediënten op, alleen bij dezelfde naam en eenheid. Bij twijfel blijven regels apart. */
 function shoppingItems(selection) {
   const items = new Map();
@@ -63,7 +79,7 @@ function shoppingItems(selection) {
   }
   return [...items.values()].map(({line, amount, name, counted, total, titles}) =>
     // Losse stuks koop je heel: rond na het optellen naar boven af.
-    ({text:amount ? scaleIngredient(line, (counted ? Math.ceil(total - 1e-6) : total) / amount) : line, measured:!!amount, name, titles:[...titles]}))
+    ({text:amount ? scaleIngredient(line, (counted ? Math.ceil(total - 1e-6) : total) / amount) : line, name, titles:[...titles]}))
     .sort((a, b) => a.name.localeCompare(b.name, "nl"));
 }
 
@@ -119,10 +135,10 @@ async function renderShoppingItems(target, chosen) {
   save(key, [...checked]);
   target.replaceChildren();
   if (failed.length) target.append(el("p", "notes", "Niet geladen en dus niet meegeteld: " + failed.join(", ") + ". Probeer de pagina opnieuw."));
-  for (const measured of [true, false]) {
-    const group = items.filter(item => item.measured === measured);
+  for (const aisle of AISLES) {
+    const group = items.filter(item => aisleOf(item.name) === aisle);
     if (!group.length) continue;
-    if (!measured) target.append(el("h3", null, "Naar smaak of zonder hoeveelheid"));
+    target.append(el("h3", null, aisle));
     const list = el("ul", "checklist");
     for (const item of group) {
       const li = el("li"), label = el("label"), input = el("input"), text = el("span", null, item.text);
