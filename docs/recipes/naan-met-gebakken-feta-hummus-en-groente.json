@@ -1,0 +1,64 @@
+{
+  "id": "naan-met-gebakken-feta-hummus-en-groente",
+  "title": "Naan met gebakken feta, hummus en groente",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Oven: 200 °C. Bereiden: 10 min. Oventijd: 10 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1194975/naan-met-gebakken-feta-hummus-en-groente"
+  },
+  "ingredients": [
+    "200 g feta",
+    "4 el milde olijfolie",
+    "1 el Provençaalse kruiden",
+    "4 mininaans",
+    "800 g Provençaalse roerbakmix",
+    "2 el Franse ratatouillekruiden",
+    "200 g pikante hummus",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorverwarmen",
+      "text": "Verwarm de oven voor op 200 °C.",
+      "ingredients": []
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Feta kruiden",
+      "text": "Dep de feta droog, bestrijk met 2 el olie en bestrooi rondom met de Provençaalse kruiden. Leg in een kleine ovenschaal.",
+      "ingredients": [0, 1, 2]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 10 min",
+      "text": "Bak de feta 10 min. in het midden van de oven.",
+      "ingredients": [0, 1, 2]
+    },
+    {
+      "type": "mengen",
+      "label": "Groente bakken · 8 min",
+      "text": "Verhit intussen de overige 2 el olie in een hapjespan. Bak de roerbakmix met de ratatouillekruiden, peper en zout 8 min. op middelhoog vuur en schep regelmatig om.",
+      "ingredients": [1, 4, 5, 7]
+    },
+    {
+      "type": "afmaken",
+      "label": "Beleggen",
+      "text": "Besmeer de naans met hummus en verdeel de groente erover. Breek de feta in stukken en leg die erop.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "card": {
+    "setup": ["Verwarm de oven voor op 200 °C"],
+    "rows": [0, [1, "2 el milde olijfolie"], 2, [1, "2 el milde olijfolie"], 4, 5, 7, 3, 6],
+    "columns": [
+      [[0, 2, "dep droog\nbestrijk, kruid"], [3, 6, "bak\nmiddelhoog vuur\n8 min"], [7, 8, "besmeer"]],
+      [[0, 2, "bak\n200 °C\n10 min"], [3, 8, "groente\nop naan"]],
+      [[0, 8, "feta erover"]]
+    ]
+  },
+  "notes": "",
+  "tags": ["Oven", "Pan", "Vegetarisch"]
+}

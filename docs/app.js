@@ -27,7 +27,9 @@ const PLURALS = [["ui","uien"],["bosui","bosuien"],["teen","tenen"],["teentje","
   ["komkommer","komkommers"],["prei","preien"],["avocado","avocado's"],["limoen","limoenen"],["citroen","citroenen"],
   ["bloemkool","bloemkolen"],["rodekool","rodekolen"],["krop","kroppen"],["visstick","vissticks"],["kruidnagel","kruidnagels"],
   ["varkensbraadworst","varkensbraadworsten"],["runderbouillonblokje","runderbouillonblokjes"],["vanillestokje","vanillestokjes"],
-  ["gedroogd laurierblaadje","gedroogde laurierblaadjes"],["specerijenmix","specerijenmixen"]];
+  ["gedroogd laurierblaadje","gedroogde laurierblaadjes"],["specerijenmix","specerijenmixen"],
+  ["sinaasappel","sinaasappels"],["sjalot","sjalotten"],["mininaan","mininaans"],["hamburgerbroodje","hamburgerbroodjes"],
+  ["plakje","plakjes"],["augurk","augurken"],["rode peper","rode pepers"]];
 const parseAmount = text => {
   const fraction = text.match(/[½¼¾⅓⅔⅛]/)?.[0];
   return (parseFloat(text.replace(",", ".")) || 0) + (fraction ? FRACTIONS[fraction] : 0);

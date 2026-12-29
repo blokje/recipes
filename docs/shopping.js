@@ -49,12 +49,12 @@ const AISLES = ["Groente en fruit", "Vlees en vis", "Zuivel en koeling", "Voorra
 const AISLE_WORDS = [
   ["Diepvries", /visstick|diepvries|\bijs\b/],
   ["Zuivel en koeling", /kruidenboter|roomboter|koelvers|ravioli|tortellini|gnocchi/],
-  ["Voorraadkast", /bouillon|azijn|puree|tomatensaus|pastasaus|tomato frito|passata|ketjap|sojasaus|chipotle|mosterd|mayonaise|ketchup|uit pot|in blik|chips|olijfolie|(?<!f)olie\b|wijn\b|malbec|m&m|panko|pinda|stir fry sauce|honing/],
-  ["Kruiden en bakken", /poeder|gemalen|specerij|gedroogd|bloem\b|bakmeel|suiker|cacao|chocola|vanille|kruidnagel|laurier|komijn|kerrie|oregano|nootmuskaat|venkelzaad|baharat|kaneel|peper\b|\bzout|kruiden\b|bakpoeder|gist\b/],
-  ["Groente en fruit", /aardappel|krieltje|\bui(en)?\b|bosui|sjalot|knoflook|tomaat|tomaten|paprika|courgette|aubergine|komkommer|prei\b|wortel|\bpeen|winterpe|kool\b|broccoli|spinazie|andijvie|champignon|paddenstoel|wokgroente|sperzieboon|sperziebonen|\bsla\b|veldsla|rucola|avocado|limoen|citroen|sinaasappel|appel|peer|peren|peterselie|basilicum|koriander|bieslook|munt\b|tijm|rozemarijn|gember|selderij|venkel/],
+  ["Voorraadkast", /bouillon|azijn|puree|tomatensaus|pastasaus|tomato frito|passata|ketjap|sojasaus|chipotle|mosterd|mayonaise|ketchup|uit pot|in blik|chips|olijfolie|(?<!f)olie\b|wijn\b|malbec|m&m|panko|pinda|stir fry sauce|honing|kokosmelk|appelcider|chilisaus|augurk/],
+  ["Kruiden en bakken", /poeder|gemalen|specerij|gedroogd|bloem\b|bakmeel|suiker|cacao|chocola|vanille|kruidnagel|laurier|komijn|kerrie|oregano|nootmuskaat|venkelzaad|baharat|garam masala|kurkuma|kaneel|(?<!rode )peper\b|\bzout|kruiden\b|bakpoeder|gist\b/],
+  ["Groente en fruit", /aardappel|krieltje|\bui(en)?\b|bosui|sjalot|knoflook|tomaat|tomaten|paprika|courgette|aubergine|komkommer|prei\b|wortel|\bpeen|winterpe|kool\b|broccoli|spinazie|andijvie|champignon|paddenstoel|wokgroente|roerbakmix|rode peper|sperzieboon|sperziebonen|\bsla\b|veldsla|rucola|avocado|limoen|citroen|sinaasappel|appel|peer|peren|peterselie|basilicum|koriander|bieslook|munt\b|tijm|rozemarijn|gember|selderij|venkel/],
   ["Vlees en vis", /gehakt|kip|drumstick|worst|spek|ham\b|rund|varken|biefstuk|riblap|zalm|kabeljauw|tonijn|garnal|\bvis/],
-  ["Zuivel en koeling", /kaas|yoghurt|melk|room\b|boter\b|eieren|\bei\b|ricotta|mozzarella|feta|creme fraiche|kwark/],
-  ["Voorraadkast", /pasta|spaghetti|macaroni|lasagne|rijst|couscous|linzen|bonen|kikkererwt|noedel|wrap|tortilla|brood|noten/]
+  ["Zuivel en koeling", /kaas|yoghurt|melk|room\b|boter\b|eieren|\bei\b|ricotta|mozzarella|feta|creme fraiche|kwark|hummus/],
+  ["Voorraadkast", /pasta|spaghetti|macaroni|lasagne|rijst|couscous|linzen|bonen|kikkererwt|noedel|wrap|tortilla|brood|naan|noten/]
 ];
 // Toelichting tussen haakjes telt niet mee, zoals "(met tijm en oregano)".
 const aisleOf = name => AISLE_WORDS.find(([, words]) => words.test(normalize(name).replace(/\(.*?\)/g, "")))?.[0] ?? "Overig";

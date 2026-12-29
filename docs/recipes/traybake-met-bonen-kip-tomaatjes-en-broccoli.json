@@ -1,0 +1,79 @@
+{
+  "id": "traybake-met-bonen-kip-tomaatjes-en-broccoli",
+  "title": "Traybake met bonen, kip, tomaatjes en broccoli",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Oven: 200 °C. Bereiden: 15 min. Oventijd: 30 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1195518/traybake-met-bonen-kip-tomaatjes-en-broccoli"
+  },
+  "ingredients": [
+    "500 g broccoli",
+    "395 g kipdijfilet",
+    "800 g kidneybonen in blik",
+    "1 el kerriepoeder",
+    "2 el zonnebloemolie",
+    "250 g cherrytomaten",
+    "85 g veldsla",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorverwarmen",
+      "text": "Verwarm de oven voor op 200 °C en bekleed een bakplaat met bakpapier.",
+      "ingredients": []
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Snijden en spoelen",
+      "text": "Verdeel de broccoli in kleine roosjes, schil de stronk en snijd die in stukjes. Snijd de kip in stukjes van ca. 2 cm. Spoel de bonen af onder koud water en laat goed uitlekken.",
+      "ingredients": [0, 1, 2]
+    },
+    {
+      "type": "mengen",
+      "label": "Bakplaat vullen",
+      "text": "Meng de broccoli, kip en bonen met de kerrie, olie, peper en eventueel zout. Verdeel over de bakplaat.",
+      "ingredients": [0, 1, 2, 3, 4, 7]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · eerste 20 min",
+      "text": "Rooster 20 min. in het midden van de oven.",
+      "ingredients": [0, 1, 2, 3, 4, 7]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Tomaten toevoegen",
+      "text": "Halveer intussen de tomaten. Schep alles op de bakplaat om en verdeel de tomaten erover.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 7]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · nog 10 min",
+      "text": "Rooster nog 10 min. in het midden van de oven.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 7]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Schep de veldsla erdoor en serveer.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "card": {
+    "setup": ["Verwarm de oven voor op 200 °C", "Bekleed een bakplaat met bakpapier"],
+    "rows": [0, 1, 2, 3, 4, 7, 5, 6],
+    "columns": [
+      [[0, 0, "kleine roosjes"], [1, 1, "stukjes 2 cm"], [2, 2, "spoel af"], [6, 6, "halveer"]],
+      [[0, 5, "meng op\nbakplaat"]],
+      [[0, 5, "bak\n200 °C\n20 min"]],
+      [[0, 6, "schep om\ntomaten erop"]],
+      [[0, 6, "bak\n200 °C\n10 min"]],
+      [[0, 7, "veldsla erdoor"]]
+    ]
+  },
+  "notes": "",
+  "tags": ["Oven", "Lactosevrij", "Glutenvrij"]
+}

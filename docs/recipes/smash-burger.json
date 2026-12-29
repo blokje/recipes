@@ -1,0 +1,83 @@
+{
+  "id": "smash-burger",
+  "title": "Smash burger",
+  "category": "Hoofdgerecht",
+  "servings": "2 stukken",
+  "info": "Geen oven, koekenpan. Bereiden: 20 min.",
+  "source": {
+    "name": "Leuke Recepten",
+    "url": "https://www.leukerecepten.nl/recepten/smash-burger/"
+  },
+  "ingredients": [
+    "2 hamburgerbroodjes",
+    "400 g rundergehakt",
+    "Peper en zout naar smaak",
+    "4 plakjes cheddarkaas",
+    "1 ui",
+    "1 grote tomaat",
+    "1 krop romaine sla",
+    "1 el olie",
+    "3 el mayonaise",
+    "1 el ketchup",
+    "1 tl gladde mosterd",
+    "2 el augurkensap",
+    "1 grote augurk"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Burgersaus",
+      "text": "Snijd de augurk in blokjes. Roer ze met de mayonaise, ketchup, mosterd en het augurkensap tot een saus en zet die in de koelkast.",
+      "ingredients": [8, 9, 10, 11, 12]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Broodjes roosteren",
+      "text": "Snijd de broodjes open en rooster de snijkanten goudbruin en licht krokant in een droge, hete pan.",
+      "ingredients": [0]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Gehakt en groente",
+      "text": "Kruid het gehakt met peper en zout en verdeel het in gelijke ballen, twee per broodje. Snijd de ui in ringen en de tomaat in plakjes.",
+      "ingredients": [1, 2, 4, 5]
+    },
+    {
+      "type": "mengen",
+      "label": "Smashen",
+      "text": "Maak de olie op hoog vuur heet en leg de ballen in de pan. Leg er bakpapier op en druk ze met een spatel of burgerpers uit tot dunne burgers. Haal het bakpapier weg.",
+      "ingredients": [1, 2, 7]
+    },
+    {
+      "type": "mengen",
+      "label": "Burgers en ui bakken",
+      "text": "Bak de burgers tot de randen knapperig zijn en keer ze. Bak de uienringen mee in dezelfde pan.",
+      "ingredients": [1, 2, 4, 7]
+    },
+    {
+      "type": "mengen",
+      "label": "Kaas smelten",
+      "text": "Leg de cheddar op de burgers en laat smelten.",
+      "ingredients": [1, 2, 3, 4, 7]
+    },
+    {
+      "type": "afmaken",
+      "label": "Beleggen",
+      "text": "Besmeer de broodjes met de saus en leg er sla en tomaat op. Stapel op elk broodje twee burgers met gebakken ui en leg de bovenkant erop.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  ],
+  "card": {
+    "setup": [],
+    "rows": [1, 2, 7, 4, 3, 0, 12, 8, 9, 10, 11, 6, 5],
+    "columns": [
+      [[0, 1, "kruid\n2 ballen\nper broodje"], [3, 3, "in ringen"], [5, 5, "snijd open"], [6, 6, "in blokjes"], [12, 12, "in plakjes"]],
+      [[0, 2, "druk plat\nbak krokant\nhoog vuur"], [5, 5, "rooster droog"], [6, 10, "meng saus\nzet koel"]],
+      [[0, 3, "keer om\nbak ui mee"]],
+      [[0, 4, "laat kaas\nsmelten"]],
+      [[0, 12, "beleg"]]
+    ]
+  },
+  "notes": "De bron geeft geen baktijd voor de burgers.",
+  "tags": ["Pan"]
+}

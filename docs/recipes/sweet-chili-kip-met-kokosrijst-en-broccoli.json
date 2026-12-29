@@ -1,0 +1,95 @@
+{
+  "id": "sweet-chili-kip-met-kokosrijst-en-broccoli",
+  "title": "Sweet chili kip met kokosrijst en broccoli",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Geen oven, wok en steelpan. Bereiden: 25 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1202278/sweet-chili-kip-met-kokosrijst-en-broccoli"
+  },
+  "ingredients": [
+    "300 g basmatirijst",
+    "400 ml kokosmelk",
+    "600 ml water",
+    "500 g broccoli",
+    "1 middelgrote ui",
+    "20 g verse gember",
+    "4 tenen knoflook",
+    "3 bosuien",
+    "300 g kipdijfilet",
+    "2 el zonnebloemolie",
+    "5 el zoete chilisaus",
+    "3 el sojasaus"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Rijst wassen",
+      "text": "Spoel de rijst 4 keer in een kom met koud water en giet steeds af, tot het water helder blijft.",
+      "ingredients": [0]
+    },
+    {
+      "type": "mengen",
+      "label": "Kokosrijst koken · 8 min",
+      "text": "Breng de kokosmelk met 500 ml van het water aan de kook in een steelpan. Kook de rijst hierin 8 min. Giet af en houd de rijst warm met de deksel op de pan.",
+      "ingredients": [0, 1, 2]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Verdeel intussen de broccoli in roosjes en snijd de stronk in blokjes. Snijd de ui in halve ringen, de gember en knoflook fijn en de kip in dunne repen. Snijd de bosui in dunne ringen en houd wit en groen apart.",
+      "ingredients": [3, 4, 5, 6, 7, 8]
+    },
+    {
+      "type": "mengen",
+      "label": "Broccoli koken · 5 min",
+      "text": "Kook de broccoli 5 min. Begin ondertussen aan de kip.",
+      "ingredients": [3]
+    },
+    {
+      "type": "mengen",
+      "label": "Ui bakken · 1 min",
+      "text": "Maak de olie op hoog vuur heet in een wok en bak de ui 1 min.",
+      "ingredients": [4, 9]
+    },
+    {
+      "type": "mengen",
+      "label": "Knoflook en gember · 1 min",
+      "text": "Bak de knoflook en gember 1 min. mee.",
+      "ingredients": [4, 5, 6, 9]
+    },
+    {
+      "type": "mengen",
+      "label": "Kip bakken · 4 min",
+      "text": "Doe de kip en het wit van de bosui erbij en bak 4 min.",
+      "ingredients": [4, 5, 6, 7, 8, 9]
+    },
+    {
+      "type": "mengen",
+      "label": "Saus · 2 min",
+      "text": "Roer de chilisaus, de sojasaus en de resterende 100 ml water erdoor. Laat 2 min. op hoog vuur doorkoken.",
+      "ingredients": [2, 4, 5, 6, 7, 8, 9, 10, 11]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Schep de rijst in kommen met de kip en broccoli erop. Strooi het groen van de bosui erover.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    }
+  ],
+  "card": {
+    "setup": [],
+    "rows": [0, 1, [2, "500 ml water"], 9, 4, 5, 6, 8, [7, "wit van 3 bosuien"], 10, 11, [2, "100 ml water"], 3, [7, "groen van 3 bosuien"]],
+    "columns": [
+      [[0, 0, "spoel 4×"], [4, 4, "halve ringen"], [5, 6, "snijd fijn"], [7, 7, "dunne repen"], [8, 8, "dunne ringen"], [12, 12, "roosjes"], [13, 13, "dunne ringen"]],
+      [[0, 2, "kook\n8 min\ngiet af"], [3, 4, "bak\nhoog vuur\n1 min"], [12, 12, "kook\n5 min"]],
+      [[3, 6, "bak mee\n1 min"]],
+      [[3, 8, "bak\n4 min"]],
+      [[3, 11, "kook door\nhoog vuur\n2 min"]],
+      [[0, 13, "serveer"]]
+    ]
+  },
+  "notes": "",
+  "tags": ["Pan", "Lactosevrij"]
+}

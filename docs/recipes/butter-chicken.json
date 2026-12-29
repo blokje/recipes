@@ -1,0 +1,88 @@
+{
+  "id": "butter-chicken",
+  "title": "Butter chicken",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Geen oven, hapjespan. Totale tijd: 1 uur 25 min, waarvan 1 uur marineren.",
+  "source": {
+    "name": "Leuke Recepten",
+    "url": "https://www.leukerecepten.nl/recepten/butter-chicken-curry/"
+  },
+  "ingredients": [
+    "600 g kippendijen",
+    "3 el Griekse yoghurt",
+    "½ el garam masala",
+    "2 tl kurkuma",
+    "1 tl citroensap",
+    "2 tl gerookte paprikapoeder",
+    "Peper en zout naar smaak",
+    "Olie om in te bakken",
+    "250 g rijst",
+    "50 g roomboter",
+    "1 grote ui",
+    "1 teen knoflook",
+    "1 tl garam masala",
+    "400 ml passata",
+    "175 ml slagroom",
+    "Platte peterselie of koriander"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Kip marineren · 1 uur",
+      "text": "Snijd de kip in stukjes van ca. 3 cm. Meng de yoghurt met ½ el garam masala, 1 tl kurkuma, 1 tl paprikapoeder, het citroensap, peper en zout. Schep de kip erdoor en laat afgedekt 1 uur marineren in de koelkast.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "type": "mengen",
+      "label": "Kip aanbakken",
+      "text": "Bak de kip in een scheut hete olie rondom goudbruin. De kip hoeft nog niet gaar te zijn. Aanbaksels zijn goed voor de saus, maar laat ze niet zwart worden. Schep de kip uit de pan.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Rijst koken",
+      "text": "Kook intussen de rijst volgens de verpakking.",
+      "ingredients": [8]
+    },
+    {
+      "type": "mengen",
+      "label": "Ui en kruiden",
+      "text": "Snipper de ui en knoflook. Smelt de boter in dezelfde pan en bak hierin de ui en knoflook met 1 tl garam masala, 1 tl kurkuma, 1 tl paprikapoeder, peper en zout enkele minuten, tot de ui glazig is.",
+      "ingredients": [3, 5, 6, 9, 10, 11, 12]
+    },
+    {
+      "type": "mengen",
+      "label": "Saus",
+      "text": "Schenk de passata erbij en roer de aanbaksels los van de bodem. Roer ca. ¾ van de slagroom erdoor.",
+      "ingredients": [3, 5, 6, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "type": "mengen",
+      "label": "Sudderen · 5–10 min",
+      "text": "Doe de kip terug in de pan en laat 5 tot 10 min. zachtjes sudderen, tot de kip gaar is.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Hak de peterselie of koriander fijn. Schenk de rest van de slagroom over het gerecht, strooi de kruiden erover en serveer met de rijst.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    }
+  ],
+  "card": {
+    "setup": [],
+    "rows": [0, 1, 2, [3, "1 tl kurkuma"], 4, [5, "1 tl gerookte paprikapoeder"], 6, 7, 9, 10, 11, 12, [3, "1 tl kurkuma"], [5, "1 tl gerookte paprikapoeder"], 6, 13, [14, "ca. ¾ van de 175 ml slagroom"], [14, "rest van de slagroom"], 15, 8],
+    "columns": [
+      [[0, 0, "stukjes\n3 cm"], [9, 10, "snipper"], [18, 18, "hak fijn"], [19, 19, "kook volgens\nverpakking"]],
+      [[0, 6, "marineer\nkoelkast\n1 uur"]],
+      [[0, 7, "bak goudbruin\nhaal uit pan"]],
+      [[8, 14, "bak in\ndezelfde pan\ntot ui glazig"]],
+      [[8, 16, "roer tot saus"]],
+      [[0, 16, "sudder\n5–10 min"]],
+      [[0, 19, "serveer"]]
+    ]
+  },
+  "notes": "Korter of langer marineren kan ook: hoe langer, hoe meer smaak. De bron geeft geen hoeveelheid voor de peterselie of koriander.",
+  "tags": ["Pan"]
+}

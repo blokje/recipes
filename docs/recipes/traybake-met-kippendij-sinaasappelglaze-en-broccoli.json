@@ -1,0 +1,102 @@
+{
+  "id": "traybake-met-kippendij-sinaasappelglaze-en-broccoli",
+  "title": "Traybake met kippendij, sinaasappelglaze en broccoli",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Oven: 200 °C. Bereiden: 15 min. Oventijd: 30 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1195686/traybake-met-kippendij-sinaasappelglaze-en-broccoli"
+  },
+  "ingredients": [
+    "3 sinaasappels",
+    "2 sjalotten",
+    "2 el appelcider",
+    "2 el sojasaus",
+    "2 tl gemalen komijn",
+    "2 el bruine suiker",
+    "6 el zonnebloemolie",
+    "390 g kipdijfilet",
+    "3 tenen knoflook",
+    "1 kg krieltjes",
+    "600 g broccoliroosjes",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorverwarmen",
+      "text": "Verwarm de oven voor op 200 °C en bekleed een bakplaat met bakpapier.",
+      "ingredients": []
+    },
+    {
+      "type": "mengen",
+      "label": "Marinade",
+      "text": "Was 1 sinaasappel en rasp de oranje schil. Pers alle sinaasappels uit en snipper de sjalotten. Meng rasp, sap en sjalot met de appelcider, sojasaus, komijn, suiker en 3 el olie.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Kip marineren · 5 min",
+      "text": "Schep de kip door de marinade en laat 5 min. staan.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "type": "mengen",
+      "label": "Krieltjes",
+      "text": "Snijd de knoflook fijn. Schep de krieltjes om met de knoflook, de overige 3 el olie, peper en zout.",
+      "ingredients": [6, 8, 9, 11]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Bakplaat vullen",
+      "text": "Leg de kip met de aanhangende marinade op ⅓ van de bakplaat. Leg de broccoli ernaast en daarnaast de krieltjes. Bewaar de rest van de marinade.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · eerste 15 min",
+      "text": "Bak 15 min. in de oven.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    },
+    {
+      "type": "mengen",
+      "label": "Glaze inkoken · 20 min",
+      "text": "Kook ondertussen de overgebleven marinade in ca. 20 min. op laag vuur tot de helft in.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · nog 10 min",
+      "text": "Schep de kip, krieltjes en broccoli om, maar houd ze gescheiden. Bak 10 min. verder.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · laatste 5 min",
+      "text": "Schep de helft van de glaze over de kip en bak nog ca. 5 min., tot de kip gaar en goudbruin is.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Verdeel de krieltjes en broccoli over de borden en serveer de kip met de rest van de glaze.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    }
+  ],
+  "card": {
+    "setup": ["Verwarm de oven voor op 200 °C", "Bekleed een bakplaat met bakpapier"],
+    "rows": [0, 1, 2, 3, 4, 5, [6, "3 el zonnebloemolie"], 7, 9, [6, "3 el zonnebloemolie"], 8, 11, 10],
+    "columns": [
+      [[0, 0, "rasp 1 schil\npers alles"], [1, 1, "snipper"], [10, 10, "snijd fijn"]],
+      [[0, 6, "meng marinade"], [8, 11, "schep om"]],
+      [[0, 7, "marineer\n5 min"]],
+      [[0, 6, "kook rest in\nlaag vuur\n20 min"], [7, 12, "naast elkaar\nbak 200 °C\n15 min"]],
+      [[7, 12, "schep om\nbak 200 °C\n10 min"]],
+      [[0, 12, "halve glaze\nop kip\nbak 200 °C\n5 min"]],
+      [[0, 12, "serveer met\nrest glaze"]]
+    ]
+  },
+  "notes": "Vegetarisch: vervang de kip door 300 g vegetarische kipstukjes.",
+  "tags": ["Oven", "Lactosevrij"]
+}

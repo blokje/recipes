@@ -1,0 +1,81 @@
+{
+  "id": "mexicaanse-ovenschotel",
+  "title": "Mexicaanse ovenschotel",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Oven: 200 °C. Bereiden: 15 min. Oventijd: 25 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R650938/mexicaanse-ovenschotel"
+  },
+  "ingredients": [
+    "1 ui",
+    "2 el traditionele olijfolie",
+    "350 g vegetarisch gehakt",
+    "400 g Hollandse wokgroente",
+    "850 g barbecue minikrieltjes",
+    "390 g pikante pastasaus",
+    "100 ml water",
+    "100 g tortillachips nacho cheese",
+    "75 g geraspte jonge kaas",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorverwarmen",
+      "text": "Verwarm de oven voor op 200 °C en vet een ovenschaal van 20 x 25 cm in.",
+      "ingredients": []
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Snipper de ui.",
+      "ingredients": [0]
+    },
+    {
+      "type": "mengen",
+      "label": "Gehakt bakken · 2 min",
+      "text": "Bak het gehakt 2 min. in de hete olie in een wok.",
+      "ingredients": [1, 2]
+    },
+    {
+      "type": "mengen",
+      "label": "Groente meebakken · 3 min",
+      "text": "Doe de ui en wokgroente erbij en bak 3 min. mee.",
+      "ingredients": [0, 1, 2, 3]
+    },
+    {
+      "type": "mengen",
+      "label": "Krieltjes en saus",
+      "text": "Schep de krieltjes, pastasaus en het water erdoor en breng op smaak met peper en zout.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 9]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Schaal vullen",
+      "text": "Doe het mengsel in de ovenschaal. Leg de tortillachips erop en strooi de kaas erover.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 25 min",
+      "text": "Bak ca. 25 min., tot de krieltjes gaar zijn en de kaas is gesmolten.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    }
+  ],
+  "card": {
+    "setup": ["Verwarm de oven voor op 200 °C", "Vet een ovenschaal van 20 x 25 cm in"],
+    "rows": [1, 2, 0, 3, 4, 5, 6, 9, 7, 8],
+    "columns": [
+      [[2, 2, "snipper"]],
+      [[0, 1, "bak\n2 min"]],
+      [[0, 3, "bak mee\n3 min"]],
+      [[0, 7, "meng\nschep in schaal"]],
+      [[0, 9, "chips en kaas\nerop"]],
+      [[0, 9, "bak\n200 °C\n25 min"]]
+    ]
+  },
+  "notes": "Extra pittig: voeg een paar druppels tabasco toe. Lekker met kropsla, olijfolie en limoensap.",
+  "tags": ["Oven", "Pan", "Vegetarisch"]
+}

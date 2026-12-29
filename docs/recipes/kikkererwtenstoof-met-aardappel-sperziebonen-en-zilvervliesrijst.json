@@ -1,0 +1,90 @@
+{
+  "id": "kikkererwtenstoof-met-aardappel-sperziebonen-en-zilvervliesrijst",
+  "title": "Kikkererwtenstoof met aardappel, sperziebonen en zilvervliesrijst",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Geen oven, braadpan met deksel. Bereiden: 40 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1197691/kikkererwtenstoof-met-aardappel-sperziebonen-en-zilvervliesrijst"
+  },
+  "ingredients": [
+    "2 middelgrote uien",
+    "2 tenen knoflook",
+    "2 el milde olijfolie",
+    "1 kg vastkokende aardappelen",
+    "½ rode peper",
+    "1½ el kerriepoeder",
+    "400 g tomatenblokjes in blik",
+    "500 ml water",
+    "100 g zilvervliesrijst",
+    "400 g kikkererwten",
+    "450 g diepvries gebroken sperziebonen",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "mengen",
+      "label": "Ui en knoflook · 3 min",
+      "text": "Snipper de uien en snijd de knoflook fijn. Bak ze 3 min. in de hete olie in een braadpan op middelhoog vuur.",
+      "ingredients": [0, 1, 2]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Schil intussen de aardappelen en snijd ze in stukken van ca. 2 cm. Snijd de rode peper fijn.",
+      "ingredients": [3, 4]
+    },
+    {
+      "type": "mengen",
+      "label": "Kerrie en tomaat · 2 min",
+      "text": "Voeg de kerrie en tomatenblokjes toe en kook 2 min. op hoog vuur.",
+      "ingredients": [0, 1, 2, 5, 6]
+    },
+    {
+      "type": "mengen",
+      "label": "Aardappel meebakken · 1 min",
+      "text": "Bak de aardappel en rode peper 1 min. mee.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "type": "mengen",
+      "label": "Stoven · 15–20 min",
+      "text": "Schenk 500 ml kokend water erbij en breng aan de kook. Laat met de deksel op de pan 15 tot 20 min. zachtjes koken op laag vuur.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Rijst en kikkererwten",
+      "text": "Kook intussen de rijst volgens de verpakking. Spoel de kikkererwten af onder koud water en laat goed uitlekken.",
+      "ingredients": [8, 9]
+    },
+    {
+      "type": "mengen",
+      "label": "Laatste groente · 10 min",
+      "text": "Schep de kikkererwten en sperziebonen door de stoof en kook nog 10 min. zonder deksel. Breng op smaak met peper en eventueel zout.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Serveer de stoof met de rijst.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    }
+  ],
+  "card": {
+    "setup": [],
+    "rows": [0, 1, 2, 5, 6, 3, 4, [7, "500 ml kokend water"], 9, 10, 11, 8],
+    "columns": [
+      [[0, 0, "snipper"], [1, 1, "snijd fijn"], [5, 5, "schil\nstukken 2 cm"], [6, 6, "snijd fijn"], [8, 8, "spoel af"], [11, 11, "kook volgens\nverpakking"]],
+      [[0, 2, "bak\nmiddelhoog vuur\n3 min"]],
+      [[0, 4, "kook\nhoog vuur\n2 min"]],
+      [[0, 6, "bak mee\n1 min"]],
+      [[0, 7, "stoof met deksel\nlaag vuur\n15–20 min"]],
+      [[0, 10, "kook zonder\ndeksel 10 min\nkruid"]],
+      [[0, 11, "serveer"]]
+    ]
+  },
+  "notes": "",
+  "tags": ["Pan", "Vegetarisch", "Veganistisch", "Lactosevrij", "Glutenvrij"]
+}
