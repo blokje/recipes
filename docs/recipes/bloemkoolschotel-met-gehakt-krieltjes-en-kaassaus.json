@@ -2,10 +2,11 @@
   "id": "bloemkoolschotel-met-gehakt-krieltjes-en-kaassaus",
   "title": "Bloemkoolschotel met gehakt, krieltjes en kaassaus",
   "category": "Hoofdgerecht",
-  "servings": null,
+  "servings": "4 personen",
   "info": "Oven: 200 °C. Ovenschaal ca. 32 x 20 cm. Bron: Leuke Recepten",
   "source": {
-    "name": "Leuke Recepten"
+    "name": "Leuke Recepten",
+    "url": "https://www.leukerecepten.nl/recepten/bloemkoolschotel-met-gehakt/"
   },
   "ingredients": [
     "800 g bloemkool",

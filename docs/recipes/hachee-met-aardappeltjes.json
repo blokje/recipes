@@ -2,10 +2,11 @@
   "id": "hachee-met-aardappeltjes",
   "title": "Hachee met aardappeltjes",
   "category": "Hoofdgerecht",
-  "servings": null,
+  "servings": "4 personen",
   "info": "Geen oven. Begin 's ochtends of vroeg in de middag, ca. 3 uur stoven. Bron: Allerhande",
   "source": {
-    "name": "Allerhande"
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R8302/hachee-maken"
   },
   "ingredients": [
     "5 middelgrote uien",
