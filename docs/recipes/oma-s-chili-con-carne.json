@@ -1,0 +1,86 @@
+{
+  "id": "oma-s-chili-con-carne",
+  "title": "Oma's chili con carne",
+  "category": "Hoofdgerecht",
+  "servings": "6 personen",
+  "info": "Geen oven, één hapjespan. Bereiden: 35 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1198941/oma-s-chili-con-carne"
+  },
+  "ingredients": [
+    "1 middelgrote ui",
+    "2 tenen knoflook",
+    "6 el milde olijfolie",
+    "500 g rundergehakt",
+    "1½ tl gemalen komijn",
+    "½ tl gemalen kaneel",
+    "1 tl gerookte-paprikapoeder hot",
+    "2 rode paprika's",
+    "400 g Hollandse bruine bonen uit pot",
+    "150 g mais in blik",
+    "800 g tomatenblokjes in blik",
+    "100 ml water",
+    "100 g geraspte belegen kaas",
+    "Peper en eventueel zout"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Snipper de ui en hak de knoflook fijn. Verwijder de zaadlijsten van de paprika's en snijd ze in stukjes van 1 cm.",
+      "ingredients": [0, 1, 7]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Bonen en mais spoelen",
+      "text": "Spoel de bonen en mais in een vergiet af met koud water en laat ze goed uitlekken. Dit kan ook terwijl het gehakt bakt.",
+      "ingredients": [8, 9]
+    },
+    {
+      "type": "mengen",
+      "label": "Fruiten · 2 min",
+      "text": "Maak de olie heet in een hapjespan en fruit hierin de ui en knoflook 2 min.",
+      "ingredients": [0, 1, 2]
+    },
+    {
+      "type": "mengen",
+      "label": "Gehakt bakken · 6 min",
+      "text": "Doe het gehakt, de komijn, kaneel en paprikapoeder erbij. Bak het gehakt in 6 min. bruin op middelhoog tot hoog vuur.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "type": "mengen",
+      "label": "Paprika meebakken · 3 min",
+      "text": "Schep de paprika erdoor en bak 3 min. mee op middelhoog tot hoog vuur.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "type": "mengen",
+      "label": "Stoven · 20 min",
+      "text": "Roer de tomatenblokjes, bonen, mais en het water erdoor en breng aan de kook. Zet het vuur laag en stoof 20 min. zonder deksel. Roer tussendoor af en toe.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    },
+    {
+      "type": "afmaken",
+      "label": "Op smaak en serveren",
+      "text": "Maak op smaak met peper en eventueel zout. Geef de geraspte kaas erbij.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    }
+  ],
+  "card": {
+    "setup": [],
+    "rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12],
+    "columns": [
+      [[0, 0, "snipper"], [1, 1, "hak fijn"], [7, 7, "stukjes\n1 cm"], [8, 9, "spoel en\nlaat uitlekken"]],
+      [[0, 2, "fruit\n2 min"]],
+      [[0, 6, "bak bruin\n6 min"]],
+      [[0, 7, "bak mee\n3 min"]],
+      [[0, 11, "kook, dan stoof\nlaag vuur\nzonder deksel\n20 min"]],
+      [[0, 12, "breng op smaak"]],
+      [[0, 13, "serveer"]]
+    ]
+  },
+  "notes": "Vegetarisch: vervang het gehakt door tofu of vegetarisch rulgehakt. Lekker met rijst, tortillachips of wraps.",
+  "tags": ["Pan"]
+}
