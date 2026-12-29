@@ -56,42 +56,58 @@ function renderLibrary() {
   }
 }
 function grid(recipe) {
-  const wrap = el("div","recipe-grid"), table = el("table");
+  const wrap = el("div","recipe-grid"), table = el("table","recipe-matrix");
   wrap.tabIndex = 0;
   wrap.setAttribute("aria-label","Bereidingsschema, horizontaal scrollbaar");
-  table.style.minWidth = Math.max(640, 200 + recipe.steps.length * 175) + "px";
-  const head = el("thead"), row = el("tr"), ingredientHead = el("th","ingredient-head","Ingrediënten");
-  ingredientHead.scope = "col"; row.append(ingredientHead);
-  recipe.steps.forEach((s,i) => {
-    const th = el("th","step " + s.type,(i+1) + ". " + s.label);
-    th.scope = "col"; row.append(th);
-  });
-  head.append(row); table.append(head);
-  const body = el("tbody"), covered = recipe.steps.map(() => 0);
-  const spans = recipe.ingredients.map((_,i) => {
-    const usage = recipe.steps.map((s,j) => s.ingredients.includes(i) ? j : -1).filter(j => j >= 0);
-    return [usage[0] ?? Infinity,usage.at(-1) ?? -1];
-  });
-  recipe.ingredients.forEach((ingredient,i) => {
+  // Equipment-only opening instructions belong above the grid, as in the original card.
+  const steps = [...recipe.steps], opening = [];
+  while (steps.length && steps[0].ingredients.length === 0) opening.push(steps.shift());
+  const width = Math.max(580, 280 + steps.length * 82);
+  table.style.minWidth = width + "px";
+  const cols = el("colgroup"), ingredientCol = el("col","ingredient-col");
+  ingredientCol.style.width = "38%"; cols.append(ingredientCol);
+  steps.forEach(() => cols.append(el("col"))); table.append(cols);
+  const head = el("thead");
+  const titleRow = el("tr"), title = el("th","matrix-title",recipe.title + (recipe.servings ? " (" + recipe.servings + ")" : ""));
+  title.colSpan = steps.length + 1; titleRow.append(title); head.append(titleRow);
+  const intro = recipe.info.split("Bron:")[0].trim();
+  if (intro) {
+    const row = el("tr"), cell = el("td","matrix-intro",intro); cell.colSpan = steps.length + 1; row.append(cell); head.append(row);
+  }
+  for (const step of opening) {
+    const row=el("tr"), cell=el("td","matrix-intro",step.text); cell.colSpan=steps.length+1; row.append(cell); head.append(row);
+  }
+  table.append(head);
+  const body = el("tbody"), rowCount = recipe.ingredients.length;
+  const occupied = steps.map(() => 0);
+  const applies = (step,i) => step.ingredients.length === 0 || step.ingredients.includes(i);
+  for (let i=0; i<rowCount; i++) {
     const tr = el("tr");
-    tr.append(el("td","ingredient",ingredient));
-    recipe.steps.forEach((s,j) => {
-      if (covered[j] > 0) { covered[j]--; return; }
-      if (!s.ingredients.includes(i)) {
-        tr.append(el("td", j > spans[i][0] && j < spans[i][1] ? "span" : "inactive"));
-        return;
+    const ingredient = el("th","ingredient",recipe.ingredients[i]); ingredient.scope="row"; tr.append(ingredient);
+    for(let j=0; j<steps.length; j++){
+      if (occupied[j] > 0) { occupied[j]--; continue; }
+      const step=steps[j];
+      if (!applies(step,i)) {
+        // Merge horizontally adjacent gaps without crossing occupied rowspans.
+        let span=1;
+        while(j+span<steps.length && occupied[j+span]===0 && !applies(steps[j+span],i)) span++;
+        const cell=el("td","inactive");cell.colSpan=span;tr.append(cell);j+=span-1;continue;
       }
-      let length = 1;
-      while (i+length < recipe.ingredients.length && s.ingredients.includes(i+length)) length++;
-      const cell = el("td","active " + s.type,i === Math.min(...s.ingredients) ? s.text : s.label);
-      cell.rowSpan = length; cell.title = s.text; covered[j] = length-1;
-      tr.append(cell);
-    });
+      let length=1;
+      while(i+length<rowCount && applies(step,i+length)) length++;
+      const cell=el("td","active "+step.type);
+      if(step.type==="oven"){
+        const [temperature,...duration]=step.label.split(" · ");
+        cell.append(el("strong","oven-temperature",temperature));
+        if(duration.length)cell.append(el("span","oven-duration",duration.join(" · ")));
+      }else cell.textContent=step.label;
+      cell.rowSpan=length;cell.title=step.text;occupied[j]=length-1;tr.append(cell);
+    }
     body.append(tr);
-  });
+  }
   table.append(body);wrap.append(table);
-  // Complete instructions are displayed directly below the matrix, including steps without ingredients.
-  const layout = el("div"); layout.append(wrap,el("p","notes","Op een klein scherm kun je het schema horizontaal verschuiven."),stepList(recipe));
+  const layout=el("div","matrix-layout");
+  layout.append(wrap,el("p","notes","Op een klein scherm kun je het schema horizontaal verschuiven."),el("h2",null,"Bereiding"),stepList(recipe));
   return layout;
 }
 function stepList(recipe) {

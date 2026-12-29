@@ -44,7 +44,7 @@
 Only source.url is optional; use source.name even for recipes without a source URL. Allowed step types: voorbereiden, mengen, oven, afmaken. Labels are short and distinguish steps; detailed text contains the instructions. ID: lowercase Latin letters, digits and hyphens, unique. Never change existing IDs merely to improve spelling.
 
 ## Card design
-Original user skill: ingredient rows with action columns, green table grid, blue preparing, orange mixing/pan, red oven, purple finishing. Each action marks the involved ingredient rows; adjacent rows that share an action use rowspan. Keep related rows visibly connected between first and last use. Long tables scroll within the card, not the page. Detailed steps below the table and a separate cooking mode remain available. Do not put unsupported temperatures/times in oven headers.
+Follow the original visual inspiration: a fine green table grid with ingredients in a broad left column and compact action cells progressing left to right. Full-width rows at the top contain title, oven/preparation and equipment instructions. Do not add a separate action header row. Use short action labels, not full instruction paragraphs, inside the grid. Adjacent rows sharing an action use rowspan; horizontal empty gaps use colspan. Oven cells display temperature and duration separately when known. Subtle blue preparing, orange mixing/pan, red oven and purple finishing are allowed, but green grid and legibility dominate. Keep the table scrollable inside the card on phones. Detailed steps below the grid and separate cooking mode remain available. Never invent temperatures/times.
 
 ## Changes and checks
 - `python3 tools/validate.py` for every recipe/data change.
