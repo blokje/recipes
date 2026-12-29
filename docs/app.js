@@ -56,63 +56,72 @@ function renderLibrary() {
   }
 }
 function grid(recipe) {
-  const wrap = el("div","recipe-grid"), table = el("table","recipe-matrix");
+  const card = recipe.card;
+  if (!card) return cooking(recipe);
+  const wrap = el("div", "recipe-grid"), table = el("table", "recipe-matrix");
   wrap.tabIndex = 0;
-  wrap.setAttribute("aria-label","Bereidingsschema, horizontaal scrollbaar");
-  // Equipment-only opening instructions belong above the grid, as in the original card.
-  const steps = [...recipe.steps], opening = [];
-  while (steps.length && steps[0].ingredients.length === 0) opening.push(steps.shift());
-  const width = Math.max(580, 280 + steps.length * 82);
+  wrap.setAttribute("aria-label", "Bereidingsschema, horizontaal scrollbaar");
+  table.setAttribute("aria-label", recipe.title);
+  const rows = card.rows.map(row => Array.isArray(row) ? row[1] : recipe.ingredients[row]);
+  const columns = card.columns;
+  const ingredientWidth = 315;
+  // Wider only where the actual action label needs it, keeping short columns narrow.
+  const widths = columns.map(column => Math.max(70, Math.min(115,
+    Math.max(...column.map(action => Math.max(...action[2].split(/\s+/).map(word => word.length)))) * 8 + 14)));
+  const width = ingredientWidth + widths.reduce((sum, w) => sum + w, 0);
+  table.style.width = width + "px";
   table.style.minWidth = width + "px";
-  const cols = el("colgroup"), ingredientCol = el("col","ingredient-col");
-  ingredientCol.style.width = "38%"; cols.append(ingredientCol);
-  steps.forEach(() => cols.append(el("col"))); table.append(cols);
-  const head = el("thead");
-  const titleRow = el("tr"), title = el("th","matrix-title",recipe.title + (recipe.servings ? " (" + recipe.servings + ")" : ""));
-  title.colSpan = steps.length + 1; titleRow.append(title); head.append(titleRow);
-  const intro = recipe.info.split("Bron:")[0].trim();
-  if (intro) {
-    const row = el("tr"), cell = el("td","matrix-intro",intro); cell.colSpan = steps.length + 1; row.append(cell); head.append(row);
+  wrap.style.maxWidth = (width + 4) + "px";
+  const colgroup = el("colgroup");
+  [ingredientWidth, ...widths].forEach(w => {
+    const col = el("col"); col.style.width = (w / width * 100) + "%"; colgroup.append(col);
+  });
+  table.append(colgroup);
+  if (card.setup.length) {
+    const head = el("thead");
+    for (const instruction of card.setup) {
+      const row = el("tr"), cell = el("td", "matrix-intro", instruction);
+      cell.colSpan = columns.length + 1; row.append(cell); head.append(row);
+    }
+    table.append(head);
   }
-  for (const step of opening) {
-    const row=el("tr"), cell=el("td","matrix-intro",step.text); cell.colSpan=steps.length+1; row.append(cell); head.append(row);
-  }
-  table.append(head);
-  const body = el("tbody"), rowCount = recipe.ingredients.length;
-  const occupied = Array.from({length:rowCount},()=>steps.map(()=>false));
-  const applies = (step,i) => step.ingredients.length === 0 || step.ingredients.includes(i);
-  const mark = (i,j,height,width) => {
-    for(let row=i;row<i+height;row++) for(let col=j;col<j+width;col++) occupied[row][col]=true;
+
+  // Every entry represents one contiguous ingredient group, not repeated tags.
+  // Empty cells form rectangles; the resulting structure mirrors a cooking flow.
+  const actions = rows.map(() => Array(columns.length).fill(null));
+  columns.forEach((column, j) => column.forEach(([first, last, label]) => {
+    const action = { first, last, label };
+    for (let i = first; i <= last; i++) actions[i][j] = action;
+  }));
+  const occupied = rows.map(() => Array(columns.length).fill(false));
+  const mark = (i, j, height, span) => {
+    for (let r = i; r < i + height; r++) for (let c = j; c < j + span; c++) occupied[r][c] = true;
   };
-  for (let i=0; i<rowCount; i++) {
-    const tr = el("tr");
-    const ingredient = el("th","ingredient",recipe.ingredients[i]); ingredient.scope="row"; tr.append(ingredient);
-    for(let j=0; j<steps.length; j++){
+  const body = el("tbody");
+  for (let i = 0; i < rows.length; i++) {
+    const tr = el("tr"), ingredient = el("th", "ingredient", rows[i]);
+    ingredient.scope = "row"; tr.append(ingredient);
+    for (let j = 0; j < columns.length; j++) {
       if (occupied[i][j]) continue;
-      const step=steps[j];
-      if (!applies(step,i)) {
-        // Merge empty rectangles in both directions. Never cover another action.
-        let width=1,height=1;
-        while(j+width<steps.length && !occupied[i][j+width] && !applies(steps[j+width],i)) width++;
-        while(i+height<rowCount && steps.slice(j,j+width).every((s,k)=>!occupied[i+height][j+k]&&!applies(s,i+height))) height++;
-        const cell=el("td","inactive");cell.colSpan=width;cell.rowSpan=height;
-        mark(i,j,height,width);tr.append(cell);continue;
+      const action = actions[i][j];
+      if (action) {
+        const cell = el("td", "active", action.label);
+        const height = action.last - i + 1;
+        cell.rowSpan = height; mark(i, j, height, 1); tr.append(cell);
+      } else {
+        let span = 1, height = 1;
+        while (j + span < columns.length && !occupied[i][j + span] && !actions[i][j + span]) span++;
+        while (i + height < rows.length && actions[i + height].slice(j, j + span).every((a, k) => !a && !occupied[i + height][j + k])) height++;
+        const cell = el("td", "inactive");
+        cell.colSpan = span; cell.rowSpan = height; mark(i, j, height, span); tr.append(cell);
       }
-      let length=1;
-      while(i+length<rowCount && !occupied[i+length][j] && applies(step,i+length)) length++;
-      const cell=el("td","active "+step.type);
-      if(step.type==="oven"){
-        const [temperature,...duration]=step.label.split(" · ");
-        cell.append(el("strong","oven-temperature",temperature));
-        if(duration.length)cell.append(el("span","oven-duration",duration.join(" · ")));
-      }else cell.textContent=step.label;
-      cell.rowSpan=length;cell.title=step.text;mark(i,j,length,1);tr.append(cell);
     }
     body.append(tr);
   }
-  table.append(body);wrap.append(table);
-  const layout=el("div","matrix-layout");
-  layout.append(wrap,el("p","notes","Op een klein scherm kun je het schema horizontaal verschuiven."),el("h2",null,"Bereiding"),stepList(recipe));
+  table.append(body); wrap.append(table);
+  const layout = el("div", "matrix-layout"), details = el("details", "matrix-details");
+  details.append(el("summary", null, "Volledige bereiding"), stepList(recipe));
+  layout.append(wrap, details);
   return layout;
 }
 function stepList(recipe) {
@@ -152,6 +161,7 @@ function renderDetail(recipe) {
   if (recipe.source.url && /^https:\/\//.test(recipe.source.url)) {
     const link = el("a",null,"Origineel recept ↗"); link.href=recipe.source.url; link.target="_blank";link.rel="noopener noreferrer"; controls.append(link);
   }
+  d.dataset.view = view;
   d.append(back,h,controls,view==="card"?grid(recipe):cooking(recipe));
   if(recipe.notes) d.append(el("p","notes",recipe.notes));
   d.append(el("p","notes","Bron: "+recipe.source.name));

@@ -138,7 +138,110 @@
     "notes": "",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 220 °C",
+        "Bekleed een bakplaat met bakpapier; was de groenten"
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        [
+          4,
+          "2 el olie"
+        ],
+        [
+          5,
+          "½ specerijenmix voor kapsalon"
+        ],
+        6,
+        [
+          4,
+          "1 el olie"
+        ],
+        [
+          5,
+          "Rest specerijenmix voor kapsalon"
+        ],
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "in 8 parten"
+          ],
+          [
+            1,
+            3,
+            "schil, snijd reepjes 0,5 cm"
+          ],
+          [
+            10,
+            10,
+            "rasp fijn"
+          ],
+          [
+            13,
+            14,
+            "snijd fijn"
+          ]
+        ],
+        [
+          [
+            0,
+            5,
+            "meng en leg op bakplaat"
+          ],
+          [
+            6,
+            8,
+            "meng en leg ernaast"
+          ],
+          [
+            10,
+            12,
+            "meng, zet koud"
+          ],
+          [
+            13,
+            14,
+            "meng salade"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "bak\n220 °C\n20–25 min"
+          ]
+        ],
+        [
+          [
+            0,
+            9,
+            "schep om, kaas erop\nbak\n220 °C\n5 min"
+          ]
+        ],
+        [
+          [
+            0,
+            15,
+            "serveer met salade, saus en evt. bosui"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "nacho-ovenschotel",
@@ -274,7 +377,125 @@
     "notes": "",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 220 °C",
+        "Bekleed een ovenschaal van 30 × 20 cm met bakpapier"
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        [
+          11,
+          "Sap van ½ limoen"
+        ],
+        [
+          17,
+          "Peper en zout naar smaak"
+        ],
+        14,
+        [
+          11,
+          "Rest limoensap"
+        ],
+        [
+          17,
+          "Peper en zout naar smaak"
+        ],
+        15,
+        16
+      ],
+      "columns": [
+        [
+          [
+            0,
+            1,
+            "snipper / snijd fijn"
+          ],
+          [
+            11,
+            12,
+            "snijd fijn"
+          ],
+          [
+            15,
+            15,
+            "prak grof"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "fruit\n3 min"
+          ],
+          [
+            11,
+            14,
+            "meng salsa"
+          ],
+          [
+            15,
+            17,
+            "meng guacamole"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "bak rul\n5 min"
+          ]
+        ],
+        [
+          [
+            0,
+            6,
+            "bak kruiden mee\n1 min"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "inkoken\nca. 5 min"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "leg in laagjes"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "bak\n220 °C\nca. 10 min"
+          ]
+        ],
+        [
+          [
+            0,
+            19,
+            "salsa, room, guacamole en jalapeño erop"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "ovenschotel-met-gehakt-krieltjes-en-veel-groenten",
@@ -423,7 +644,87 @@
     "notes": "Let op: het recept noemt geen temperatuur voor de laatste 15 min. en ook niet wanneer tomato frito en ketjap erbij gaan. Serveertip: rijst voor de volwassenen, yoghurt-tahinsausje voor de kleine.",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 200 °C hetelucht"
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "blokjes, dep droog"
+          ],
+          [
+            3,
+            3,
+            "bak rul"
+          ],
+          [
+            4,
+            10,
+            "snijd klein"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "meng"
+          ],
+          [
+            3,
+            14,
+            "voeg groenten, kruiden en sauzen toe"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "bak\n200 °C\n25 min"
+          ],
+          [
+            3,
+            14,
+            "laat zacht pruttelen"
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "meng samen"
+          ]
+        ],
+        [
+          [
+            0,
+            15,
+            "optioneel kaas erop\n15 min in oven"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "linzenschotel-met-spinazie-champignons-en-worst",
@@ -495,7 +796,69 @@
     "notes": "",
     "tags": [
       "Pan"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Eén hapjespan; ca. 15 min."
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "vel verwijderen"
+          ],
+          [
+            3,
+            3,
+            "kwarten"
+          ],
+          [
+            4,
+            4,
+            "spoel, laat uitlekken"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "bak worst\n10 min totaal"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "champignons laatste 5 min mee"
+          ]
+        ],
+        [
+          [
+            0,
+            5,
+            "linzen en mosterd erbij"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "spinazie laten slinken, op smaak brengen"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "chocoladetaart-met-m-m-s",
@@ -631,7 +994,89 @@
     "notes": "",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Laat de roomboter zacht worden",
+        "Vet een springvorm van 22 cm in en bekleed de bodem met bakpapier",
+        "Verwarm de oven voor op 175 °C (boven- en onderwarmte)"
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        [
+          7,
+          "½ van de 150 g M&M’s"
+        ],
+        [
+          7,
+          "Rest van de M&M’s"
+        ],
+        8,
+        9
+      ],
+      "columns": [
+        [
+          [
+            0,
+            1,
+            "klop\n3 min"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "klop eieren één voor één erdoor"
+          ]
+        ],
+        [
+          [
+            0,
+            5,
+            "zeef en spatel"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "roer melk, spatel helft M&M’s"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "in vorm, rest M&M’s erop"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "bak\n175 °C\n40–45 min\nkoel 10 min in vorm, dan op rooster"
+          ],
+          [
+            9,
+            10,
+            "optioneel\nsmelt samen"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "optioneel\nglazuur over afgekoelde taart"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "malbec-en-vanille-stoofpeertjes",
@@ -743,7 +1188,83 @@
     "notes": "",
     "tags": [
       "Pan"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Gebruik een niet te grote stoofpan"
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        [
+          4,
+          "1 vanillestokje (leeggeschraapt)"
+        ],
+        5,
+        6,
+        7,
+        [
+          4,
+          "Merg van het vanillestokje"
+        ]
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "schil, in vieren"
+          ],
+          [
+            4,
+            4,
+            "splijt, bewaar merg"
+          ],
+          [
+            5,
+            6,
+            "prik kruidnagels in schil"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "allemaal in pan"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "verwarm\n80–85 °C"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "stoof\n3–4 uur\nmet deksel"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "merg laatste 10–15 min erbij"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "haal stokje en schil eruit, serveer met jus"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "bloemkoolschotel-met-gehakt-krieltjes-en-kaassaus",
@@ -872,7 +1393,110 @@
     "notes": "",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 200 °C",
+        "Vet een ovenschaal van ca. 32 × 20 cm licht in"
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        13,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        [
+          12,
+          "½ van de 175 g geraspte kaas"
+        ],
+        [
+          12,
+          "Rest van de geraspte kaas"
+        ]
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "roosjes, kook 4 min"
+          ],
+          [
+            1,
+            1,
+            "gaar voor"
+          ],
+          [
+            2,
+            3,
+            "snipper / blokjes"
+          ],
+          [
+            10,
+            10,
+            "smelt boter"
+          ]
+        ],
+        [
+          [
+            2,
+            4,
+            "bak\n4 min"
+          ],
+          [
+            10,
+            11,
+            "roer, bak 2 min"
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            "gehakt erbij\n6 min"
+          ],
+          [
+            10,
+            12,
+            "melk erbij, 2–3 min koken"
+          ]
+        ],
+        [
+          [
+            2,
+            9,
+            "saus erbij\n5 min"
+          ],
+          [
+            10,
+            13,
+            "smelt kaas erdoor"
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "laagjes:\nkrieltjes, ⅓ kaassaus, gehakt, bloemkool, rest kaassaus en kaas"
+          ]
+        ],
+        [
+          [
+            0,
+            14,
+            "bak\n200 °C\nca. 30 min\nrust 5 min"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "traybake-met-rodekool-winterpeen-en-ricotta",
@@ -971,7 +1595,101 @@
     "notes": "",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 200 °C",
+        "Bekleed een bakplaat met bakpapier"
+      ],
+      "rows": [
+        3,
+        [
+          4,
+          "3 el milde olijfolie"
+        ],
+        5,
+        0,
+        1,
+        2,
+        6,
+        9,
+        7,
+        [
+          4,
+          "1 el milde olijfolie"
+        ],
+        8
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "snijd fijn"
+          ],
+          [
+            3,
+            3,
+            "staafjes 5 cm"
+          ],
+          [
+            4,
+            4,
+            "halveer"
+          ],
+          [
+            5,
+            5,
+            "parten 1,5 cm"
+          ],
+          [
+            8,
+            8,
+            "pers"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "meng kruidenolie"
+          ],
+          [
+            8,
+            10,
+            "masseer boerenkool"
+          ]
+        ],
+        [
+          [
+            0,
+            5,
+            "1 el mix bij peen en krieltjes, rest op rodekool"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "ricotta erop, kruid"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "bak\n200 °C\n35–40 min"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "boerenkool erover"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "hachee-met-aardappeltjes",
@@ -1094,7 +1812,89 @@
     "notes": "",
     "tags": [
       "Pan"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Begin op tijd: ca. 3 uur stoven"
+      ],
+      "rows": [
+        1,
+        11,
+        2,
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "columns": [
+        [
+          [
+            0,
+            1,
+            "blokjes 3 cm, kruid"
+          ],
+          [
+            3,
+            3,
+            "in ringen"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "bak 2 porties\n3 min per portie"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "fruit ui\n5 min"
+          ]
+        ],
+        [
+          [
+            0,
+            4,
+            "bloem erbij\n3 min"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "voeg stoofvocht toe, breng aan de kook"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "stoof\n2½ uur\nmet deksel"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "inkoken\n30 min"
+          ]
+        ],
+        [
+          [
+            0,
+            11,
+            "serveer met aardappeltjes"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "ravioli-ovenschotel-met-paddenstoelen-en-bloemkool",
@@ -1189,7 +1989,72 @@
     "notes": "",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 220 °C"
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "roosjes 1½ cm"
+          ],
+          [
+            1,
+            1,
+            "plakjes, ris kruiden"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "meng in ovenschaal"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "bak\n220 °C\n20 min\nschep om"
+          ]
+        ],
+        [
+          [
+            0,
+            6,
+            "meng ravioli, saus en water erdoor"
+          ]
+        ],
+        [
+          [
+            0,
+            7,
+            "panko erop"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "bak\n180 °C\n20 min\nevt. folie"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "aardappeltjes-uit-de-oven-vissticks-en-spinazie-a-la-creme",
@@ -1297,7 +2162,93 @@
     "notes": "",
     "tags": [
       "Oven"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 200 °C",
+        "Hoeveelheden zijn indicatief"
+      ],
+      "rows": [
+        0,
+        1,
+        [
+          8,
+          "Zout, peper naar smaak"
+        ],
+        2,
+        4,
+        5,
+        6,
+        3,
+        7,
+        [
+          8,
+          "Nootmuskaat, zout en peper"
+        ]
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "halveer"
+          ],
+          [
+            4,
+            5,
+            "snipper / snijd fijn"
+          ],
+          [
+            7,
+            7,
+            "was en laat uitlekken"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "meng"
+          ],
+          [
+            4,
+            6,
+            "fruit\n3 min"
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            "bak\n200 °C\ntotaal 35–40 min"
+          ],
+          [
+            4,
+            7,
+            "spinazie laten slinken"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "vissticks laatste 15 min erbij"
+          ],
+          [
+            4,
+            9,
+            "room erbij\n3 min, kruid"
+          ]
+        ],
+        [
+          [
+            0,
+            9,
+            "serveer samen"
+          ]
+        ]
+      ]
+    }
   },
   {
     "id": "drumsticks-bloemkool-kruidenboter",
@@ -1402,6 +2353,79 @@
       "Oven",
       "Kip",
       "Glutenvrij"
-    ]
+    ],
+    "card": {
+      "setup": [
+        "Verwarm de oven voor op 200 °C",
+        "Bekleed een bakplaat met bakpapier"
+      ],
+      "rows": [
+        0,
+        [
+          1,
+          "1 el milde olijfolie"
+        ],
+        2,
+        [
+          3,
+          "Peper en eventueel zout"
+        ],
+        4,
+        [
+          1,
+          "1 el milde olijfolie"
+        ],
+        5,
+        6,
+        [
+          3,
+          "Peper en eventueel zout"
+        ],
+        7,
+        8
+      ],
+      "columns": [
+        [
+          [
+            0,
+            0,
+            "2× schuin insnijden"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "meng en leg op bakplaat"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "bak\n200 °C\n15 min"
+          ],
+          [
+            4,
+            8,
+            "snijd roosjes\nen meng"
+          ]
+        ],
+        [
+          [
+            0,
+            8,
+            "keer kip, leg bloemkool erbij\nbak\n200 °C\n25 min"
+          ]
+        ],
+        [
+          [
+            0,
+            10,
+            "serveer"
+          ]
+        ]
+      ]
+    }
   }
 ]

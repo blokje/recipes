@@ -20,7 +20,7 @@
 2. Read current `docs/recipes.json`. Check for duplicates by source URL (ignore tracking query/fragment) and title/ID. Do not silently overwrite an existing recipe.
 3. Add a new recipe object, preserving source name and URL. Record factual ingredient quantities and rewrite cooking directions as short, practical instructions in your own words. Do not republish a third-party introduction, description, photo or instructions verbatim. Keep user-supplied recipes intact. If a fact is missing, omit it or mark it unknown, not as zero.
 4. Split preparation by meaningful actions. Every distinct oven phase has a separate step, with source temperature and duration if known. Ingredient indices in each step must refer to the zero-based ingredient array and include every ingredient actually used. Do not assign arbitrary ingredients to preheating or other equipment-only steps; use an empty array.
-5. Keep quantities and units in the ingredient strings; preserve optional ingredients, approximate values and notes. Use tags Oven/Pan when applicable, plus useful factual tags if known. Use broad Dutch categories such as Hoofdgerecht, Bijgerecht, Gebak, Lunch or Dessert. Keep servings as a string including unit or null. Use unknowns transparently.
+5. Design the recipe flow card using the card schema below. Keep quantities and units in the ingredient strings; preserve optional ingredients, approximate values and notes. Use tags Oven/Pan when applicable, plus useful factual tags if known. Use broad Dutch categories such as Hoofdgerecht, Bijgerecht, Gebak, Lunch or Dessert. Keep servings as a string including unit or null. Use unknowns transparently.
 6. Validate the JSON (see below). Review the changed object and source against each other. Commit only the catalog for a normal import, on main if the user requested direct import. Use a short commit message such as `Add recipe: [title]`. Report the new direct recipe URL (`https://blokje.github.io/recipes/#<id>`) and commit; state any missing source details or deployment uncertainty.
 
 ### Recipe shape
@@ -30,21 +30,34 @@
   "title": "Receptnaam",
   "category": "Hoofdgerecht",
   "servings": "4 personen",
-  "info": "Oven: 200 °C. Bereiden: 15 min.",
+  "info": "Bereiden in een pan.",
   "source": {"name": "Bronnaam", "url": "https://example.org/recept"},
   "ingredients": ["2 uien", "1 el olie"],
   "steps": [
     {"type": "voorbereiden", "label": "Snijden", "text": "Snipper de uien.", "ingredients": [0]},
     {"type": "mengen", "label": "Bakken", "text": "Fruit de ui in de olie.", "ingredients": [0, 1]}
   ],
+  "card": {
+    "setup": [],
+    "rows": [0, 1],
+    "columns": [[[0, 0, "snipper"]], [[0, 1, "fruit"]]]
+  },
   "notes": "",
   "tags": ["Pan"]
 }
 ```
 Only source.url is optional; use source.name even for recipes without a source URL. Allowed step types: voorbereiden, mengen, oven, afmaken. Labels are short and distinguish steps; detailed text contains the instructions. ID: lowercase Latin letters, digits and hyphens, unique. Never change existing IDs merely to improve spelling.
 
-## Card design
-Follow the original visual inspiration: a fine green table grid with ingredients in a broad left column and compact action cells progressing left to right. Full-width rows at the top contain title, oven/preparation and equipment instructions. Do not add a separate action header row. Use short action labels, not full instruction paragraphs, inside the grid. Adjacent rows sharing an action use rowspan; empty rectangles use rowspan and colspan. Oven cells display temperature and duration separately when known. Subtle blue preparing, orange mixing/pan, red oven and purple finishing are allowed, but green grid and legibility dominate. Keep the table scrollable inside the card on phones. Detailed steps below the grid and separate cooking mode remain available. Never invent temperatures/times. When changing CSS or JS, increment its version query in index.html to prevent the browser retaining an older deployment.
+## Card design (original diagram, not a process matrix)
+The original user reference is a simple printed table: white paper, black Arial-like text, thin green rules, slightly heavier green outer frame. No colored action backgrounds, icons, step headings, or title/metadata rows inside the card. Only useful equipment and oven instructions go into full-width rows at the top. Ingredient rows on the left are broad and compact; narrow action columns to the right use centered short verbs, times and temperatures on separate lines. Empty areas merge horizontally and vertically. The original shows progressively bigger ingredient groups coming together, not a set of repeated markers for each ingredient.
+
+- The required `card` object models the actual cooking flow separately from detailed `steps`. Do not automatically convert each step's ingredient list into repeated cells. Design a compact flow that makes culinary sense.
+- `setup`: list of short full-width preparation instructions, e.g. preheat and prepare a pan; empty list is fine for no setup.
+- `rows`: ingredient indices (zero-based in ingredients), arranged for the cooking sequence. Use `[index, "specific portion text"]` only if a source quantity is divided or a note is needed, e.g. each of two documented 1 el portions of 2 el oil. All original ingredients must appear. Never invent portions.
+- `columns`: array of action columns from left to right. Each consists of one or more `[firstRow, lastRow, "short label"]` triples. Indices are zero-based **card row** positions, inclusive, not original ingredient indices. Groups in a column must not overlap. Multiple separate actions may be aligned in a column when they are independent. If a mixture receives another ingredient, use one continuous block spanning the old mixture and the new ingredient; don't repeat the label.
+- Use concise action labels with newline escapes for useful line breaks, e.g. `"bak\n200 °C\n25 min"`. Use the source's actual times and temperatures. Keep exact steps under the expandable full preparation section and in cooking mode.
+- Preserve the compact green-and-white card even in dark mode (the outer app still follows the chosen theme). Scroll horizontally inside the card on phones. Print the compact card by default; cooking mode retains the checklist and full instructions.
+- When changing CSS or JS, increment its version query in index.html to prevent an older cached deployment.
 
 ## Changes and checks
 - `python3 tools/validate.py` for every recipe/data change.

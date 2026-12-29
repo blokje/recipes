@@ -35,4 +35,34 @@ for recipe in recipes:
         indices = step["ingredients"]
         assert isinstance(indices, list) and len(indices) == len(set(indices)), (rid, step)
         assert all(type(i) is int and 0 <= i < len(recipe["ingredients"]) for i in indices), (rid, step)
+    card = recipe["card"]
+    assert isinstance(card["setup"], list) and all(isinstance(line, str) and line.strip() for line in card["setup"]), (rid, "card setup")
+    rows = card["rows"]
+    assert isinstance(rows, list) and rows, (rid, "card rows")
+    referenced = set()
+    for row in rows:
+        if isinstance(row, list):
+            assert len(row) == 2 and isinstance(row[1], str) and row[1].strip(), (rid, row)
+            index = row[0]
+        else:
+            index = row
+        assert type(index) is int and 0 <= index < len(recipe["ingredients"]), (rid, row)
+        referenced.add(index)
+    assert referenced == set(range(len(recipe["ingredients"]))), (rid, "missing card ingredients")
+    columns = card["columns"]
+    assert isinstance(columns, list) and columns, (rid, "card columns")
+    used = set()
+    for column in columns:
+        assert isinstance(column, list) and column, (rid, "empty card column")
+        occupied = set()
+        for action in column:
+            assert isinstance(action, list) and len(action) == 3, (rid, action)
+            first, last, label = action
+            assert type(first) is int and type(last) is int and 0 <= first <= last < len(rows), (rid, action)
+            assert isinstance(label, str) and label.strip(), (rid, action)
+            group = set(range(first, last + 1))
+            assert not group & occupied, (rid, "overlapping action groups", action)
+            occupied.update(group)
+            used.update(group)
+    assert used == set(range(len(rows))), (rid, "unused card rows")
 print(f"OK: {len(recipes)} recipes")
