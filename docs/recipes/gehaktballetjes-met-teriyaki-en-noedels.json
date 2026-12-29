@@ -1,0 +1,88 @@
+{
+  "id": "gehaktballetjes-met-teriyaki-en-noedels",
+  "title": "Gehaktballetjes met teriyaki en noedels",
+  "category": "Hoofdgerecht",
+  "servings": "2 personen",
+  "info": "Geen oven, wokpan en koekenpan. Bereiden: 20 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1201628/gehaktballetjes-met-teriyaki-en-noedels"
+  },
+  "ingredients": [
+    "1 middelgrote ui",
+    "15 g verse gember",
+    "2 tenen knoflook",
+    "1 el wokolie",
+    "360 g gehaktballetjes",
+    "250 g Thaise wokgroente",
+    "120 g stir fry sauce teriyaki & sesame",
+    "300 g woknoedels kant & klaar",
+    "1 el ongezouten pinda's",
+    "1 limoen"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Snijden en raspen",
+      "text": "Snijd de ui in dunne halve ringen en de limoen in partjes. Rasp de gember en knoflook fijn.",
+      "ingredients": [0, 1, 2, 9]
+    },
+    {
+      "type": "mengen",
+      "label": "Balletjes bakken · 4 min",
+      "text": "Maak de olie op hoog vuur heet in een wokpan. Bak de gehaktballetjes in 4 min. aan alle kanten bruin.",
+      "ingredients": [3, 4]
+    },
+    {
+      "type": "mengen",
+      "label": "Ui meebakken · 2 min",
+      "text": "Doe de ui, knoflook en gember erbij en bak 2 min. mee.",
+      "ingredients": [0, 1, 2, 3, 4]
+    },
+    {
+      "type": "mengen",
+      "label": "Groente wokken · 2 min",
+      "text": "Voeg de wokgroente toe en bak 2 min. Blijf daarbij omscheppen.",
+      "ingredients": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Pinda's roosteren · 3 min",
+      "text": "Rooster de pinda's in 3 min. goudgeel in een droge koekenpan, terwijl je de saus en noedels in de wok verwarmt. Laat ze op een bord afkoelen.",
+      "ingredients": [8]
+    },
+    {
+      "type": "mengen",
+      "label": "Saus toevoegen · 1 min",
+      "text": "Schep de teriyakisaus door de wok en bak 1 min. mee.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "type": "mengen",
+      "label": "Noedels verwarmen · 2 min",
+      "text": "Schep de noedels erdoor en verwarm ze 2 min.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Schep de noedels in kommen, strooi de pinda's erover en leg er een partje limoen bij.",
+      "ingredients": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    }
+  ],
+  "card": {
+    "setup": [],
+    "rows": [4, 3, 0, 2, 1, 5, 6, 7, 8, 9],
+    "columns": [
+      [[2, 2, "dunne\nhalve ringen"], [3, 4, "rasp fijn"], [8, 8, "rooster droog\n3 min"], [9, 9, "in partjes"]],
+      [[0, 1, "bak bruin\nhoog vuur\n4 min"]],
+      [[0, 4, "bak\n2 min"]],
+      [[0, 5, "wok\n2 min"]],
+      [[0, 6, "bak mee\n1 min"]],
+      [[0, 7, "warm op\n2 min"]],
+      [[0, 9, "serveer"]]
+    ]
+  },
+  "notes": "Vegetarisch: vervang de gehaktballetjes door krokante tempeh.",
+  "tags": ["Pan", "Lactosevrij"]
+}
