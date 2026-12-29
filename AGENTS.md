@@ -13,7 +13,7 @@
 - `tools/build_index.py`: dependency-free index generator. Run after recipe changes.
 - `docs/index.html`: page shell and controls.
 - `docs/style.css`: responsive layout and recipe-card colors, dark mode and print.
-- `docs/art.js`: hand-drawn SVG illustration and tile color per recipe, chosen by keywords in the title (earliest match wins, frying pan as fallback). Static code only, never recipe text.
+- `docs/art.js`: hand-drawn SVG illustration and tile color per recipe, chosen by keywords in the title (earliest match wins, frying pan as fallback). Static code only, never recipe text. See Illustration style.
 - `docs/app.js`: filtering, routing, rendering and localStorage.
 - `docs/shopping.js`: shopping list (`#/boodschappen`): selection, servings per dish, merged checklist. Loaded before `app.js` and uses its helpers at call time. Ingredients merge only when name and unit match exactly; counted items are rounded up to whole pieces. Items are grouped by store aisle through keywords in `AISLE_WORDS` (first matching rule wins, otherwise Overig); extend that list when an imported ingredient lands in the wrong aisle.
 - `tools/validate.py`: dependency-free catalog validation.
@@ -63,6 +63,19 @@ The original user reference is a simple printed table: white paper, black Arial-
 - Preserve the compact green-and-white card even in dark mode (the outer app still follows the chosen theme). Scroll horizontally inside the card on phones. Print the compact card by default; cooking mode retains the checklist and full instructions.
 - `docs/app.js` rescales amounts per recipe at display time. Write `servings` as `"4 personen"`, `"3 tot 4 personen"` or `"12 stukken"`; with `null` the site offers a multiplier instead. Start ingredients with the amount, and write amounts in steps and card labels with a unit (`1 el`, `200 ml`). For counted ingredients whose noun is not in `PLURALS`, add the singular/plural pair there; that is the only frontend edit allowed during an import (and bump the version query).
 - When changing CSS or JS, increment its version query in index.html to prevent an older cached deployment.
+
+## Illustration style (`docs/art.js`)
+Flat, cheerful paper-cut style: one recognizable main ingredient or dish in a few large shapes on a soft, solid tile color. The drawing represents a type of dish, not the exact recipe; reuse an existing drawing whenever it fits.
+
+- **Entry**: `key: [tile color, title keywords, SVG content]`. Draw on a 100 x 100 area without an `<svg>` wrapper; `recipeArt()` adds it, along with `aria-hidden`.
+- **Shapes**: simple `path`, `circle`, `ellipse` and `rect` elements with rounded, slightly irregular forms. Fill the area generously, with a small margin. Keep it to one subject, at most with a small companion (nachos with avocado).
+- **Color**: solid fills, warm and saturated, clearly contrasting with the tile. Suggest depth with a lighter or darker shade of the same color, not with gradients, shadows, filters or opacity. Use the `LEAF` constant for leaves and herbs.
+- **Lines**: no black outlines. Use strokes only for details (stem, highlight, veins, pasta edge; about 3 to 5 wide) or thick parts such as a bone or pan handle (about 10), preferably with round caps.
+- **Detail**: a few dots or lines are enough. It must remain recognizable at 62 px (shopping list) and look good at 200 px (featured tile). No text, faces, plates, table settings, scenes or background shapes.
+- **Tile colors**: choose from the existing pastels: blue `#bfe0f5`, orange `#f7b48f`, pink `#ffc7d3`, peach `#f6c9b4`, yellow `#ffd35c`, green `#cfe39a`, lilac `#d7cbf2`. Tiles keep these colors and dark text in dark mode, so always use a light color.
+- **Keywords**: lowercase regex matched against the lowercased title. The match earliest in the title wins; on a tie, the earlier entry in `ART` wins. Use `\b` or a lookahead to prevent false matches (`\bvis`, `stoof(?!pe)`). `pan` has no keywords and is the fallback.
+- **Safety**: only original, static SVG code. No external images, icon sets, emoji, scripts or recipe text.
+- **Changing**: not part of a normal recipe import; use a separate commit. Bump the `art.js` version query in `docs/index.html`, run `node --check docs/art.js`, and view the drawing on a tile, the recipe page and the shopping list, including on mobile.
 
 ## Changes and checks
 - `python3 tools/build_index.py` to refresh the derived index after a recipe change, then `python3 tools/validate.py` to validate all recipe files and index consistency.
