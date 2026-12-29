@@ -1,0 +1,188 @@
+{
+  "id": "malbec-en-vanille-stoofpeertjes",
+  "title": "Malbec en vanille stoofpeertjes",
+  "category": "Bijgerecht",
+  "servings": null,
+  "info": "Geen oven, 3 tot 4 uur stoven",
+  "source": {
+    "name": "Eigen verzameling"
+  },
+  "ingredients": [
+    "1 kg stoofperen (bijv. Gieser Wildeman of Saint Rémy)",
+    "350 ml Malbec",
+    "Ca. 100 ml water",
+    "100 g donkere basterdsuiker",
+    "1 vanillestokje",
+    "Schil van ½ biologische citroen, alleen het geel (eventueel een reepje sinaasappelschil)",
+    "2 kruidnagels",
+    "1 heel klein snufje zout"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Peren",
+      "text": "Schil de peren, snijd in vieren (heel grote in achten) en verwijder klokhuis, kroontje en steeltje.",
+      "ingredients": [
+        0
+      ]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Vanille & citroen",
+      "text": "Snijd het vanillestokje open, schraap het merg eruit en bewaar dat apart. Schil de citroen dun en prik de kruidnagels in de schil.",
+      "ingredients": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Stoofpan",
+      "text": "Leg de partjes in een niet te grote stoofpan. Giet Malbec en water erbij tot ze net onder staan. Voeg het lege vanillestokje, suiker, zout en citroenschil toe.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Verwarmen",
+      "text": "Breng langzaam aan de kook en zet op de laagste stand, liefst met vlamverdeler. Het vocht mag nauwelijks borrelen (ca. 80 tot 85 °C).",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Stoven · 3–4 uur",
+      "text": "Stoof 3 tot 4 uur met deksel. Niet roeren, wals de pan voorzichtig rond.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Vanillemerg",
+      "text": "Voeg 10 tot 15 min. voor het einde het vanillemerg toe en wals zachtjes.",
+      "ingredients": [
+        4
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Haal vanillestokje en citroenschil met kruidnagels eruit. Serveer met de jus.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Pan"
+  ],
+  "card": {
+    "setup": [
+      "Gebruik een niet te grote stoofpan"
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      [
+        4,
+        "1 vanillestokje (leeggeschraapt)"
+      ],
+      5,
+      6,
+      7,
+      [
+        4,
+        "Merg van het vanillestokje"
+      ]
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "schil, in vieren"
+        ],
+        [
+          4,
+          4,
+          "splijt, bewaar merg"
+        ],
+        [
+          5,
+          6,
+          "prik kruidnagels in schil"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "allemaal in pan"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "verwarm\n80–85 °C"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "stoof\n3–4 uur\nmet deksel"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "merg laatste 10–15 min erbij"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "haal stokje en schil eruit, serveer met jus"
+        ]
+      ]
+    ]
+  }
+}

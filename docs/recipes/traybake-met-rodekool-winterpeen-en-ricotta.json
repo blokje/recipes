@@ -1,0 +1,193 @@
+{
+  "id": "traybake-met-rodekool-winterpeen-en-ricotta",
+  "title": "Traybake met rodekool, winterpeen en ricotta",
+  "category": "Hoofdgerecht",
+  "servings": null,
+  "info": "Oven: 200 °C. Bron: Allerhande",
+  "source": {
+    "name": "Allerhande"
+  },
+  "ingredients": [
+    "450 g winterpenen",
+    "1 kg krieltjes",
+    "½ rodekool",
+    "3 tenen knoflook",
+    "4 el milde olijfolie",
+    "1 el baharat",
+    "250 g ricotta",
+    "½ citroen",
+    "150 g verse boerenkool",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Verwarm de oven voor. Schil de peen en snijd in staafjes van 5 cm. Halveer de krieltjes. Snijd de rodekool in parten van 1,5 cm dik en de knoflook fijn.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Kruidenolie",
+      "text": "Meng de knoflook met ¾ van de olie en de baharat.",
+      "ingredients": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Peen & krieltjes",
+      "text": "Schep peen en krieltjes om met 1 el van dit mengsel en leg op een bakplaat met bakpapier.",
+      "ingredients": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Tray vullen",
+      "text": "Leg de rodekool ertussen en besprenkel met de rest van het oliemengsel. Verdeel de ricotta erover en breng op smaak met peper en zout.",
+      "ingredients": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 35–40 min",
+      "text": "Bak 35 tot 40 min. in het midden van de oven.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Boerenkool",
+      "text": "Pers de citroen uit. Masseer de boerenkool met het citroensap en de overgebleven olie en verdeel over de traybake.",
+      "ingredients": [
+        4,
+        7,
+        8
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 200 °C",
+      "Bekleed een bakplaat met bakpapier"
+    ],
+    "rows": [
+      3,
+      [
+        4,
+        "3 el milde olijfolie"
+      ],
+      5,
+      0,
+      1,
+      2,
+      6,
+      9,
+      7,
+      [
+        4,
+        "1 el milde olijfolie"
+      ],
+      8
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "snijd fijn"
+        ],
+        [
+          3,
+          3,
+          "staafjes 5 cm"
+        ],
+        [
+          4,
+          4,
+          "halveer"
+        ],
+        [
+          5,
+          5,
+          "parten 1,5 cm"
+        ],
+        [
+          8,
+          8,
+          "pers"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "meng kruidenolie"
+        ],
+        [
+          8,
+          10,
+          "masseer boerenkool"
+        ]
+      ],
+      [
+        [
+          0,
+          5,
+          "1 el mix bij peen en krieltjes, rest op rodekool"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "ricotta erop, kruid"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "bak\n200 °C\n35–40 min"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "boerenkool erover"
+        ]
+      ]
+    ]
+  }
+}

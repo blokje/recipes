@@ -1,0 +1,254 @@
+{
+  "id": "nacho-ovenschotel",
+  "title": "Nacho-ovenschotel",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Oven: 220 °C",
+  "source": {
+    "name": "Eigen verzameling"
+  },
+  "ingredients": [
+    "2 middelgrote uien",
+    "3 tenen knoflook",
+    "1 el zonnebloemolie",
+    "300 g rundergehakt (of vegetarisch gehakt)",
+    "1 tl gerookte paprikapoeder",
+    "½ el gemalen komijnzaad",
+    "1 el tomatenpuree",
+    "4 el chipotlesaus uit pot",
+    "50 ml water",
+    "200 g tortillachips naturel",
+    "175 g geraspte kaas tex-mex",
+    "1 limoen",
+    "4 tomaten",
+    "4 bosuien",
+    "2 eetrijpe avocado's",
+    "125 ml zure room",
+    "2 el jalapeñoplakjes uit pot",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Verwarm de oven voor. Snipper de uien en snijd de knoflook fijn.",
+      "ingredients": [
+        0,
+        1
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Fruit & bak",
+      "text": "Verhit de olie in een hapjespan en fruit ui en knoflook 3 min. op middelhoog vuur. Bak het gehakt er in 5 min. rul bij.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Saus inkoken",
+      "text": "Bak paprikapoeder, komijn en tomatenpuree 1 min. mee. Voeg chipotlesaus en water toe en laat ca. 5 min. inkoken tot een dikke saus.",
+      "ingredients": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Laagjes",
+      "text": "Bekleed een ovenschaal (30 x 20 cm) met bakpapier. Verdeel de helft van de chips, het gehakt en de kaas erover. Herhaal met de rest.",
+      "ingredients": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "220 °C · 10 min",
+      "text": "Bak ca. 10 min. op 220 °C tot de kaas gesmolten is.",
+      "ingredients": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Salsa",
+      "text": "Salsa: verwijder de zaadjes uit de tomaten en snijd in blokjes van ½ cm. Snijd de bosui in dunne ringen. Meng met de helft van het limoensap, peper en eventueel zout.",
+      "ingredients": [
+        11,
+        12,
+        13,
+        17
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Guacamole",
+      "text": "Guacamole: prak de avocado grof en meng met de rest van het limoensap, peper en eventueel zout.",
+      "ingredients": [
+        11,
+        14,
+        17
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Verdeel salsa, zure room, guacamole en jalapeño over de nacho's.",
+      "ingredients": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 220 °C",
+      "Bekleed een ovenschaal van 30 × 20 cm met bakpapier"
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      [
+        11,
+        "Sap van ½ limoen"
+      ],
+      [
+        17,
+        "Peper en zout naar smaak"
+      ],
+      14,
+      [
+        11,
+        "Rest limoensap"
+      ],
+      [
+        17,
+        "Peper en zout naar smaak"
+      ],
+      15,
+      16
+    ],
+    "columns": [
+      [
+        [
+          0,
+          1,
+          "snipper / snijd fijn"
+        ],
+        [
+          11,
+          12,
+          "snijd fijn"
+        ],
+        [
+          15,
+          15,
+          "prak grof"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "fruit\n3 min"
+        ],
+        [
+          11,
+          14,
+          "meng salsa"
+        ],
+        [
+          15,
+          17,
+          "meng guacamole"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "bak rul\n5 min"
+        ]
+      ],
+      [
+        [
+          0,
+          6,
+          "bak kruiden mee\n1 min"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "inkoken\nca. 5 min"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "leg in laagjes"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "bak\n220 °C\nca. 10 min"
+        ]
+      ],
+      [
+        [
+          0,
+          19,
+          "salsa, room, guacamole en jalapeño erop"
+        ]
+      ]
+    ]
+  }
+}

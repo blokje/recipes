@@ -1,0 +1,229 @@
+{
+  "id": "ovenschotel-met-gehakt-krieltjes-en-veel-groenten",
+  "title": "Ovenschotel met gehakt, krieltjes en veel groenten",
+  "category": "Hoofdgerecht",
+  "servings": "4 tot 6 personen",
+  "info": "Oven: 200 °C hetelucht",
+  "source": {
+    "name": "Eigen verzameling"
+  },
+  "ingredients": [
+    "1 kg (bio) krieltjes",
+    "Olijfolie naar smaak",
+    "Zout, peper en knoflookpoeder naar smaak",
+    "500 g gehakt",
+    "200 g sperziebonen",
+    "2 rode uien",
+    "1 prei",
+    "150 g champignons",
+    "1 grote wortel",
+    "1 rode paprika",
+    "3 tenen knoflook",
+    "1 tl zout",
+    "2 tl van elk: komijn, paprikapoeder, uienpoeder, koriander en oregano",
+    "6 el tomato frito",
+    "3 el ketjap manis",
+    "Geraspte kaas (optioneel)"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Krieltjes",
+      "text": "Verwarm de oven voor. Snijd de krieltjes in blokjes en dep droog.",
+      "ingredients": [
+        0
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 25 min",
+      "text": "Meng de krieltjes met olijfolie, zout, peper en knoflookpoeder. Bak 25 min. op 200 °C.",
+      "ingredients": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Groenten snijden",
+      "text": "Snijd alle groenten zo klein mogelijk.",
+      "ingredients": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Gehakt bakken",
+      "text": "Bak het gehakt rul en voeg kruiden en groenten toe, plus tomato frito en ketjap manis.",
+      "ingredients": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Pruttelen",
+      "text": "Laat met deksel zacht pruttelen tot de aardappelen klaar zijn of de groente zacht genoeg is.",
+      "ingredients": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Samenvoegen",
+      "text": "Voeg het gehaktmengsel toe aan de aardappelen.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "Optioneel · 15 min",
+      "text": "Optioneel: strooi er kaas over en zet nog 15 min. in de oven, of tot de kaas gesmolten is.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "notes": "Let op: het recept noemt geen temperatuur voor de laatste 15 min. en ook niet wanneer tomato frito en ketjap erbij gaan. Serveertip: rijst voor de volwassenen, yoghurt-tahinsausje voor de kleine.",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 200 °C hetelucht"
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "blokjes, dep droog"
+        ],
+        [
+          3,
+          3,
+          "bak rul"
+        ],
+        [
+          4,
+          10,
+          "snijd klein"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "meng"
+        ],
+        [
+          3,
+          14,
+          "voeg groenten, kruiden en sauzen toe"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "bak\n200 °C\n25 min"
+        ],
+        [
+          3,
+          14,
+          "laat zacht pruttelen"
+        ]
+      ],
+      [
+        [
+          0,
+          14,
+          "meng samen"
+        ]
+      ],
+      [
+        [
+          0,
+          15,
+          "optioneel kaas erop\n15 min in oven"
+        ]
+      ]
+    ]
+  }
+}

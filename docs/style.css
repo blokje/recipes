@@ -27,6 +27,7 @@ p {line-height:1.55;} .intro p:last-child {color:var(--muted);margin:0;}
 select {border:1px solid var(--line);background:var(--paper);border-radius:8px;color:var(--text);padding:10px 26px 10px 10px;}
 .filter-chip[aria-pressed="true"] {background:var(--green-soft);border-color:var(--green);}
 .result-header {display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px;gap:12px;} #count {color:var(--muted);font-size:.9rem;}
+.load-more {grid-column:1/-1;justify-self:center;margin:10px 0;}
 .cards {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;}
 .recipe {position:relative;display:flex;flex-direction:column;min-height:190px;border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:18px 20px;box-shadow:0 3px 12px #20362b06;}
 .recipe:hover {border-color:var(--green);}.recipe h3 {font-size:1.25rem;line-height:1.25;margin:14px 0 8px;max-width:95%;}

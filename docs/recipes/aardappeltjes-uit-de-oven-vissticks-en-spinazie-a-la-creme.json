@@ -1,0 +1,194 @@
+{
+  "id": "aardappeltjes-uit-de-oven-vissticks-en-spinazie-a-la-creme",
+  "title": "Aardappeltjes uit de oven, vissticks en spinazie à la crème",
+  "category": "Hoofdgerecht",
+  "servings": null,
+  "info": "Oven: 200 °C. Geen bron, hoeveelheden zijn indicatief",
+  "source": {
+    "name": "Eigen verzameling"
+  },
+  "ingredients": [
+    "1 kg aardappeltjes",
+    "2 el milde olijfolie",
+    "8 vissticks",
+    "1 kg verse spinazie",
+    "1 ui",
+    "1 teen knoflook",
+    "20 g boter",
+    "200 ml room",
+    "Nootmuskaat, zout en peper"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Aardappeltjes",
+      "text": "Verwarm de oven voor. Halveer de aardappeltjes en meng met olie, zout en peper.",
+      "ingredients": [
+        0,
+        1,
+        8
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · eerste fase",
+      "text": "Bak de aardappeltjes op 200 °C. De totale oventijd is 35 tot 40 min.",
+      "ingredients": [
+        0,
+        1,
+        8
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · laatste 15 min",
+      "text": "Leg de vissticks de laatste 15 min. bij de aardappeltjes.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Spinazie & ui",
+      "text": "Was de spinazie en laat goed uitlekken. Snipper de ui en snijd de knoflook fijn.",
+      "ingredients": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Fruit & slink",
+      "text": "Smelt de boter en fruit ui en knoflook 3 min. Voeg de spinazie toe en laat slinken.",
+      "ingredients": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Roomsaus",
+      "text": "Roer de room erdoor en laat 3 min. sudderen. Breng op smaak met nootmuskaat, zout en peper.",
+      "ingredients": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Serveer alles samen.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 200 °C",
+      "Hoeveelheden zijn indicatief"
+    ],
+    "rows": [
+      0,
+      1,
+      [
+        8,
+        "Zout, peper naar smaak"
+      ],
+      2,
+      4,
+      5,
+      6,
+      3,
+      7,
+      [
+        8,
+        "Nootmuskaat, zout en peper"
+      ]
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "halveer"
+        ],
+        [
+          4,
+          5,
+          "snipper / snijd fijn"
+        ],
+        [
+          7,
+          7,
+          "was en laat uitlekken"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "meng"
+        ],
+        [
+          4,
+          6,
+          "fruit\n3 min"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "bak\n200 °C\ntotaal 35–40 min"
+        ],
+        [
+          4,
+          7,
+          "spinazie laten slinken"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "vissticks laatste 15 min erbij"
+        ],
+        [
+          4,
+          9,
+          "room erbij\n3 min, kruid"
+        ]
+      ],
+      [
+        [
+          0,
+          9,
+          "serveer samen"
+        ]
+      ]
+    ]
+  }
+}

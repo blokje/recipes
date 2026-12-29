@@ -1,0 +1,160 @@
+{
+  "id": "ravioli-ovenschotel-met-paddenstoelen-en-bloemkool",
+  "title": "Ravioli-ovenschotel met paddenstoelen en bloemkool",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "(weekkaart, donderdag, en ook de losse kaart \"Pastaschotel\") Oven: eerst 220 °C, daarna 180 °C. Bron: Allerhande",
+  "source": {
+    "name": "Allerhande"
+  },
+  "ingredients": [
+    "½ bloemkool",
+    "400 g paddenstoelen voor pasta en risotto (met tijm en oregano)",
+    "4 el milde olijfolie",
+    "Kruiden, peper en eventueel zout naar smaak",
+    "500 g verse ravioli ai funghi",
+    "450 g koelverse formaggi pastasaus",
+    "50 ml water",
+    "2 el panko",
+    "Aluminiumfolie (eventueel)"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Verwarm de oven voor op 220 °C. Snijd de bloemkool in roosjes van ca. 1½ cm en de paddenstoelen in plakjes. Ris de blaadjes van tijm en oregano.",
+      "ingredients": [
+        0,
+        1
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Groenten kruiden",
+      "text": "Meng bloemkool en paddenstoelen in de ovenschaal met olie, kruiden, peper en eventueel zout.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "220 °C · 20 min",
+      "text": "Bak ca. 20 min. in het midden van de oven goudbruin. Schep halverwege om.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Oven naar 180 °C",
+      "text": "Haal de schaal eruit en zet de oven op 180 °C.",
+      "ingredients": []
+    },
+    {
+      "type": "mengen",
+      "label": "Ravioli toevoegen",
+      "text": "Meng ravioli, pastasaus en water erdoor en bestrooi met panko.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "180 °C · 20 min",
+      "text": "Bak ca. 20 min. onder in de oven tot de pasta gaar is. Dek eventueel af met folie.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 220 °C"
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "roosjes 1½ cm"
+        ],
+        [
+          1,
+          1,
+          "plakjes, ris kruiden"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "meng in ovenschaal"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "bak\n220 °C\n20 min\nschep om"
+        ]
+      ],
+      [
+        [
+          0,
+          6,
+          "meng ravioli, saus en water erdoor"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "panko erop"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "bak\n180 °C\n20 min\nevt. folie"
+        ]
+      ]
+    ]
+  }
+}

@@ -4,9 +4,14 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-path = Path(__file__).resolve().parents[1] / "docs" / "recipes.json"
-recipes = json.loads(path.read_text(encoding="utf-8"))
-assert isinstance(recipes, list), "Expected an array of recipes"
+directory = Path(__file__).resolve().parents[1] / "docs" / "recipes"
+paths = sorted(path for path in directory.glob("*.json") if path.name != "index.json")
+recipes = []
+for path in paths:
+    recipe = json.loads(path.read_text(encoding="utf-8"))
+    assert path.stem == recipe["id"], (path, "filename must match recipe ID")
+    recipes.append(recipe)
+assert recipes, "Expected at least one recipe"
 ids, urls = set(), set()
 for recipe in recipes:
     rid = recipe["id"]
@@ -65,4 +70,6 @@ for recipe in recipes:
             occupied.update(group)
             used.update(group)
     assert used == set(range(len(rows))), (rid, "unused card rows")
-print(f"OK: {len(recipes)} recipes")
+from build_index import build, INDEX
+assert json.loads(INDEX.read_text(encoding="utf-8")) == build(), "Index is stale: run python3 tools/build_index.py"
+print(f"OK: {len(recipes)} recipes and matching search index")

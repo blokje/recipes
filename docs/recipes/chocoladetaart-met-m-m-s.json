@@ -1,0 +1,218 @@
+{
+  "id": "chocoladetaart-met-m-m-s",
+  "title": "Chocoladetaart met M&M's",
+  "category": "Gebak",
+  "servings": "12 stukken",
+  "info": "Oven: 175 °C, boven- en onderwarmte",
+  "source": {
+    "name": "Eigen verzameling"
+  },
+  "ingredients": [
+    "200 g zachte roomboter, plus extra voor de vorm",
+    "200 g suiker",
+    "4 eieren",
+    "200 g zelfrijzend bakmeel",
+    "40 g cacaopoeder",
+    "1 snufje zout",
+    "50 ml melk",
+    "150 g M&M's (mini of pinda kan ook)",
+    "100 g pure chocolade (optioneel glazuur)",
+    "50 ml room (optioneel glazuur)"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorbereiden",
+      "text": "Laat de boter zacht worden. Verwarm de oven voor. Vet een springvorm van 22 cm in en bekleed de bodem met bakpapier.",
+      "ingredients": [
+        0
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Kloppen",
+      "text": "Klop boter en suiker ca. 3 min. luchtig.",
+      "ingredients": [
+        0,
+        1
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Eieren",
+      "text": "Voeg de eieren één voor één toe en klop steeds goed door.",
+      "ingredients": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Droge mix",
+      "text": "Zeef bakmeel, cacao en zout erboven en spatel voorzichtig erdoor.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Melk",
+      "text": "Roer de melk erdoor tot een glad beslag.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "M&M’s",
+      "text": "Spatel de helft van de M&M's erdoor. Schep het beslag in de vorm, strijk glad en druk de rest in het oppervlak.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "175 °C · 40–45 min",
+      "text": "Bak 40 tot 45 min. in het midden van de oven, tot een satéprikker er schoon uitkomt.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Afkoelen",
+      "text": "Laat 10 min. afkoelen in de vorm en daarna op een rooster.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Glazuur (optioneel)",
+      "text": "Eventueel: smelt de chocolade met de room en giet over de afgekoelde taart.",
+      "ingredients": [
+        8,
+        9
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Laat de roomboter zacht worden",
+      "Vet een springvorm van 22 cm in en bekleed de bodem met bakpapier",
+      "Verwarm de oven voor op 175 °C (boven- en onderwarmte)"
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      [
+        7,
+        "½ van de 150 g M&M’s"
+      ],
+      [
+        7,
+        "Rest van de M&M’s"
+      ],
+      8,
+      9
+    ],
+    "columns": [
+      [
+        [
+          0,
+          1,
+          "klop\n3 min"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "klop eieren één voor één erdoor"
+        ]
+      ],
+      [
+        [
+          0,
+          5,
+          "zeef en spatel"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "roer melk, spatel helft M&M’s"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "in vorm, rest M&M’s erop"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "bak\n175 °C\n40–45 min\nkoel 10 min in vorm, dan op rooster"
+        ],
+        [
+          9,
+          10,
+          "optioneel\nsmelt samen"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "optioneel\nglazuur over afgekoelde taart"
+        ]
+      ]
+    ]
+  }
+}

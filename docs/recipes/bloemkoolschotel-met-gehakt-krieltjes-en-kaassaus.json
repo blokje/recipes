@@ -1,0 +1,232 @@
+{
+  "id": "bloemkoolschotel-met-gehakt-krieltjes-en-kaassaus",
+  "title": "Bloemkoolschotel met gehakt, krieltjes en kaassaus",
+  "category": "Hoofdgerecht",
+  "servings": null,
+  "info": "Oven: 200 °C. Ovenschaal ca. 32 x 20 cm. Bron: Leuke Recepten",
+  "source": {
+    "name": "Leuke Recepten"
+  },
+  "ingredients": [
+    "800 g bloemkool",
+    "600 g kleine krieltjes",
+    "1 ui",
+    "1 kleine courgette",
+    "400 g gehakt",
+    "400 ml tomatensaus",
+    "1 tl gedroogde oregano",
+    "1 tl paprikapoeder",
+    "Peper en zout naar smaak (de kaas is al zout)",
+    "40 g boter",
+    "40 g bloem",
+    "500 ml halfvolle melk",
+    "175 g geraspte kaas",
+    "Klein beetje olie"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Oven & schaal",
+      "text": "Verwarm de oven voor en vet de ovenschaal licht in.",
+      "ingredients": []
+    },
+    {
+      "type": "mengen",
+      "label": "Bloemkool koken",
+      "text": "Kook de bloemkoolroosjes 4 min., giet af en laat goed uitdampen.",
+      "ingredients": [
+        0
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Krieltjes garen",
+      "text": "Gaar de krieltjes in de magnetron volgens de zak, of kook ze 4 min. Ze hoeven niet helemaal gaar.",
+      "ingredients": [
+        1
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Gehakt bakken",
+      "text": "Snipper de ui en snijd de courgette in blokjes. Bak ze 4 min. in de olie. Voeg het gehakt toe en bak 6 min.",
+      "ingredients": [
+        2,
+        3,
+        4,
+        13
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Tomatensaus",
+      "text": "Voeg oregano, paprikapoeder, peper, zout en tomatensaus toe en laat 5 min. pruttelen tot een stevige saus.",
+      "ingredients": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Kaassaus",
+      "text": "Kaassaus: smelt de boter, roer de bloem erdoor en bak 2 min. zacht zonder te kleuren. Voeg de melk in gedeelten toe en roer glad. Laat 2 à 3 min. zacht koken en smelt de helft van de kaas erdoor.",
+      "ingredients": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Opbouwen",
+      "text": "Bouw op: krieltjes, ca. ⅓ van de kaassaus, gehaktsaus, bloemkool, rest van de kaassaus, rest van de kaas.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 30 min",
+      "text": "Bak ca. 30 min. in het midden van de oven, tot de saus borrelt en de kaas goudbruin is. Laat 5 min. rusten.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 200 °C",
+      "Vet een ovenschaal van ca. 32 × 20 cm licht in"
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      13,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      [
+        12,
+        "½ van de 175 g geraspte kaas"
+      ],
+      [
+        12,
+        "Rest van de geraspte kaas"
+      ]
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "roosjes, kook 4 min"
+        ],
+        [
+          1,
+          1,
+          "gaar voor"
+        ],
+        [
+          2,
+          3,
+          "snipper / blokjes"
+        ],
+        [
+          10,
+          10,
+          "smelt boter"
+        ]
+      ],
+      [
+        [
+          2,
+          4,
+          "bak\n4 min"
+        ],
+        [
+          10,
+          11,
+          "roer, bak 2 min"
+        ]
+      ],
+      [
+        [
+          2,
+          5,
+          "gehakt erbij\n6 min"
+        ],
+        [
+          10,
+          12,
+          "melk erbij, 2–3 min koken"
+        ]
+      ],
+      [
+        [
+          2,
+          9,
+          "saus erbij\n5 min"
+        ],
+        [
+          10,
+          13,
+          "smelt kaas erdoor"
+        ]
+      ],
+      [
+        [
+          0,
+          14,
+          "laagjes:\nkrieltjes, ⅓ kaassaus, gehakt, bloemkool, rest kaassaus en kaas"
+        ]
+      ],
+      [
+        [
+          0,
+          14,
+          "bak\n200 °C\nca. 30 min\nrust 5 min"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "id": "hachee-met-aardappeltjes",
+  "title": "Hachee met aardappeltjes",
+  "category": "Hoofdgerecht",
+  "servings": null,
+  "info": "Geen oven. Begin 's ochtends of vroeg in de middag, ca. 3 uur stoven. Bron: Allerhande",
+  "source": {
+    "name": "Allerhande"
+  },
+  "ingredients": [
+    "5 middelgrote uien",
+    "700 g runderriblappen",
+    "50 g ongezouten roomboter",
+    "3 el tarwebloem",
+    "500 ml water",
+    "1 runderbouillonblokje",
+    "2 el wittewijnazijn",
+    "1 tl kristalsuiker",
+    "2 gedroogde laurierblaadjes",
+    "4 hele kruidnagels",
+    "Gekookte aardappeltjes naar behoefte",
+    "Peper en zout"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Halveer de uien en snijd in ringen. Snijd het vlees in stukken van ca. 3 cm en bestrooi met peper en zout.",
+      "ingredients": [
+        0,
+        1,
+        11
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Vlees bruinen",
+      "text": "Bak het vlees in twee porties, elk in de helft van de boter, 3 min. rondom bruin.",
+      "ingredients": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Uien fruiten",
+      "text": "Doe al het vlees terug, zet het vuur laag en fruit de ui 5 min. mee.",
+      "ingredients": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Bloem",
+      "text": "Bestrooi met de bloem en laat 3 min. garen.",
+      "ingredients": [
+        3
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Stoofvocht",
+      "text": "Voeg water, bouillonblokje, azijn, suiker, laurier en kruidnagels toe en breng aan de kook.",
+      "ingredients": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Stoven · 2½ uur",
+      "text": "Stoof 2½ uur met deksel op heel laag vuur en roer regelmatig.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Inkoken · 30 min",
+      "text": "Haal de deksel eraf en laat het laatste halfuur inkoken. Breng op smaak met peper en zout.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Serveer met de aardappeltjes.",
+      "ingredients": [
+        10
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Pan"
+  ],
+  "card": {
+    "setup": [
+      "Begin op tijd: ca. 3 uur stoven"
+    ],
+    "rows": [
+      1,
+      11,
+      2,
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "columns": [
+      [
+        [
+          0,
+          1,
+          "blokjes 3 cm, kruid"
+        ],
+        [
+          3,
+          3,
+          "in ringen"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "bak 2 porties\n3 min per portie"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "fruit ui\n5 min"
+        ]
+      ],
+      [
+        [
+          0,
+          4,
+          "bloem erbij\n3 min"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "voeg stoofvocht toe, breng aan de kook"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "stoof\n2½ uur\nmet deksel"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "inkoken\n30 min"
+        ]
+      ],
+      [
+        [
+          0,
+          11,
+          "serveer met aardappeltjes"
+        ]
+      ]
+    ]
+  }
+}

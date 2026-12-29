@@ -1,0 +1,178 @@
+{
+  "id": "drumsticks-bloemkool-kruidenboter",
+  "title": "Drumsticks uit de oven met bloemkool en kruidenboter",
+  "category": "Hoofdgerecht",
+  "servings": "2 personen",
+  "info": "Oven: 200 °C. Bereiden: 15 min. Oventijd: 40 min.",
+  "source": {
+    "name": "Allerhande",
+    "url": "https://www.ah.nl/allerhande/recept/R-R1199317/drumsticks-uit-de-oven-met-bloemkool-en-kruidenboter"
+  },
+  "ingredients": [
+    "600 g kipdrumsticks",
+    "2 el milde olijfolie",
+    "½ tl cayennepeper",
+    "Peper en eventueel zout",
+    "1 kg bloemkool",
+    "½ el kerriepoeder",
+    "1 tl gemalen knoflook",
+    "40 g veldsla",
+    "50 g kruidenboter"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Kip insnijden",
+      "text": "Verwarm de oven voor op 200 °C. Maak twee diagonale inkepingen in iedere drumstick.",
+      "ingredients": [
+        0
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Kip kruiden",
+      "text": "Gebruik 1 el olie met cayenne, peper en eventueel zout voor de kip. Leg de kip op bakpapier op de bakplaat.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 15 min",
+      "text": "Rooster de kip eerst 15 minuten.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Bloemkool",
+      "text": "Maak roosjes van de bloemkool terwijl de kip in de oven staat.",
+      "ingredients": [
+        4
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Bloemkool kruiden",
+      "text": "Meng de roosjes met de resterende olie, kerrie en knoflook; voeg peper en desgewenst zout toe.",
+      "ingredients": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "200 °C · 25 min",
+      "text": "Keer de drumsticks, leg de bloemkool erbij en rooster nog ongeveer 25 minuten, totdat de kip gaar is.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Maak de borden op met veldsla, geroosterde bloemkool en kip; voeg de kruidenboter toe.",
+      "ingredients": [
+        0,
+        4,
+        7,
+        8
+      ]
+    }
+  ],
+  "notes": "Benodigd: bakpapier.",
+  "tags": [
+    "Oven",
+    "Kip",
+    "Glutenvrij"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 200 °C",
+      "Bekleed een bakplaat met bakpapier"
+    ],
+    "rows": [
+      0,
+      [
+        1,
+        "1 el milde olijfolie"
+      ],
+      2,
+      [
+        3,
+        "Peper en eventueel zout"
+      ],
+      4,
+      [
+        1,
+        "1 el milde olijfolie"
+      ],
+      5,
+      6,
+      [
+        3,
+        "Peper en eventueel zout"
+      ],
+      7,
+      8
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "2× schuin insnijden"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "meng en leg op bakplaat"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "bak\n200 °C\n15 min"
+        ],
+        [
+          4,
+          8,
+          "snijd roosjes\nen meng"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "keer kip, leg bloemkool erbij\nbak\n200 °C\n25 min"
+        ]
+      ],
+      [
+        [
+          0,
+          10,
+          "serveer"
+        ]
+      ]
+    ]
+  }
+}

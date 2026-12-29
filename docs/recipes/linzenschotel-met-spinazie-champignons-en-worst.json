@@ -1,0 +1,134 @@
+{
+  "id": "linzenschotel-met-spinazie-champignons-en-worst",
+  "title": "Linzenschotel met spinazie, champignons en worst",
+  "category": "Hoofdgerecht",
+  "servings": "4 personen",
+  "info": "Geen oven, één hapjespan, ca. 15 min.",
+  "source": {
+    "name": "Eigen verzameling"
+  },
+  "ingredients": [
+    "4 varkensbraadworsten",
+    "1 el milde olijfolie",
+    "½ el venkelzaad",
+    "400 g kastanjechampignons",
+    "800 g linzen in blik",
+    "2 el Franse mosterd, plus extra voor erbij",
+    "400 g verse spinazie",
+    "Peper en zout naar smaak"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorbereiden",
+      "text": "Verwijder het vel van de worsten. Veeg de champignons schoon en snijd in kwarten. Spoel de linzen af en laat uitlekken.",
+      "ingredients": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Worst bakken",
+      "text": "Verhit de olie en bak het worstvlees met het venkelzaad in 10 min. op middelhoog vuur goudbruin en gaar. Duw het met een houten lepel in kleinere stukjes.",
+      "ingredients": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Champignons",
+      "text": "Voeg de laatste 5 min. de champignons toe.",
+      "ingredients": [
+        3
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Linzen & mosterd",
+      "text": "Voeg de linzen en mosterd toe.",
+      "ingredients": [
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Spinazie",
+      "text": "Voeg de spinazie in delen toe en laat slinken. Breng op smaak met peper en zout.",
+      "ingredients": [
+        6,
+        7
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Pan"
+  ],
+  "card": {
+    "setup": [
+      "Eén hapjespan; ca. 15 min."
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "vel verwijderen"
+        ],
+        [
+          3,
+          3,
+          "kwarten"
+        ],
+        [
+          4,
+          4,
+          "spoel, laat uitlekken"
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          "bak worst\n10 min totaal"
+        ]
+      ],
+      [
+        [
+          0,
+          3,
+          "champignons laatste 5 min mee"
+        ]
+      ],
+      [
+        [
+          0,
+          5,
+          "linzen en mosterd erbij"
+        ]
+      ],
+      [
+        [
+          0,
+          7,
+          "spinazie laten slinken, op smaak brengen"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": "ovenkapsalon-met-kip",
+  "title": "Ovenkapsalon met kip",
+  "category": "Hoofdgerecht",
+  "servings": "3 tot 4 personen",
+  "info": "Oven: 220 °C. Voorbereiding 15 min., oven 25 min.",
+  "source": {
+    "name": "Eigen verzameling"
+  },
+  "ingredients": [
+    "2 rode uien",
+    "2 wortels",
+    "1 aardappel",
+    "1 zoete aardappel",
+    "3 el olie",
+    "1 specerijenmix voor kapsalon",
+    "Kip of vegetarisch alternatief (hoeveelheid onbekend)",
+    "Geraspte kaas (hoeveelheid onbekend)",
+    "1 komkommer",
+    "Yoghurt (hoeveelheid onbekend)",
+    "1 kruiden- en specerijenmix voor saus",
+    "1 krop romaine sla",
+    "2 tomaten",
+    "Bosui (eventueel)"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorverwarmen",
+      "text": "Verwarm de oven voor, bekleed een bakplaat met bakpapier en was de groenten.",
+      "ingredients": []
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Snijden",
+      "text": "Snijd de uien in 8 parten. Schil wortels, aardappel en zoete aardappel en snijd in lange reepjes van 0,5 cm.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Groenten kruiden",
+      "text": "Meng 2 el olie met de helft van de specerijenmix en schep de groenten erdoor. Verdeel over de bakplaat en laat ruimte vrij voor de kip.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Kip kruiden",
+      "text": "Meng 1 el olie met de rest van de mix, schep de kip erdoor en leg die naast de groenten.",
+      "ingredients": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "220 °C · 20–25 min",
+      "text": "Bak 20 tot 25 min. op 220 °C.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Saus",
+      "text": "Saus: snijd of rasp de komkommer heel fijn, meng met yoghurt en kruidenmix en zet koud weg.",
+      "ingredients": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "type": "voorbereiden",
+      "label": "Salade",
+      "text": "Salade: snijd de sla in dunne reepjes en de tomaten in stukjes van 1 cm.",
+      "ingredients": [
+        11,
+        12
+      ]
+    },
+    {
+      "type": "oven",
+      "label": "220 °C · 5 min",
+      "text": "Schep kip en groenten door elkaar, bestrooi met kaas en bak nog 5 min. tot de kaas gesmolten is.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Serveer met salade en saus, eventueel met ringetjes bosui.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "notes": "",
+  "tags": [
+    "Oven"
+  ],
+  "card": {
+    "setup": [
+      "Verwarm de oven voor op 220 °C",
+      "Bekleed een bakplaat met bakpapier; was de groenten"
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      [
+        4,
+        "2 el olie"
+      ],
+      [
+        5,
+        "½ specerijenmix voor kapsalon"
+      ],
+      6,
+      [
+        4,
+        "1 el olie"
+      ],
+      [
+        5,
+        "Rest specerijenmix voor kapsalon"
+      ],
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "columns": [
+      [
+        [
+          0,
+          0,
+          "in 8 parten"
+        ],
+        [
+          1,
+          3,
+          "schil, snijd reepjes 0,5 cm"
+        ],
+        [
+          10,
+          10,
+          "rasp fijn"
+        ],
+        [
+          13,
+          14,
+          "snijd fijn"
+        ]
+      ],
+      [
+        [
+          0,
+          5,
+          "meng en leg op bakplaat"
+        ],
+        [
+          6,
+          8,
+          "meng en leg ernaast"
+        ],
+        [
+          10,
+          12,
+          "meng, zet koud"
+        ],
+        [
+          13,
+          14,
+          "meng salade"
+        ]
+      ],
+      [
+        [
+          0,
+          8,
+          "bak\n220 °C\n20–25 min"
+        ]
+      ],
+      [
+        [
+          0,
+          9,
+          "schep om, kaas erop\nbak\n220 °C\n5 min"
+        ]
+      ],
+      [
+        [
+          0,
+          15,
+          "serveer met salade, saus en evt. bosui"
+        ]
+      ]
+    ]
+  }
+}
