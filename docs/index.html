@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171a18" media="(prefers-color-scheme: dark)">
   <title>Receptenboek</title>
-  <link rel="stylesheet" href="style.css?v=8">
-  <script defer src="shopping.js?v=8"></script>
-  <script defer src="app.js?v=8"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script defer src="art.js?v=9"></script>
+  <script defer src="shopping.js?v=9"></script>
+  <script defer src="app.js?v=9"></script>
 </head>
 <body>
   <header class="topbar"><div class="top-inner">
@@ -25,6 +26,7 @@
       </div>
       <h1 class="sr">Recepten: <span id="count" aria-live="polite"></span></h1>
       <div id="results" class="cards"><p>Recepten laden…</p></div>
+      <a id="shopping-bar" href="#/boodschappen" hidden><span id="shopping-bar-text"></span><b>Boodschappen</b></a>
     </section>
     <section id="detail" hidden></section>
     <section id="shopping" hidden></section>

@@ -138,14 +138,12 @@ function renderLibrary() {
   $("results").replaceChildren();
   if (!matches.length) $("results").append(el("p","empty","Geen recepten gevonden. Probeer een andere zoekterm."));
   for (const recipe of matches.slice(0, visibleLimit)) {
-    const degrees = Number(recipe.info.match(/(\d+) °C/)?.[1]);
-    const heat = !degrees ? "" : degrees < 200 ? " mild" : degrees < 220 ? " warm" : " hot";
-    const card = el("article", "recipe" + heat);
+    const card = el("article", "recipe"), art = recipeArt(recipe);
+    card.style.background = art.color;
     const h = el("h3"), link = el("a",null,recipe.title);
     link.href = "#" + recipe.id;
     h.append(link);
-    const label = degrees ? degrees + "°" : recipe.tags.includes("Pan") ? "Pan" : "";
-    card.append(el("p","heat",label),h,el("p","meta",[recipe.category,recipe.servings].filter(Boolean).join(" · ")),shoppingToggle(recipe),heart(recipe));
+    card.append(art.svg,h,el("p","meta",[recipe.category,recipe.servings].filter(Boolean).join(" · ")),shoppingToggle(recipe),heart(recipe));
     $("results").append(card);
   }
   if (matches.length > visibleLimit) {
@@ -253,8 +251,11 @@ function cooking(recipe) {
 }
 function renderDetail(recipe) {
   const d = $("detail"); d.replaceChildren();
+  // Staat het recept op de boodschappenlijst, dan is het aantal daar en hier hetzelfde.
+  if (shopping.has(recipe.id)) portions.set(recipe.id, shopping.get(recipe.id));
   const back = el("a","back","Alle recepten"); back.href = "#";
   const h = el("div","detail-head"); h.append(el("h1",null,recipe.title),el("p","detail-meta"));
+  const art = recipeArt(recipe); h.style.background = art.color; h.append(art.svg);
   const content = el("div");
   const controls = el("div","detail-actions"), tabs = el("div","view-tabs");
   for (const [id,label] of [["card","Receptkaart"],["cook","Kookmodus"]]) {
@@ -264,7 +265,7 @@ function renderDetail(recipe) {
   stepper.setAttribute("role","group"); stepper.setAttribute("aria-label","Hoeveelheden aanpassen");
   const [less, more] = [[-1,"−","Minder"],[1,"+","Meer"]].map(([direction,sign,label]) => {
     const b = el("button",null,sign); b.type = "button"; b.setAttribute("aria-label",label);
-    b.onclick = () => { changePortion(recipe,direction); fill(); };
+    b.onclick = () => { changePortion(recipe,direction); if (shopping.has(recipe.id)) { shopping.set(recipe.id, portions.get(recipe.id) ?? null); saveShopping(); } fill(); };
     return b;
   });
   stepper.append(less,amount,more);

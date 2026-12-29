@@ -2,6 +2,9 @@
 
 Een persoonlijk, doorzoekbaar kookboek met groene schematische receptenkaartjes. De site bevat een receptenoverzicht, filters, favorieten, receptenmatrix, kookmodus met afvinkbare ingrediënten en een printweergave.
 
+## Boodschappenlijst
+Tik bij een of meer recepten op **+ Boodschappen** en open **Boodschappen** bovenaan. Kies per gerecht het aantal personen; dezelfde ingrediënten worden opgeteld en je kunt ze afvinken. Is het aantal personen van een recept onbekend, dan kies je hoe vaak je het maakt. Losse stuks worden naar boven afgerond.
+
 ## Recept toevoegen
 Stuur alleen de URL van het recept naar ChatGPT met toegang tot de GitHub-repository `blokje/recipes`. De instructies in [AGENTS.md](AGENTS.md) leggen vast hoe de agent het recept controleert, omzet en commit. De knop **Recept toevoegen** op de site helpt met het kopiëren van de importopdracht. De site zelf heeft bewust geen GitHub-schrijfcredentials en importeert dus niet rechtstreeks; ChatGPT doet de import.
 
@@ -10,10 +13,11 @@ Stuur alleen de URL van het recept naar ChatGPT met toegang tot de GitHub-reposi
 python3 tools/build_index.py
 python3 tools/validate.py
 node --check docs/app.js
+node --check docs/shopping.js
 python3 -m http.server 8000 --directory docs
 ```
 
-Open http://localhost:8000. Elk recept heeft een eigen bestand in `docs/recipes/<id>.json`. De compacte zoekindex `docs/recipes/index.json` wordt gegenereerd met `python3 tools/build_index.py`. De app laadt de index en haalt een recept pas op wanneer je het opent. Zie AGENTS.md voor het schema. Geen database, framework of buildstap. Favorieten, voorkeur voor donker/licht en afgevinkte ingrediënten worden lokaal in de browser bewaard.
+Open http://localhost:8000. Elk recept heeft een eigen bestand in `docs/recipes/<id>.json`. De compacte zoekindex `docs/recipes/index.json` wordt gegenereerd met `python3 tools/build_index.py`. De app laadt de index en haalt een recept pas op wanneer je het opent of op de boodschappenlijst hebt staan. Zie AGENTS.md voor het schema. Geen database, framework of buildstap. Favorieten, boodschappenlijst, voorkeur voor donker/licht en afgevinkte ingrediënten worden lokaal in de browser bewaard.
 
 ## Publiceren
 In GitHub: **Settings → Pages**, kies **Deploy from a branch**, selecteer **main** en **/docs**. Daarna publiceert GitHub Pages na wijzigingen op main. De beoogde URL is https://blokje.github.io/recipes/.

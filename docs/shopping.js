@@ -18,6 +18,8 @@ function loadShopping() {
 function updateShoppingCount() {
   $("shopping-count").textContent = shopping.size || "";
   $("shopping-link").setAttribute("aria-label", "Boodschappenlijst" + (shopping.size ? ", gerechten: " + shopping.size : ""));
+  $("shopping-bar").hidden = !shopping.size;
+  $("shopping-bar-text").textContent = shopping.size + (shopping.size === 1 ? " recept gekozen" : " recepten gekozen");
 }
 function saveShopping() {
   save("recipes-shopping", Object.fromEntries(recipes.filter(r => shopping.has(r.id)).map(r => [r.id, {servings:r.servings, amount:shopping.get(r.id)}])));
@@ -53,14 +55,15 @@ function shoppingItems(selection) {
     const name = single.replace(new RegExp("^(ca\\.\\s*)?1\\s?(" + UNIT + "\\s)?", "u"), "");
     if (name === "water") continue;
     const key = single.replace(/\s/g, "");
-    const item = items.get(key) ?? {line, amount, name, total:0, titles:new Set()};
+    const item = items.get(key) ?? {line, amount, name, counted:!unit, total:0, titles:new Set()};
     if (unit === "kg") Object.assign(item, {line, amount});
     item.total += amount * factor;
     item.titles.add(recipe.title);
     items.set(key, item);
   }
-  return [...items.values()].map(({line, amount, name, total, titles}) =>
-    ({text:amount ? scaleIngredient(line, total / amount) : line, measured:!!amount, name, titles:[...titles]}))
+  return [...items.values()].map(({line, amount, name, counted, total, titles}) =>
+    // Losse stuks koop je heel: rond na het optellen naar boven af.
+    ({text:amount ? scaleIngredient(line, (counted ? Math.ceil(total - 1e-6) : total) / amount) : line, measured:!!amount, name, titles:[...titles]}))
     .sort((a, b) => a.name.localeCompare(b.name, "nl"));
 }
 
@@ -70,7 +73,7 @@ function renderShopping() {
   back.href = "#"; title.tabIndex = -1;
   page.replaceChildren(back, title);
   if (!chosen.length) {
-    page.append(el("p", "empty", "Je lijst is leeg. Tik bij een of meer recepten op + Boodschappen."));
+    page.append(el("p", "empty", "Je lijst is leeg. Tik op de plus bij een of meer recepten."));
     return;
   }
   const layout = el("div", "cooking-layout"), dishes = el("section"), groceries = el("section"), list = el("ul", "dish-list"), items = el("div");
@@ -90,6 +93,7 @@ function renderShopping() {
     remove.onclick = () => { shopping.delete(recipe.id); restart(); };
     update();
     stepper.append(less, amount, more); actions.append(stepper, remove); row.append(link);
+    const art = recipeArt(recipe); row.style.background = art.color; row.append(art.svg);
     if (!recipe.servings) row.append(el("p", "uses", "Aantal personen onbekend. Kies hoe vaak je het recept maakt."));
     row.append(actions); list.append(row);
   }
