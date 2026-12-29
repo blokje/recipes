@@ -135,15 +135,19 @@ function renderLibrary() {
       (!onlyFavorites || favorites.has(r.id));
   });
   $("count").textContent = matches.length;
+  // Zonder zoekopdracht of filter staat elke dag een ander recept breed bovenaan.
+  const today = new Date(), day = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 864e5);
+  const featured = terms.length || $("category").value || $("method").value || onlyFavorites ? null : recipes[day % recipes.length];
+  if (featured) matches.unshift(...matches.splice(matches.indexOf(featured), 1));
   $("results").replaceChildren();
   if (!matches.length) $("results").append(el("p","empty","Geen recepten gevonden. Probeer een andere zoekterm."));
   for (const recipe of matches.slice(0, visibleLimit)) {
-    const card = el("article", "recipe"), art = recipeArt(recipe);
+    const card = el("article", recipe === featured ? "recipe featured" : "recipe"), art = recipeArt(recipe);
     card.style.background = art.color;
     const h = el("h3"), link = el("a",null,recipe.title);
     link.href = "#" + recipe.id;
     h.append(link);
-    card.append(art.svg,h,el("p","meta",[recipe.category,recipe.servings].filter(Boolean).join(" · ")),shoppingToggle(recipe),heart(recipe));
+    card.append(art.svg,h,el("p","meta",[recipe === featured ? "Tip van vandaag" : recipe.category,recipe.servings].filter(Boolean).join(" · ")),shoppingToggle(recipe),heart(recipe));
     $("results").append(card);
   }
   if (matches.length > visibleLimit) {

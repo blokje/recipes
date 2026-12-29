@@ -55,6 +55,8 @@ main {padding-block:12px 56px; min-height:75vh;}
 .recipe .shop-toggle::before {content:"+"; font-size:1.6rem; line-height:1;} .recipe .shop-toggle.selected::before {content:"\2713"; font-size:1.25rem;}
 .shop-toggle.selected,.recipe .shop-toggle.selected {background:#1c4b3a; border-color:#1c4b3a; color:#fff;}
 .meta {font-size:.88rem; margin:8px 0 0;}
+.featured {grid-column:span 2; justify-content:flex-end; padding-right:min(46%,270px);} .featured h3 {font-size:1.75rem; letter-spacing:-.03em;}
+.featured .art {position:absolute; right:64px; top:50%; translate:0 -50%; width:min(38%,200px); margin:0;}
 #shopping-bar {position:fixed; z-index:5; left:50%; translate:-50%; bottom:calc(12px + env(safe-area-inset-bottom)); width:min(460px,calc(100% - 24px)); display:flex; justify-content:space-between; gap:12px; padding:16px 20px; border-radius:20px; background:#1c4b3a; color:#fff; text-decoration:none; box-shadow:0 0 0 3px var(--bg);}
 #library:has(#shopping-bar:not([hidden])) {padding-bottom:64px;}
 .load-more {grid-column:1/-1; justify-self:center;}
@@ -99,7 +101,9 @@ dialog {max-width:480px; width:calc(100% - 32px); border:1px solid var(--line); 
   .wide {display:none;} .narrow {display:inline;} .controls select {}
   #query {flex-basis:100%;} .controls select {flex:1; min-width:0; padding:8px 28px 8px 16px;}
   #favorites {padding:0; width:48px;} #favorites span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
-  .cards {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .recipe {min-height:216px; padding:14px;} .recipe h3 {font-size:1.04rem;} .meta {font-size:.8rem;}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .recipe {min-height:216px; padding:14px;} .recipe h3 {font-size:1.04rem;}
+  .featured {grid-column:1/-1; min-height:190px; padding-right:52%;} .featured h3 {font-size:1.35rem;} .featured .art {right:56px; width:34%;}
+  .meta {font-size:.8rem;}
   .detail-head {min-height:0; padding:150px 20px 20px;} .detail-head .art {top:14px; right:auto; left:50%; translate:-50%; width:132px;}
   .cooking-layout {grid-template-columns:minmax(0,1fr); gap:36px;}
   .view-tabs {width:100%;} .view-tabs button {flex:1;}
