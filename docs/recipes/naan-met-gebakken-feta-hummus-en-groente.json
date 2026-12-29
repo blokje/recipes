@@ -54,7 +54,7 @@
     "setup": ["Verwarm de oven voor op 200 °C"],
     "rows": [0, [1, "2 el milde olijfolie"], 2, [1, "2 el milde olijfolie"], 4, 5, 7, 3, 6],
     "columns": [
-      [[0, 2, "dep droog\nbestrijk, kruid"], [3, 6, "bak\nmiddelhoog vuur\n8 min"], [7, 8, "besmeer"]],
+      [[0, 2, "dep droog\nbestrijk, kruid"], [3, 6, "bak\n8 min"], [7, 8, "besmeer"]],
       [[0, 2, "bak\n200 °C\n10 min"], [3, 8, "groente\nop naan"]],
       [[0, 8, "feta erover"]]
     ]

@@ -76,12 +76,12 @@
     "setup": [],
     "rows": [0, 1, 2, 5, 6, 3, 4, [7, "500 ml kokend water"], 9, 10, 11, 8],
     "columns": [
-      [[0, 0, "snipper"], [1, 1, "snijd fijn"], [5, 5, "schil\nstukken 2 cm"], [6, 6, "snijd fijn"], [8, 8, "spoel af"], [11, 11, "kook volgens\nverpakking"]],
-      [[0, 2, "bak\nmiddelhoog vuur\n3 min"]],
+      [[0, 0, "snipper"], [1, 1, "snijd fijn"], [5, 5, "schil\nstukken\n2 cm"], [6, 6, "snijd fijn"], [8, 8, "spoel af"], [11, 11, "kook volgens\nverpakking"]],
+      [[0, 2, "bak\n3 min"]],
       [[0, 4, "kook\nhoog vuur\n2 min"]],
       [[0, 6, "bak mee\n1 min"]],
       [[0, 7, "stoof met deksel\nlaag vuur\n15–20 min"]],
-      [[0, 10, "kook zonder\ndeksel 10 min\nkruid"]],
+      [[0, 10, "kook zonder\ndeksel\n10 min\nkruid"]],
       [[0, 11, "serveer"]]
     ]
   },

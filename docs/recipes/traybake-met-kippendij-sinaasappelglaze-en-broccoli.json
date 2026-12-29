@@ -89,11 +89,11 @@
     "rows": [0, 1, 2, 3, 4, 5, [6, "3 el zonnebloemolie"], 7, 9, [6, "3 el zonnebloemolie"], 8, 11, 10],
     "columns": [
       [[0, 0, "rasp 1 schil\npers alles"], [1, 1, "snipper"], [10, 10, "snijd fijn"]],
-      [[0, 6, "meng marinade"], [8, 11, "schep om"]],
+      [[0, 6, "meng"], [8, 11, "schep om"]],
       [[0, 7, "marineer\n5 min"]],
-      [[0, 6, "kook rest in\nlaag vuur\n20 min"], [7, 12, "naast elkaar\nbak 200 °C\n15 min"]],
-      [[7, 12, "schep om\nbak 200 °C\n10 min"]],
-      [[0, 12, "halve glaze\nop kip\nbak 200 °C\n5 min"]],
+      [[0, 6, "kook rest in\nlaag vuur\n20 min"], [7, 12, "op bakplaat\nbak\n200 °C\n15 min"]],
+      [[7, 12, "schep om\nbak\n200 °C\n10 min"]],
+      [[0, 12, "halve glaze\nop kip\nbak\n200 °C\n5 min"]],
       [[0, 12, "serveer met\nrest glaze"]]
     ]
   },
