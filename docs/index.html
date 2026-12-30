@@ -6,15 +6,17 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171a18" media="(prefers-color-scheme: dark)">
   <title>Receptenboek</title>
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <script defer src="art.js?v=18"></script>
   <script defer src="shopping.js?v=15"></script>
-  <script defer src="app.js?v=15"></script>
+  <script defer src="offers.js?v=2"></script>
+  <script defer src="weekmenu.js?v=1"></script>
+  <script defer src="app.js?v=16"></script>
 </head>
 <body>
   <header class="topbar"><div class="top-inner">
     <a class="brand" href="#" aria-label="Alle recepten">Receptenboek</a>
-    <div class="top-actions"><a id="shopping-link" href="#/boodschappen" aria-label="Boodschappenlijst"><span class="wide">Boodschappen</span><span id="shopping-count"></span></a><button id="theme" class="quiet" aria-label="Kleurthema wisselen"></button><button id="add" aria-label="Recept toevoegen"><span class="wide">Recept toevoegen</span><span class="narrow">+</span></button></div>
+    <div class="top-actions"><a id="week-link" href="#/weekmenu" aria-label="Weekmenu"><span class="wide">Weekmenu</span></a><a id="shopping-link" href="#/boodschappen" aria-label="Boodschappenlijst"><span class="wide">Boodschappen</span><span id="shopping-count"></span></a><button id="theme" class="quiet" aria-label="Kleurthema wisselen"></button><button id="add" aria-label="Recept toevoegen"><span class="wide">Recept toevoegen</span><span class="narrow">+</span></button></div>
   </div></header>
   <main>
     <section id="library">
@@ -30,6 +32,7 @@
     </section>
     <section id="detail" hidden></section>
     <section id="shopping" hidden></section>
+    <section id="weekmenu" hidden></section>
   </main>
   <dialog id="add-dialog">
     <form method="dialog" class="dialog-body">
@@ -40,6 +43,14 @@
       <div class="dialog-actions"><button type="button" class="primary" id="copy-import">Kopieer importopdracht</button><a id="open-chat" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div>
       <p id="import-status" role="status"></p>
     </form>
+  </dialog>
+  <dialog id="pick-dialog" aria-labelledby="pick-title">
+    <div class="dialog-body">
+      <form method="dialog" class="dialog-title"><h2 id="pick-title"></h2><button class="quiet" aria-label="Sluiten">×</button></form>
+      <input id="pick-query" type="search" placeholder="Zoek op naam of ingrediënt" aria-label="Zoek een gerecht">
+      <label class="pick-filter"><input id="pick-offers" type="checkbox">Alleen met aanbieding</label>
+      <ul id="pick-results"></ul>
+    </div>
   </dialog>
   <footer><a href="https://github.com/blokje/recipes" target="_blank" rel="noopener">GitHub</a></footer>
 </body>

@@ -16,6 +16,8 @@
 - `docs/art.js`: hand-drawn SVG illustration and tile color per recipe, chosen by keywords in the title (earliest match wins, frying pan as fallback). Static code only, never recipe text. See Illustration style.
 - `docs/app.js`: filtering, routing, rendering and localStorage.
 - `docs/shopping.js`: shopping list (`#/boodschappen`): selection, servings per dish, merged checklist. Loaded before `app.js` and uses its helpers at call time. Ingredients merge only when name and unit match exactly; counted items are rounded up to whole pieces. Items are grouped by store aisle through keywords in `AISLE_WORDS` (first matching rule wins, otherwise Overig); extend that list when an imported ingredient lands in the wrong aisle.
+- `docs/weekmenu.js`: week menu (`#/weekmenu`): dishes per day, recipe picker, filling empty days, sending dishes to the shopping list. Loaded before `app.js`; uses its helpers at call time only.
+- `docs/offers.js`: matches supermarket offers to recipe ingredients through `OFFER_PRODUCTS` (one pattern for both ingredient and offer); `PROCESSED` rejects other products such as tomatensoep. `SECTION` skips department headings from a copied store page. Extend `OFFER_PRODUCTS` when an imported recipe has a main ingredient that is not listed. Offers are pasted by the user and stay in localStorage. Do not add automatic fetching: ah.nl, jumbo.com and lidl.nl refuse or bot-check automated requests (checked 30 December 2026).
 - `tools/validate.py`: dependency-free catalog validation.
 - `README.md`: use and local preview.
 
@@ -80,8 +82,8 @@ Flat, cheerful paper-cut style: one recognizable main ingredient or dish in a fe
 ## Changes and checks
 - `python3 tools/build_index.py` to refresh the derived index after a recipe change, then `python3 tools/validate.py` to validate all recipe files and index consistency.
 - `python3 tools/build_index.py --check` to verify index consistency without writing.
-- `node --check docs/app.js` and `node --check docs/shopping.js` for JS changes.
+- `node --check` on every changed file in `docs/*.js` for JS changes.
 - Preview: `python3 -m http.server 8000 --directory docs`; open localhost:8000. For UI changes smoke-test search, category/method filters, empty state, recipe links, back navigation, favorites, cooking checklist, the import dialog and narrow mobile width. Test dark mode and print when changing styles.
 - Never claim a browser or Pages check passed if not performed.
-- Render source strings with textContent, not innerHTML; only allow validated external HTTP(S) sources. No credentials in the site or repository. Favorites/checklists/shopping list stay local, not in Git.
+- Render source strings with textContent, not innerHTML; only allow validated external HTTP(S) sources. No credentials in the site or repository. Favorites/checklists/shopping list/week menu/offers stay local, not in Git.
 - GitHub Pages serves docs directly; the search index is committed alongside recipe changes and no site build is required. The browser fetches only the search index, opened recipes and recipes on the shopping list. Use no-cache revalidation for JSON requests to avoid mixing data from successive deployments. Do not change Pages settings unnecessarily.

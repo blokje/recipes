@@ -26,8 +26,9 @@ button {cursor:pointer; background:transparent; border:1px solid var(--line); pa
 .top-inner {display:flex; align-items:center; justify-content:space-between; padding-block:12px;}
 .brand {color:var(--text); font-size:1.6rem; font-weight:800; letter-spacing:-.035em; text-decoration:none; padding:8px 0;}
 .top-actions {display:flex; gap:4px;}
-#shopping-link {display:flex; align-items:center; justify-content:center; gap:8px; min-width:44px; min-height:44px; padding:0 8px; color:var(--text); font-weight:600; text-decoration:none;}
-#shopping-link::before {content:""; width:22px; height:22px; background:currentColor; --i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6'/%3E%3C/svg%3E"); -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat;}
+#shopping-link,#week-link {display:flex; align-items:center; justify-content:center; gap:8px; min-width:44px; min-height:44px; padding:0 8px; color:var(--text); font-weight:600; text-decoration:none;}
+#shopping-link::before,#week-link::before {content:""; width:22px; height:22px; background:currentColor; --i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6'/%3E%3C/svg%3E"); -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat;}
+#week-link::before {--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v14H4zM4 11h16M8 3v5M16 3v5'/%3E%3C/svg%3E");}
 #shopping-count:not(:empty) {min-width:24px; padding:0 7px; border-radius:99px; background:#1f6b2c; color:#fff; font-size:.88rem; line-height:24px; text-align:center;}
 #theme::before {content:""; display:block; width:18px; height:18px; margin:auto; border:2px solid; border-radius:50%; background:linear-gradient(90deg,currentColor 50%,transparent 50%);}
 main {padding-block:12px 56px; min-height:75vh;}
@@ -88,6 +89,19 @@ main {padding-block:12px 56px; min-height:75vh;}
 .dish-list .art {position:absolute; right:12px; top:12px; width:62px;} .dish-list .stepper {background:#fff;}
 .dish-list .uses {margin:4px 0 0; font-size:.88rem;}
 .dish-actions {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:10px -68px 0 0;} .dish-actions .remove {border:0; padding:8px 0; color:inherit;} .dish-list output {min-width:5.6em; color:#1b1f1c;}
+.week-nav {display:inline-flex; align-items:center; margin:16px 0; border-radius:99px; background:var(--soft);} .week-nav button {border:0; width:44px; padding:0; font-size:1.6rem; line-height:1;} .week-nav output {min-width:11em; text-align:center; font-weight:600;}
+#weekmenu h1:focus {outline:0;} button:disabled {opacity:.5; cursor:default;}
+.week-actions {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+.week-days {list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:12px;}
+.week-days>li {padding:14px; border:1px solid var(--line); border-radius:20px;} .week-days>.today {border-color:var(--green);}
+.week-days h2 {font-size:1.02rem; margin-bottom:10px;} .week-days h2 small {margin-left:8px; color:var(--green);}
+.week-dish {display:grid; grid-template-columns:52px minmax(0,1fr) 44px; gap:12px; align-items:center; padding:10px 4px 10px 12px; margin-bottom:8px; border-radius:16px; color:#1b1f1c;}
+.week-dish a {color:inherit; font-weight:700; text-decoration:none;} .week-dish .quiet {color:inherit;} .offer-line {margin:4px 0 0; font-size:.85rem;}
+.add-dish {width:100%; border-style:dashed;}
+.week-offers {margin-top:44px;} .week-offers h3 {margin-top:24px;} .week-offers summary {cursor:pointer; padding:10px 0; color:var(--green); font-weight:600;}
+.offer-list {list-style:none; padding:0; margin:8px 0;} .offer-list li {padding:8px 0; border-bottom:1px solid var(--line);} #pick-results small {display:block; color:var(--muted); font-size:.85rem;}
+.paste-form {display:grid; gap:12px; max-width:520px; justify-items:start;} .paste-form label {display:grid; gap:6px; width:100%; font-weight:600;}
+.paste-form textarea,.paste-form input {font:inherit; width:100%; padding:8px 12px; border:1px solid var(--muted); border-radius:12px; background:var(--bg); color:var(--text);}
 .notes {color:var(--muted); font-size:.92rem; white-space:pre-line; max-width:70ch;}
 footer {padding-block:20px calc(20px + env(safe-area-inset-bottom)); color:var(--muted); font-size:.875rem;}
 
@@ -95,6 +109,10 @@ dialog {max-width:480px; width:calc(100% - 32px); border:1px solid var(--line); 
 .dialog-title,.dialog-actions {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;}
 .dialog-body label {display:block; font-weight:600; margin-bottom:6px;} .dialog-body input {width:100%; border:1px solid var(--muted); background:var(--bg); padding:8px 12px;}
 .dialog-actions {margin-top:16px;} .dialog-actions a {padding:10px 0;} #import-status {font-size:.9rem; color:var(--muted); overflow-wrap:anywhere; margin-bottom:0;}
+
+#pick-results {list-style:none; padding:0; margin:0; height:min(420px,50vh); overflow:auto;} #pick-results button {display:flex; align-items:center; gap:12px; width:100%; border:0; border-radius:12px; padding:8px 4px; text-align:left;}
+#pick-results .art {width:48px; flex:none; border-radius:12px;}
+.dialog-body .pick-filter {display:flex; align-items:center; gap:10px; min-height:44px; margin:4px 0;} .pick-filter input {width:22px; min-height:0; height:22px; accent-color:#1f6b2c;}
 
 .narrow {display:none;}
 @media screen and (max-width:760px) {
@@ -109,11 +127,15 @@ dialog {max-width:480px; width:calc(100% - 32px); border:1px solid var(--line); 
   .view-tabs {width:100%;} .view-tabs button {flex:1;}
   .cooking-layout .step-list {font-size:1.06rem;}
 }
-@media (max-width:360px) { .brand {font-size:1.25rem;} #add {padding-inline:10px;} .cards {grid-template-columns:minmax(0,1fr);} .recipe {min-height:150px;} .controls select {padding:8px 20px 8px 12px; background-position:right 13px center,right 7px center; letter-spacing:-.03em;} }
+@media screen and (max-width:480px) {
+  .brand {font-size:1.3rem;} .top-actions {gap:0;} #shopping-link {position:relative; padding:0;} #week-link {padding:0;}
+  #shopping-count:not(:empty) {position:absolute; top:0; right:0; min-width:20px; padding:0 5px; font-size:.75rem; line-height:20px;}
+}
+@media (max-width:360px) { .brand {font-size:1.05rem;} #add {padding-inline:10px;} .cards {grid-template-columns:minmax(0,1fr);} .recipe {min-height:150px;} .controls select {padding:8px 20px 8px 12px; background-position:right 13px center,right 7px center; letter-spacing:-.03em;} }
 @media print {
   :root,:root[data-theme],:root:not([data-theme="light"]) {color-scheme:light; --text:#111; --muted:#444; --bg:#fff; --soft:#eee; --line:#ccc; --green:#1f6b2c; --grid:#438d3c;}
   .detail-head,.dish-list li {display:block; min-height:0; padding:0; background:none!important;}
-  .art,.topbar,footer,.detail-actions,.back,.checklist+button,.dish-actions button,.clear-list,#library,dialog {display:none!important;}
+  .art,.topbar,footer,.detail-actions,.back,.checklist+button,.dish-actions button,.clear-list,.week-nav button,.week-actions,.week-dish .quiet,.add-dish,.week-offers,#library,dialog {display:none!important;}
   main {max-width:none; padding:0;} h1 {font-size:18pt;} body {-webkit-print-color-adjust:exact; print-color-adjust:exact;}
   .step-list {max-width:none; font-size:9.5pt;} .step-list li {break-inside:avoid; padding-bottom:8px;}
   @page {size:A4 landscape; margin:10mm;}

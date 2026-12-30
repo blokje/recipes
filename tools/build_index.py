@@ -17,7 +17,8 @@ def entry(recipe):
         "info": recipe["info"],
         "source": recipe["source"],
         "tags": recipe["tags"],
-        "search": " ".join(recipe["ingredients"] + [step["label"] for step in recipe["steps"]]),
+        "ingredients": recipe["ingredients"],
+        "search": " ".join(step["label"] for step in recipe["steps"]),
     }
 
 

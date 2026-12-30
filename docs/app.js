@@ -310,11 +310,19 @@ async function loadRecipe(id) {
 async function route() {
   const version = ++routeVersion;
   const entry = recipes.find(r => "#" + r.id === location.hash);
-  const isShopping = location.hash === SHOPPING_HASH;
-  if ((entry || isShopping) && !$("library").hidden) libraryScroll = scrollY;
-  $("library").hidden = !!entry || isShopping;
+  const isShopping = location.hash === SHOPPING_HASH, isWeek = location.hash === WEEK_HASH;
+  if ((entry || isShopping || isWeek) && !$("library").hidden) libraryScroll = scrollY;
+  $("library").hidden = !!entry || isShopping || isWeek;
   $("detail").hidden = !entry;
   $("shopping").hidden = !isShopping;
+  $("weekmenu").hidden = !isWeek;
+  if ($("pick-dialog").open) $("pick-dialog").close();
+  if (isWeek) {
+    document.title = "Weekmenu | Receptenboek";
+    renderWeek();
+    window.scrollTo(0, 0);
+    return;
+  }
   if (isShopping) {
     document.title = "Boodschappenlijst | Receptenboek";
     renderShopping();
@@ -355,6 +363,8 @@ function applyTheme(theme) {
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=theme==="dark"?"#171a18":"#ffffff");
 }
 const theme=read("recipes-theme",null);if(theme)applyTheme(theme);
+$("pick-query").addEventListener("input",renderPicker);
+$("pick-offers").addEventListener("change",renderPicker);
 $("add").onclick=()=>{$("add-dialog").showModal();$("recipe-url").focus();};
 $("copy-import").onclick=async()=>{
   const input=$("recipe-url");
@@ -365,8 +375,9 @@ $("copy-import").onclick=async()=>{
 };
 window.addEventListener("hashchange",route);
 fetch("recipes/index.json", {cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
-  recipes=data.map(r=>({...r, searchText:normalize([r.title,r.category,r.info,r.source.name,...r.tags,r.search].join(" "))})).sort((a,b)=>a.title.localeCompare(b.title,"nl"));
+  recipes=data.map(r=>({...r, searchText:normalize([r.title,r.category,r.info,r.source.name,...r.tags,...r.ingredients,r.search].join(" "))})).sort((a,b)=>a.title.localeCompare(b.title,"nl"));
   [...new Set(recipes.map(r=>r.category))].sort().forEach(c=>{const option=el("option",null,c);option.value=c;$("category").append(option);});
   loadShopping();
+  weekMenu = read("recipes-weekmenu", {});
   route();
 }).catch(()=>{$("results").replaceChildren(el("p","empty","De recepten kunnen niet worden geladen. Probeer de pagina opnieuw."));});
