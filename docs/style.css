@@ -85,7 +85,7 @@ main {padding-block:12px 56px; min-height:75vh;}
 .step-list .uses {color:var(--muted); font-size:.92rem; margin-top:6px;}
 .checklist small {display:block; color:var(--muted); font-size:.82rem;}
 #shopping h1 {margin-bottom:24px;} #shopping h1:focus {outline:0;} #shopping h3 {margin-top:28px;}
-.dish-list {list-style:none; padding:0; margin:12px 0 16px;} .dish-list li {position:relative; padding:14px 84px 12px 16px; margin-bottom:10px; border-radius:20px; color:#1b1f1c;} .dish-list li>a {color:inherit; font-weight:700; text-decoration:none;}
+.dish-list {list-style:none; padding:0; margin:12px 0 16px;} .dish-list li {position:relative; padding:14px 84px 12px 16px; margin-bottom:10px; border-radius:20px; color:#1b1f1c;} .dish-list li>a {display:block; min-height:52px; color:inherit; font-weight:700; text-decoration:none;}
 .dish-list .art {position:absolute; right:12px; top:12px; width:62px;} .dish-list .stepper {background:#fff;}
 .dish-list .uses {margin:4px 0 0; font-size:.88rem;}
 .dish-actions {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:10px -68px 0 0;} .dish-actions .remove {border:0; padding:8px 0; color:inherit;} .dish-list output {min-width:5.6em; color:#1b1f1c;}
@@ -134,6 +134,7 @@ dialog {max-width:480px; width:calc(100% - 32px); border:1px solid var(--line); 
 @media (max-width:360px) { .brand {font-size:1.05rem;} #add {padding-inline:10px;} .cards {grid-template-columns:minmax(0,1fr);} .recipe {min-height:150px;} .controls select {padding:8px 20px 8px 12px; background-position:right 13px center,right 7px center; letter-spacing:-.03em;} }
 @media print {
   :root,:root[data-theme],:root:not([data-theme="light"]) {color-scheme:light; --text:#111; --muted:#444; --bg:#fff; --soft:#eee; --line:#ccc; --green:#1f6b2c; --grid:#438d3c;}
+  .dish-list li>a {min-height:0;}
   .detail-head,.dish-list li {display:block; min-height:0; padding:0; background:none!important;}
   .art,.topbar,footer,.detail-actions,.back,.checklist+button,.dish-actions button,.clear-list,.week-nav button,.week-actions,.week-dish .quiet,.add-dish,.week-offers,#library,dialog {display:none!important;}
   main {max-width:none; padding:0;} h1 {font-size:18pt;} body {-webkit-print-color-adjust:exact; print-color-adjust:exact;}
