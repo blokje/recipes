@@ -24,7 +24,7 @@ node --check docs/offers.js
 python3 -m http.server 8000 --directory docs
 ```
 
-Open http://localhost:8000. Elk recept heeft een eigen bestand in `docs/recipes/<id>.json`. De compacte zoekindex `docs/recipes/index.json` wordt gegenereerd met `python3 tools/build_index.py`. De app laadt de index en haalt een recept pas op wanneer je het opent of op de boodschappenlijst hebt staan. Zie AGENTS.md voor het schema. Geen database, framework of buildstap. Favorieten, boodschappenlijst, weekmenu, geplakte aanbiedingen, voorkeur voor donker/licht en afgevinkte ingrediënten worden lokaal in de browser bewaard.
+Open http://localhost:8000. Elk recept heeft een eigen bestand in `docs/recipes/<id>.json`. De compacte zoekindex `docs/recipes/index.json` wordt gegenereerd met `python3 tools/build_index.py`. De app laadt de index en haalt een recept pas op wanneer je het opent. De boodschappenlijst rekent met de ingrediënten uit de index. Zie AGENTS.md voor het schema. Geen database, framework of buildstap. Favorieten, boodschappenlijst, weekmenu, geplakte aanbiedingen, voorkeur voor donker/licht en afgevinkte ingrediënten worden lokaal in de browser bewaard.
 
 ## Publiceren
 In GitHub: **Settings → Pages**, kies **Deploy from a branch**, selecteer **main** en **/docs**. Daarna publiceert GitHub Pages na wijzigingen op main. De beoogde URL is https://blokje.github.io/recipes/.

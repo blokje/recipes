@@ -1,7 +1,25 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
-const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+const unsaved = new Map(); // waarden die de browser niet wilde bewaren, gelden zolang de pagina open is
+/** Leest een bewaarde waarde. Heeft die een andere vorm dan de terugvalwaarde (lijst of object), dan geldt de terugvalwaarde. */
+function read(key, fallback) {
+  try {
+    const value = JSON.parse(unsaved.get(key) ?? localStorage.getItem(key)) ?? fallback;
+    const sameShape = fallback === null || (typeof value === "object" && Array.isArray(value) === Array.isArray(fallback));
+    return sameShape ? value : fallback;
+  } catch { return fallback; }
+}
+function save(key, value) {
+  const text = JSON.stringify(value);
+  try { localStorage.setItem(key, text); unsaved.delete(key); } catch { unsaved.set(key, text); }
+}
+/** Past één waarde aan in een bewaarde lijst, op basis van wat er nu in de opslag staat. */
+function setStored(key, value, on) {
+  const values = new Set(read(key, []));
+  on ? values.add(value) : values.delete(value);
+  save(key, [...values]);
+  return values;
+}
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -110,8 +128,7 @@ function scaleRecipe(recipe) {
 }
 
 function toggleFavorite(id) {
-  favorites.has(id) ? favorites.delete(id) : favorites.add(id);
-  save("recipes-favorites", [...favorites]);
+  favorites = setStored("recipes-favorites", id, !favorites.has(id));
 }
 function heart(recipe) {
   const selected = favorites.has(recipe.id);
@@ -247,11 +264,11 @@ function cooking(recipe) {
   recipe.ingredients.forEach((item,i) => {
     const li = el("li"), label = el("label"), checkbox = el("input");
     checkbox.type = "checkbox"; checkbox.checked = checked.has(i);
-    checkbox.onchange = () => { checkbox.checked ? checked.add(i) : checked.delete(i); save(key,[...checked]); };
+    checkbox.onchange = () => setStored(key, i, checkbox.checked);
     label.append(checkbox,el("span",null,item)); li.append(label);list.append(li);
   });
   const reset = el("button",null,"Vinkjes wissen");
-  reset.onclick = () => {checked.clear(); save(key,[]);list.querySelectorAll("input").forEach(i=>i.checked=false);};
+  reset.onclick = () => {save(key,[]);list.querySelectorAll("input").forEach(i=>i.checked=false);};
   ingredients.append(list,reset); steps.append(el("h2",null,"Bereiding"),stepList(recipe,true)); layout.append(ingredients,steps);
   return layout;
 }
@@ -271,7 +288,7 @@ function renderDetail(recipe) {
   stepper.setAttribute("role","group"); stepper.setAttribute("aria-label","Hoeveelheden aanpassen");
   const [less, more] = [[-1,"−","Minder"],[1,"+","Meer"]].map(([direction,sign,label]) => {
     const b = el("button",null,sign); b.type = "button"; b.setAttribute("aria-label",label);
-    b.onclick = () => { changePortion(recipe,direction); if (shopping.has(recipe.id)) { shopping.set(recipe.id, portions.get(recipe.id) ?? null); saveShopping(); } fill(); };
+    b.onclick = () => { changePortion(recipe,direction); loadShopping(); if (shopping.has(recipe.id)) { shopping.set(recipe.id, portions.get(recipe.id) ?? null); saveShopping(); } fill(); };
     return b;
   });
   stepper.append(less,amount,more);
@@ -308,6 +325,15 @@ async function loadRecipe(id) {
   return recipe;
 }
 async function route() {
+  try { await showRoute(); }
+  catch (error) {
+    console.error(error);
+    const back = el("a", "back", "Alle recepten"); back.href = "#";
+    const page = ["detail", "shopping", "weekmenu"].find(id => !$(id).hidden);
+    $(page ?? "results").replaceChildren(...page ? [back] : [], el("p", "empty", "Deze pagina kan niet worden getoond. Laad de pagina opnieuw."));
+  }
+}
+async function showRoute() {
   const version = ++routeVersion;
   const entry = recipes.find(r => "#" + r.id === location.hash);
   const isShopping = location.hash === SHOPPING_HASH, isWeek = location.hash === WEEK_HASH;
@@ -349,6 +375,24 @@ async function route() {
     if (version === routeVersion) detail.replaceChildren(back, el("p", "empty", "Dit recept kan niet worden geladen. Probeer het opnieuw."));
   }
 }
+/** Neemt wijzigingen uit een ander tabblad over en ververst wat er in beeld is. */
+function syncStorage() {
+  if (!recipes.length) return;
+  favorites = new Set(read("recipes-favorites", []));
+  loadShopping(); loadWeek();
+  const top = scrollY, recipe = recipeCache.get(location.hash.slice(1));
+  if (!$("library").hidden) renderLibrary();
+  else if (!$("shopping").hidden) renderShopping();
+  else if (!$("weekmenu").hidden) {
+    // Half ingevulde aanbiedingen mogen niet verdwijnen.
+    if (![...$("weekmenu").querySelectorAll("textarea")].some(area => area.value)) renderWeek();
+  } else if (recipe) {
+    const open = $("detail").querySelector("details")?.open;
+    renderDetail(recipe);
+    if (open) $("detail").querySelector("details").open = true;
+  }
+  window.scrollTo(0, top);
+}
 const resetResults = () => { visibleLimit = 24; renderLibrary(); };
 $("query").addEventListener("input",resetResults);
 $("category").addEventListener("change",resetResults);
@@ -374,10 +418,13 @@ $("copy-import").onclick=async()=>{
   catch {$("import-status").textContent=prompt;}
 };
 window.addEventListener("hashchange",route);
+window.addEventListener("storage",event=>{if(event.key===null||(event.key.startsWith("recipes-")&&event.key!=="recipes-theme"))syncStorage();});
+// Een pagina die via de terugknop uit het geheugen komt, heeft tussentijdse wijzigingen gemist.
+window.addEventListener("pageshow",event=>{if(event.persisted)syncStorage();});
 fetch("recipes/index.json", {cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
   recipes=data.map(r=>({...r, searchText:normalize([r.title,r.category,r.info,r.source.name,...r.tags,...r.ingredients,r.search].join(" "))})).sort((a,b)=>a.title.localeCompare(b.title,"nl"));
   [...new Set(recipes.map(r=>r.category))].sort().forEach(c=>{const option=el("option",null,c);option.value=c;$("category").append(option);});
   loadShopping();
-  weekMenu = read("recipes-weekmenu", {});
+  loadWeek();
   route();
 }).catch(()=>{$("results").replaceChildren(el("p","empty","De recepten kunnen niet worden geladen. Probeer de pagina opnieuw."));});

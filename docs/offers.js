@@ -45,7 +45,7 @@ function pasteOffers(id, text, until) {
   return titles.length;
 }
 const offersBetween = (first, last) => Object.entries(read("recipes-offers", {}))
-  .filter(([id, {from, until}]) => STORES[id] && from <= last && until >= first)
+  .filter(([id, offers]) => STORES[id] && Array.isArray(offers?.titles) && offers.from <= last && offers.until >= first)
   .flatMap(([id, {until, titles}]) => titles.map(title => ({store:STORES[id].name, title, until, products:productsIn(title)})));
 /** Aanbiedingen die vandaag gelden voor één ingrediënt. */
 function ingredientOffers(text) {

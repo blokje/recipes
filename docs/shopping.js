@@ -3,9 +3,10 @@
 const SHOPPING_HASH = "#/boodschappen";
 // Gekozen aantal per recept-ID, null is het originele recept. Wordt lokaal bewaard.
 const shopping = new Map();
-let shoppingVersion = 0;
 
+/** Leest de lijst uit de opslag. Ook vóór elke wijziging, zodat een ander tabblad niets kwijtraakt. */
 function loadShopping() {
+  shopping.clear();
   const stored = read("recipes-shopping", {});
   for (const recipe of recipes) {
     if (!Object.hasOwn(stored, recipe.id)) continue;
@@ -36,7 +37,9 @@ function shoppingToggle(recipe) {
   };
   button.onclick = () => {
     // Neem het aantal over dat op de receptpagina is gekozen.
-    shopping.has(recipe.id) ? shopping.delete(recipe.id) : shopping.set(recipe.id, portions.get(recipe.id) ?? null);
+    const selected = shopping.has(recipe.id);
+    loadShopping();
+    selected ? shopping.delete(recipe.id) : shopping.set(recipe.id, portions.get(recipe.id) ?? null);
     saveShopping(); update();
   };
   update();
@@ -51,7 +54,7 @@ const AISLE_WORDS = [
   ["Zuivel en koeling", /kruidenboter|roomboter|koelvers|ravioli|tortellini|gnocchi/],
   ["Voorraadkast", /bouillon|azijn|puree|tomatensaus|pastasaus|tomato frito|passata|ketjap|sojasaus|chipotle|mosterd|mayonaise|ketchup|uit pot|in blik|chips|olijfolie|(?<!f)olie\b|wijn\b|malbec|m&m|panko|pinda|stir fry sauce|honing|kokosmelk|appelcider|chilisaus|augurk/],
   ["Kruiden en bakken", /poeder|gemalen|specerij|gedroogd|bloem\b|bakmeel|suiker|cacao|chocola|vanille|kruidnagel|laurier|komijn|kerrie|oregano|nootmuskaat|venkelzaad|baharat|garam masala|kurkuma|kaneel|(?<!rode )peper\b|\bzout|kruiden\b|bakpoeder|gist\b/],
-  ["Groente en fruit", /aardappel|krieltje|\bui(en)?\b|bosui|sjalot|knoflook|tomaat|tomaten|paprika|courgette|aubergine|komkommer|prei\b|wortel|\bpeen|winterpe|kool\b|broccoli|spinazie|andijvie|champignon|paddenstoel|wokgroente|roerbakmix|rode peper|sperzieboon|sperziebonen|\bsla\b|veldsla|rucola|avocado|limoen|citroen|sinaasappel|appel|peer|peren|peterselie|basilicum|koriander|bieslook|munt\b|tijm|rozemarijn|gember|selderij|venkel/],
+  ["Groente en fruit", /aardappel|krieltje|\bui(en)?\b|bosui|sjalot|knoflook|tomaat|tomaten|paprika|courgette|aubergine|komkommer|prei(en)?\b|wortel|\bpeen|winterpe|kool\b|broccoli|spinazie|andijvie|champignon|paddenstoel|wokgroente|roerbakmix|rode peper|sperzieboon|sperziebonen|\bsla\b|veldsla|rucola|avocado|limoen|citroen|sinaasappel|appel|peer|peren|peterselie|basilicum|koriander|bieslook|munt\b|tijm|rozemarijn|gember|selderij|venkel/],
   ["Vlees en vis", /gehakt|kip|drumstick|worst|spek|ham\b|rund|varken|biefstuk|riblap|zalm|kabeljauw|tonijn|garnal|\bvis/],
   ["Zuivel en koeling", /kaas|yoghurt|melk|room\b|boter\b|eieren|\bei\b|ricotta|mozzarella|feta|creme fraiche|kwark|hummus/],
   ["Voorraadkast", /pasta|spaghetti|macaroni|lasagne|rijst|couscous|linzen|bonen|kikkererwt|noedel|wrap|tortilla|brood|naan|noten/]
@@ -101,12 +104,16 @@ function renderShopping() {
     const update = () => { amount.textContent = currentPortion(recipe, shopping).label; };
     const [less, more] = [[-1, "−", "Minder"], [1, "+", "Meer"]].map(([direction, sign, label]) => {
       const button = el("button", null, sign); button.type = "button"; button.setAttribute("aria-label", label);
-      button.onclick = () => { changePortion(recipe, direction, shopping); saveShopping(); update(); renderShoppingItems(items, chosen); };
+      button.onclick = () => {
+        loadShopping();
+        if (!shopping.has(recipe.id)) { renderShopping(); return; }
+        changePortion(recipe, direction, shopping); saveShopping(); update(); renderShoppingItems(items, chosen);
+      };
       return button;
     });
     const remove = el("button", "remove", "Verwijder");
     remove.setAttribute("aria-label", "Verwijder " + recipe.title);
-    remove.onclick = () => { shopping.delete(recipe.id); restart(); };
+    remove.onclick = () => { loadShopping(); shopping.delete(recipe.id); restart(); };
     update();
     stepper.append(less, amount, more); actions.append(stepper, remove); row.append(link);
     const art = recipeArt(recipe); row.style.background = art.color; row.append(art.svg);
@@ -120,21 +127,14 @@ function renderShopping() {
   layout.append(dishes, groceries); page.append(layout);
   renderShoppingItems(items, chosen);
 }
-async function renderShoppingItems(target, chosen) {
-  const version = ++shoppingVersion;
-  if (!target.childElementCount) target.append(el("p", null, "Boodschappen laden…"));
-  const results = await Promise.allSettled(chosen.map(r => loadRecipe(r.id)));
-  // Een trage lading mag een latere keuze niet overschrijven.
-  if (version !== shoppingVersion || !target.isConnected) return;
-  const selection = [], failed = [];
-  results.forEach((result, i) => result.status === "fulfilled"
-    ? selection.push({recipe:result.value, factor:currentPortion(chosen[i], shopping).factor}) : failed.push(chosen[i].title));
+/** Rekent met de ingrediënten uit de zoekindex, dus zonder extra verzoeken en ook als de verbinding wegvalt. */
+function renderShoppingItems(target, chosen) {
+  const selection = chosen.map(recipe => ({recipe, factor:currentPortion(recipe, shopping).factor}));
   const items = shoppingItems(selection), texts = new Set(items.map(item => item.text)), key = "recipes-shopping-checked";
   // Een vinkje hoort bij de regel met hoeveelheid: is er meer of minder nodig, dan vervalt het.
-  const checked = new Set(read(key, []).filter(text => failed.length || texts.has(text)));
+  const checked = new Set(read(key, []).filter(text => texts.has(text)));
   save(key, [...checked]);
   target.replaceChildren();
-  if (failed.length) target.append(el("p", "notes", "Niet geladen en dus niet meegeteld: " + failed.join(", ") + ". Probeer de pagina opnieuw."));
   for (const item of items) item.offers = ingredientOffers(item.text);
   const stores = Object.values(STORES).map(({name}) => [name, items.filter(item => item.offers.some(o => o.store === name)).length]).filter(([, count]) => count);
   if (stores.length) target.append(el("p", "notes", "Boodschappen in de aanbieding: " + stores.map(([name, count]) => name + " " + count).join(", ") + "."));
@@ -146,7 +146,7 @@ async function renderShoppingItems(target, chosen) {
     for (const item of group) {
       const li = el("li"), label = el("label"), input = el("input"), text = el("span", null, item.text);
       input.type = "checkbox"; input.checked = checked.has(item.text);
-      input.onchange = () => { input.checked ? checked.add(item.text) : checked.delete(item.text); save(key, [...checked]); };
+      input.onchange = () => setStored(key, item.text, input.checked);
       if (chosen.length > 1) text.append(el("small", null, item.titles.join(" · ")));
       if (item.offers.length) text.append(el("small", "offer", "Aanbieding: " + item.offers.map(o => o.store + " (" + o.title + ")").join(", ")));
       label.append(input, text); li.append(label); list.append(li);

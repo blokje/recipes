@@ -13,18 +13,24 @@ const weekDates = start => Array.from({length:7}, (_, i) => addDays(start, i));
 const dishesOn = key => (weekMenu[key] ?? []).map(id => recipes.find(r => r.id === id)).filter(Boolean);
 const dishesInWeek = start => weekDates(start).flatMap(date => dishesOn(dateKey(date)));
 const upcomingDishes = () => weekDates(weekStart).map(dateKey).filter(key => key >= dateKey(new Date())).flatMap(dishesOn);
+/** Leest het weekmenu uit de opslag, ook vóór elke wijziging. Dagen zonder geldige lijst vervallen. */
+function loadWeek() {
+  weekMenu = Object.fromEntries(Object.entries(read("recipes-weekmenu", {})).filter(([, ids]) => Array.isArray(ids)));
+}
 const saveWeek = () => save("recipes-weekmenu", weekMenu);
 function weekOffers() {
   const first = dateKey(weekStart), today = dateKey(new Date());
   return offersBetween(first > today ? first : today, dateKey(addDays(weekStart, 6)));
 }
 function addDish(key, id) {
+  loadWeek();
   weekMenu[key] = [...new Set([...weekMenu[key] ?? [], id])];
   saveWeek();
 }
 
 /** Vult lege dagen vanaf vandaag, het liefst met steeds andere producten uit de aanbieding. */
 function fillWeek() {
+  loadWeek();
   const today = dateKey(new Date()), available = weekOffers(), usedProducts = new Set();
   const chosen = new Set(dishesInWeek(weekStart)), recent = new Set(dishesInWeek(addDays(weekStart, -7)));
   for (const recipe of chosen) for (const product of recipeOffers(recipe, available).keys()) usedProducts.add(product);
@@ -43,6 +49,7 @@ function fillWeek() {
 }
 /** Zet de gerechten vanaf vandaag op de lijst. Een gerecht dat vaker in de week staat, krijgt evenredig meer porties. Eigen aantallen blijven staan. */
 function weekToShopping() {
+  loadWeek(); loadShopping();
   const counts = new Map();
   for (const recipe of upcomingDishes()) counts.set(recipe, (counts.get(recipe) ?? 0) + 1);
   for (const [recipe, count] of counts) if (shopping.get(recipe.id) == null)
@@ -78,7 +85,8 @@ function renderWeek() {
       link.href = "#" + recipe.id; row.style.background = art.color;
       remove.type = "button"; remove.setAttribute("aria-label", "Verwijder " + recipe.title + " van " + name);
       remove.onclick = () => {
-        weekMenu[key] = weekMenu[key].filter(id => id !== recipe.id);
+        loadWeek();
+        weekMenu[key] = (weekMenu[key] ?? []).filter(id => id !== recipe.id);
         if (!weekMenu[key].length) delete weekMenu[key];
         saveWeek(); renderWeek(); focusDay(key);
       };
