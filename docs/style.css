@@ -99,7 +99,7 @@ main {padding-block:12px 56px; min-height:75vh;}
 .week-dish a {color:inherit; font-weight:700; text-decoration:none;} .week-dish .quiet {color:inherit;} .offer-line {margin:4px 0 0; font-size:.85rem;}
 .add-dish {width:100%; border-style:dashed;}
 .week-offers {margin-top:44px;} .week-offers h3 {margin-top:24px;} .week-offers summary {cursor:pointer; padding:10px 0; color:var(--green); font-weight:600;}
-.offer-list {list-style:none; padding:0; margin:8px 0;} .offer-list li {padding:8px 0; border-bottom:1px solid var(--line);} #pick-results small {display:block; color:var(--muted); font-size:.85rem;}
+.checklist small.offer {color:var(--green);} .offer-list {list-style:none; padding:0; margin:8px 0;} .offer-list li {padding:8px 0; border-bottom:1px solid var(--line);} #pick-results small {display:block; color:var(--muted); font-size:.85rem;}
 .paste-form {display:grid; gap:12px; max-width:520px; justify-items:start;} .paste-form label {display:grid; gap:6px; width:100%; font-weight:600;}
 .paste-form textarea,.paste-form input {font:inherit; width:100%; padding:8px 12px; border:1px solid var(--muted); border-radius:12px; background:var(--bg); color:var(--text);}
 .notes {color:var(--muted); font-size:.92rem; white-space:pre-line; max-width:70ch;}

@@ -1,5 +1,5 @@
 "use strict";
-/* Boodschappenlijst. Gebruikt de hulpfuncties en portieberekening uit app.js. */
+/* Boodschappenlijst. Gebruikt de hulpfuncties en portieberekening uit app.js en de aanbiedingen uit offers.js. */
 const SHOPPING_HASH = "#/boodschappen";
 // Gekozen aantal per recept-ID, null is het originele recept. Wordt lokaal bewaard.
 const shopping = new Map();
@@ -135,6 +135,9 @@ async function renderShoppingItems(target, chosen) {
   save(key, [...checked]);
   target.replaceChildren();
   if (failed.length) target.append(el("p", "notes", "Niet geladen en dus niet meegeteld: " + failed.join(", ") + ". Probeer de pagina opnieuw."));
+  for (const item of items) item.offers = ingredientOffers(item.text);
+  const stores = Object.values(STORES).map(({name}) => [name, items.filter(item => item.offers.some(o => o.store === name)).length]).filter(([, count]) => count);
+  if (stores.length) target.append(el("p", "notes", "Boodschappen in de aanbieding: " + stores.map(([name, count]) => name + " " + count).join(", ") + "."));
   for (const aisle of AISLES) {
     const group = items.filter(item => aisleOf(item.name) === aisle);
     if (!group.length) continue;
@@ -145,6 +148,7 @@ async function renderShoppingItems(target, chosen) {
       input.type = "checkbox"; input.checked = checked.has(item.text);
       input.onchange = () => { input.checked ? checked.add(item.text) : checked.delete(item.text); save(key, [...checked]); };
       if (chosen.length > 1) text.append(el("small", null, item.titles.join(" · ")));
+      if (item.offers.length) text.append(el("small", "offer", "Aanbieding: " + item.offers.map(o => o.store + " (" + o.title + ")").join(", ")));
       label.append(input, text); li.append(label); list.append(li);
     }
     target.append(list);

@@ -8,7 +8,7 @@ Tik bij een of meer recepten op **+ Boodschappen** en open **Boodschappen** bove
 ## Weekmenu
 Open **Weekmenu** bovenaan en kies per dag een of meer gerechten, of laat **Vul lege dagen** een voorstel doen. **Zet op boodschappenlijst** neemt de gerechten vanaf vandaag over; staat een gerecht vaker in de week, dan tellen de porties mee.
 
-Onderaan kun je aanbiedingen van Albert Heijn, Jumbo en Lidl plakken: open de pagina van de winkel, kopieer de tekst en plak die in het veld, of typ één product per regel. Herkende producten worden aan recepten gekoppeld, en recepten met een aanbieding staan bovenaan bij het kiezen. Automatisch ophalen kan niet, omdat deze winkels geautomatiseerde verzoeken weren. Controleer de aanbieding zelf in de winkel: de koppeling gaat op productnaam.
+Onderaan kun je aanbiedingen van Albert Heijn, Jumbo en Lidl plakken: open de pagina van de winkel, kopieer de tekst en plak die in het veld, of typ één product per regel. Herkende producten worden aan recepten gekoppeld, en recepten met een aanbieding staan bovenaan bij het kiezen. Op de boodschappenlijst staat per product welke winkel het vandaag in de aanbieding heeft. Automatisch ophalen kan niet, omdat deze winkels geautomatiseerde verzoeken weren. Controleer de aanbieding zelf in de winkel: de koppeling gaat op productnaam.
 
 ## Recept toevoegen
 Stuur alleen de URL van het recept naar ChatGPT met toegang tot de GitHub-repository `blokje/recipes`. De instructies in [AGENTS.md](AGENTS.md) leggen vast hoe de agent het recept controleert, omzet en commit. De knop **Recept toevoegen** op de site helpt met het kopiëren van de importopdracht. De site zelf heeft bewust geen GitHub-schrijfcredentials en importeert dus niet rechtstreeks; ChatGPT doet de import.

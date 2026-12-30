@@ -29,7 +29,7 @@ const OFFER_PRODUCTS = [
   ["hamburgerbroodjes", /hamburgerbro\w*/], ["augurken", /augurk(en)?\b/]
 ];
 // Blijft een van deze woorden over naast de productnaam, dan is het een ander product: tomatensoep, kip knaks.
-const PROCESSED = /saus|soep|chips|snack|salade|pizza|drink|sap\b|kroket|knak|spread|cracker|stengel|taart|koek|burger|schotel|maaltijd|pakket|gerookt|thee|smaak|mayonaise|popcorn|chocola|\breep\b/;
+const PROCESSED = /saus|soep|chips|snack|salade|pizza|drink|sap\b|kroket|knak|spread|cracker|stengel|taart|koek|burger|schotel|maaltijd|pakket|gerookt|thee|smaak|mayonaise|popcorn|chocola|\breep\b|gemalen/;
 // Afdelingskoppen op de winkelpagina's, zoals "Zuivel, eieren" en "Aardappelen, groente en fruit".
 const SECTION = /^(aardappelen|groente|zuivel|pasta|wereldkeukens?), /i;
 function productsIn(text) {
@@ -47,6 +47,11 @@ function pasteOffers(id, text, until) {
 const offersBetween = (first, last) => Object.entries(read("recipes-offers", {}))
   .filter(([id, {from, until}]) => STORES[id] && from <= last && until >= first)
   .flatMap(([id, {until, titles}]) => titles.map(title => ({store:STORES[id].name, title, until, products:productsIn(title)})));
+/** Aanbiedingen die vandaag gelden voor één ingrediënt. */
+function ingredientOffers(text) {
+  const today = dateKey(new Date()), products = productsIn(text);
+  return offersBetween(today, today).filter(offer => offer.products.some(p => products.includes(p)));
+}
 /** Aanbiedingen die bij een recept passen, als Map van product naar aanbiedingen. */
 function recipeOffers(recipe, available) {
   const needed = new Set(recipe.ingredients.flatMap(productsIn)), found = new Map();
