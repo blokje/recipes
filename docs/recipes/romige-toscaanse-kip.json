@@ -1,0 +1,178 @@
+{
+  "id": "romige-toscaanse-kip",
+  "title": "Romige Toscaanse kip",
+  "category": "Hoofdgerecht",
+  "servings": "5 personen",
+  "info": "Bereiden: ca. 25 min. Geen oven, koekenpan en kookpan.",
+  "source": {
+    "name": "Eigen verzameling (aangeleverd recept)"
+  },
+  "ingredients": [
+    "900 g kipfilet",
+    "250 ml kookroom 15%",
+    "300 g spinazie",
+    "100 g uitgelekte zongedroogde tomaatjes",
+    "75 g Parmezaanse kaas",
+    "3 tenen knoflook",
+    "25 g olijfolie",
+    "400 g droge tagliatelle",
+    "1 courgette",
+    "200 g bloemkoolrijst"
+  ],
+  "steps": [
+    {
+      "type": "voorbereiden",
+      "label": "Voorbereiden",
+      "text": "Kruid de kipfilet. Snijd de knoflook fijn, snijd de tomaatjes en courgette en rasp de Parmezaanse kaas.",
+      "ingredients": [
+        0,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Kip bakken",
+      "text": "Verhit de olijfolie in een ruime koekenpan en bak de kip goudbruin.",
+      "ingredients": [
+        0,
+        6
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Romige saus",
+      "text": "Voeg de knoflook, zongedroogde tomaatjes, kookroom en Parmezaanse kaas toe. Laat zachtjes pruttelen tot de kip gaar is.",
+      "ingredients": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Spinazie toevoegen",
+      "text": "Voeg als laatste de spinazie toe en laat deze slinken in de saus.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "mengen",
+      "label": "Bijgerechten bereiden",
+      "text": "Kook ondertussen de tagliatelle volgens de verpakking. Bak de courgette en bereid de bloemkoolrijst volgens de verpakking.",
+      "ingredients": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "afmaken",
+      "label": "Serveren",
+      "text": "Verdeel de kip en saus over vijf porties. Serveer met tagliatelle of met courgette en bloemkoolrijst.",
+      "ingredients": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "card": {
+    "setup": [],
+    "rows": [
+      6,
+      0,
+      5,
+      3,
+      1,
+      4,
+      2,
+      7,
+      8,
+      9
+    ],
+    "columns": [
+      [
+        [
+          0,
+          1,
+          "bak goudbruin"
+        ],
+        [
+          2,
+          3,
+          "snijd"
+        ],
+        [
+          5,
+          5,
+          "rasp"
+        ],
+        [
+          7,
+          7,
+          "kook"
+        ],
+        [
+          8,
+          8,
+          "snijd"
+        ],
+        [
+          9,
+          9,
+          "bereid"
+        ]
+      ],
+      [
+        [
+          0,
+          5,
+          "voeg toe\nlaat pruttelen"
+        ],
+        [
+          8,
+          8,
+          "bak"
+        ]
+      ],
+      [
+        [
+          0,
+          6,
+          "voeg spinazie toe\nlaat slinken"
+        ]
+      ],
+      [
+        [
+          0,
+          9,
+          "serveer met bijgerecht"
+        ]
+      ]
+    ]
+  },
+  "notes": "De hoeveelheden zijn voor vijf personen: tagliatelle voor vier personen, courgette en bloemkoolrijst voor één persoon. De bereidingstijd is indicatief.",
+  "tags": [
+    "Pan"
+  ]
+}
